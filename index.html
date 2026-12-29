@@ -114,7 +114,7 @@
   <div class="panel"><b>Hinweis</b><p class="notice">Die Statistik wird lokal auf diesem Gerät gespeichert. Bei gelöschten Browserdaten kann sie verloren gehen.</p><button class="btn secondary" onclick="exportData()">Daten exportieren</button></div>
 </section>
 </main>
-<div class="footer-version">5. Klasse (<a href="https://hillreinermichael.github.io/U11-Coach/U11-Coach-Versionshistory.md" target="_blank" rel="noopener noreferrer">V1.</a>021 by Mike)<span id="appVersionStatus" aria-live="polite">Versionsprüfung wird gestartet …</span></div>
+<div class="footer-version">5. Klasse (<a href="https://hillreinermichael.github.io/U11-Coach/U11-Coach-Versionshistory.md" target="_blank" rel="noopener noreferrer">V1.</a>022 by Mike)<span id="appVersionStatus" aria-live="polite">Versionsprüfung wird gestartet …</span></div>
 </div>
 
 <nav class="nav"><div class="navin">
@@ -131,7 +131,8 @@ let data=load();
 const taskDefs=[
  {id:'learn',title:'Eine Lernrunde absolvieren',detail:'Lerne mindestens eine Lektion.',xp:30},
  {id:'correct5',title:'5 Antworten richtig beantworten',detail:'Sammle fünf richtige Antworten.',xp:20},
- {id:'perfect',title:'Eine fehlerfreie Runde schaffen',detail:'Beantworte eine komplette Runde ohne Fehler.',xp:50}
+ {id:'perfect',title:'Eine fehlerfreie Runde schaffen',detail:'Beantworte eine komplette Runde ohne Fehler.',xp:50},
+ {id:'random',title:'Tages-Zufallsmodus spielen',detail:'Absolviere eine Lernrunde mit zufällig ausgewählten Vokabeln aus allen Units.',xp:30}
 ];
 const badgeDefs=[
  {id:'first',icon:'🌱',name:'Erster Schritt',desc:'Die erste Lernrunde abschließen.'},
@@ -150,7 +151,7 @@ function addStudy(){const t=today();if(data.lastStudy!==t){let y=new Date();y.se
 function unlock(id){if(!data.badges.includes(id)){data.badges.push(id);const b=badgeDefs.find(x=>x.id===id);if(b)toast('Abzeichen freigeschaltet: '+b.name)}}
 function checkBadges(){if(data.correct>=1)unlock('first');if(data.correct>=10)unlock('ten');if(data.correct>=50)unlock('fifty');if(data.streak>=3)unlock('streak3');if(data.streak>=7)unlock('streak7');if(level()>=5)unlock('level5')}
 function completeTask(id){if(data.tasks[today()]?.[id])return;data.tasks[today()]??={};data.tasks[today()][id]=true;const t=taskDefs.find(x=>x.id===id);data.xp+=t.xp;addStudy();toast(`Aufgabe erledigt: +${t.xp} XP`);checkBadges();save()}
-function renderTasks(){const done=data.tasks[today()]||{};const html=taskDefs.map(t=>`<div class="task"><div class="check ${done[t.id]?'done':''}">${done[t.id]?'✓':''}</div><div style="flex:1"><b>${t.title}</b><div class="muted">${t.detail}</div></div><b style="color:var(--gold)">+${t.xp} XP</b></div>`).join('');document.getElementById('dailyTasks').innerHTML=html;document.getElementById('dailyHome').innerHTML=`<div class="row"><b>${Object.keys(done).filter(k=>done[k]).length} von 3 Aufgaben</b><span class="muted">Tagesziele</span></div><div class="progress"><i style="width:${Object.keys(done).filter(k=>done[k]).length/3*100}%"></i></div><div style="margin-top:10px">${taskDefs.map(t=>`<div class="task"><div class="check ${done[t.id]?'done':''}">${done[t.id]?'✓':''}</div><div style="flex:1"><b>${t.title}</b></div><span class="muted">+${t.xp} XP</span></div>`).join('')}</div>`}
+function renderTasks(){const done=data.tasks[today()]||{};const html=taskDefs.map(t=>`<div class="task"><div class="check ${done[t.id]?'done':''}">${done[t.id]?'✓':''}</div><div style="flex:1"><b>${t.title}</b><div class="muted">${t.detail}</div></div><b style="color:var(--gold)">+${t.xp} XP</b></div>`).join('');document.getElementById('dailyTasks').innerHTML=html;document.getElementById('dailyHome').innerHTML=`<div class="row"><b>${Object.keys(done).filter(k=>done[k]).length} von 4 Aufgaben</b><span class="muted">Tagesziele</span></div><div class="progress"><i style="width:${Object.keys(done).filter(k=>done[k]).length/4*100}%"></i></div><div style="margin-top:10px">${taskDefs.map(t=>`<div class="task"><div class="check ${done[t.id]?'done':''}">${done[t.id]?'✓':''}</div><div style="flex:1"><b>${t.title}</b></div><span class="muted">+${t.xp} XP</span></div>`).join('')}</div>`}
 function renderWeek(){const el=document.getElementById('week');if(!el)return;const names=['Mo','Di','Mi','Do','Fr','Sa','So'];const now=new Date();const day=(now.getDay()+6)%7;const monday=new Date(now);monday.setDate(now.getDate()-day);el.innerHTML=names.map((n,i)=>{const d=new Date(monday);d.setDate(monday.getDate()+i);const key=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;return `<div class="day"><i class="${data.studyDays.includes(key)?'on':''}">${data.studyDays.includes(key)?'✓':'·'}</i>${n}</div>`}).join('')}
 function renderBadges(){document.getElementById('badgeGrid').innerHTML=badgeDefs.map(b=>`<div class="badgecard ${data.badges.includes(b.id)?'':'locked'}"><div class="medal">${b.icon}</div><b>${b.name}</b><small>${b.desc}</small><div class="notice">${data.badges.includes(b.id)?'Freigeschaltet':'Noch gesperrt'}</div></div>`).join('')}
 function render(){renderGradeHistory();const l=level(),within=data.xp%100,acc=data.correct+data.wrong?Math.round(data.correct/(data.correct+data.wrong)*100)+'%':'–';document.getElementById('levelName').textContent=levelName(l)+' · Level '+l;document.getElementById('xpText').textContent=within+' / 100 XP';document.getElementById('xpTotal').textContent=data.xp+' XP gesamt';document.getElementById('xpBar').style.width=within+'%';document.getElementById('streakTop').textContent=data.streak+' 🔥';document.getElementById('correctTop').textContent=data.correct;document.getElementById('accuracyTop').textContent=acc;document.getElementById('homeXP').textContent=data.xp+' XP';document.getElementById('homeXPBar').style.width=within+'%';document.getElementById('homeBadges').textContent=data.badges.length+' / '+badgeDefs.length;document.getElementById('sXP').textContent=data.xp;document.getElementById('sCorrect').textContent=data.correct;document.getElementById('sAccuracy').textContent=acc;document.getElementById('sLevel').textContent=l;document.getElementById('sLevelBar').style.width=within+'%';document.getElementById('sLevelHint').textContent=`Noch ${100-within} XP bis Level ${l+1}.`;document.getElementById('sStreak').textContent=data.streak+' Tage';document.getElementById('sBest').textContent='Bisher längste Serie: '+data.bestStreak+' Tage';renderTasks();renderWeek();renderBadges()}
@@ -167,7 +168,7 @@ function renderLessons(){
  document.getElementById('vocabCount').textContent=vocabData.length+' Vokabeln';
  document.getElementById('lessonCount').textContent=units.length+' Units';
  document.getElementById('vocabProgress').style.width='100%';
- document.getElementById('lessonList').innerHTML=units.map(unit=>{
+ document.getElementById('lessonList').innerHTML='<div class="lesson-card"><div class="lesson-icon">🎲</div><div class="lesson-info"><b>Zufallsmodus</b><small>10 zufällige Vokabeln aus allen Units</small></div><button class="btn" onclick="selectGameMode(\'random\')">Auswählen</button></div>'+units.map(unit=>{
   const count=vocabData.filter(v=>v.lesson.startsWith(unit+' ·')).length;
   const id=unit.toLowerCase().replace(' ','');
   return '<div class="lesson-card"><div class="lesson-icon">📘</div><div class="lesson-info"><b>'+unit+'</b><small>'+count+' Vokabeln</small></div><button class="btn" onclick="selectGameMode(\''+id+'\')">Auswählen</button></div>';
@@ -177,7 +178,8 @@ function selectGameMode(unit){
  quizGroup=unit;
  document.getElementById('lessonList').style.display='none';
  const p=document.getElementById('quizPanel');p.style.display='block';
- p.innerHTML='<button class="back" onclick="closeLesson()">← Zurück zu den Units</button><h2 id="gameModeHeading" tabindex="-1" style="margin:8px 0">Spielmodus wählen</h2><p class="muted">'+unit.replace('unit','Unit ')+' · Wähle, wie du lernen möchtest.</p>'+
+ const unitLabel=unit==='random'?'Zufallsmodus (alle Units)':unit.replace('unit','Unit ');
+ p.innerHTML='<button class="back" onclick="closeLesson()">← Zurück zu den Units</button><h2 id="gameModeHeading" tabindex="-1" style="margin:8px 0">Spielmodus wählen</h2><p class="muted">'+unitLabel+' · Wähle, wie du lernen möchtest.</p>'+
  '<div class="lesson-card"><div class="lesson-icon">📖</div><div class="lesson-info"><b>Normale Abfrage</b><small>Zufällige Vokabeln und Übersetzungsrichtung. Ohne Zusatzregeln.</small></div><button class="btn" onclick="startQuiz(\''+unit+'\',\'normal\')">Starten</button></div>'+
  '<div class="lesson-card"><div class="lesson-icon">🔎</div><div class="lesson-info"><b>Fehlerjagd</b><small>Falsche und teilweise richtige Antworten kommen am Ende erneut.</small></div><button class="btn" onclick="startQuiz(\''+unit+'\',\'errorhunt\')">Starten</button></div>'+
  '<div class="lesson-card"><div class="lesson-icon">❤️</div><div class="lesson-info"><b>Herzsystem</b><small>Drei Herzen. Bei jedem Fehler verlierst du eines; bei null endet die Runde.</small></div><button class="btn" onclick="startQuiz(\''+unit+'\',\'hearts\')">Starten</button></div>'+
@@ -191,7 +193,7 @@ function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':
 function startQuiz(unit,mode='normal'){
  quizGroup=unit;activeGameMode=mode;errorHuntMode=mode==='errorhunt';
  const label=unit.replace('unit','Unit ');
- const pool=vocabData.filter(v=>v.lesson.startsWith(label+' ·'));
+ const pool=unit==='random'?vocabData.slice():vocabData.filter(v=>v.lesson.startsWith(label+' ·'));
  const count=mode==='boss'?20:10;
  activeWords=pool.slice().sort(()=>Math.random()-.5).slice(0,Math.min(count,pool.length));
  quizIndex=0;quizCorrect=0;quizHalf=0;quizWrong=0;hearts=3;errorWords=[];
@@ -310,8 +312,9 @@ function finishQuiz(){
  if(perfect)unlock('perfect');
  if(quizCorrect>0||quizHalf>0){addStudy();if(!data.tasks[today()])data.tasks[today()]={};data.tasks[today()].learn=true}
  if(quizCorrect>=5){data.tasks[today()]??={};data.tasks[today()].correct5=true}
+ if(quizGroup==='random'){data.tasks[today()]??={};data.tasks[today()].random=true}
  const answered=quizCorrect+quizHalf+quizWrong,points=quizCorrect+quizHalf*0.5,maxPoints=answered,percent=answered?Math.round(points/maxPoints*100):0,grade=gradeFor(percent);
- data.grades??=[];data.grades.push({date:new Date().toLocaleDateString('de-DE'),unit:quizGroup.replace('unit','Unit '),mode:({normal:'Normal',errorhunt:'Fehlerjagd',hearts:'Herzsystem',boss:'Boss-Modus',multiple:'Vier-Antworten-Quiz'})[activeGameMode]||activeGameMode,correct:quizCorrect,half:quizHalf,wrong:quizWrong,percent,grade});
+ data.grades??=[];data.grades.push({date:new Date().toLocaleDateString('de-DE'),unit:quizGroup==='random'?'Zufallsmodus':quizGroup.replace('unit','Unit '),mode:({normal:'Normal',errorhunt:'Fehlerjagd',hearts:'Herzsystem',boss:'Boss-Modus',multiple:'Vier-Antworten-Quiz'})[activeGameMode]||activeGameMode,correct:quizCorrect,half:quizHalf,wrong:quizWrong,percent,grade});
  if(data.grades.length>100)data.grades=data.grades.slice(-100);
  save();
  const lives=(activeGameMode==='hearts'||activeGameMode==='boss')?'<p class="hearts">'+('♥'.repeat(hearts))+('♡'.repeat(3-hearts))+' verbleibend</p>':'';
@@ -324,7 +327,7 @@ if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventL
 </script>
 <script>
 (() => {
-  const APP_VERSION = "1.021";
+  const APP_VERSION = "1.022";
   const VERSION_URL = "./version.json";
   let registration = null, checking = false, reloading = false, notice = null, status = null;
   function compareVersions(a,b) {
