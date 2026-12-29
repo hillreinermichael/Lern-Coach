@@ -50,9 +50,19 @@
     #appUpdateButton{border:0;border-radius:9px;padding:10px 12px;background:#3158d5;color:white;font-weight:700;white-space:nowrap;cursor:pointer}
     #appUpdateButton:disabled{opacity:.65}\n    .toast{position:fixed;left:50%;bottom:82px;transform:translateX(-50%);background:#172033;color:white;padding:11px 16px;border-radius:12px;box-shadow:var(--shadow);z-index:10;display:none;font-size:13px;white-space:nowrap}
     @media(min-width:620px){.grid{grid-template-columns:repeat(3,1fr)}.badgegrid{grid-template-columns:repeat(3,1fr)}}
+
+    .build-warning{position:fixed;inset:0;z-index:20;background:#101828a8;display:grid;place-items:center;padding:20px}.build-warning-card{width:min(460px,100%);background:#fff;color:var(--ink);border-radius:20px;padding:23px;box-shadow:0 20px 60px #0004}.build-warning-card h2{margin:0 0 10px;font-size:21px}.build-warning-card p{margin:0 0 18px;color:#475467;line-height:1.55}.build-warning-card .warning-label{display:inline-block;background:#fff3d6;color:#805600;border-radius:99px;padding:5px 10px;font-size:12px;font-weight:750;margin-bottom:12px}
   </style>
 </head>
 <body>
+<div class="build-warning" id="buildWarning" role="dialog" aria-modal="true" aria-labelledby="buildWarningTitle">
+  <div class="build-warning-card">
+    <span class="warning-label">Hinweis zur Nutzung</span>
+    <h2 id="buildWarningTitle">Lern Coach ist noch im Aufbau</h2>
+    <p>Diese App befindet sich derzeit in Entwicklung. Die enthaltenen Fragen und Antworten wurden noch nicht vollständig geprüft. Deshalb können Fehler, ungenaue Übersetzungen oder falsche Lösungen vorkommen. Bitte verwende die Ergebnisse nicht als verlässliche Leistungsbewertung.</p>
+    <button class="btn" style="width:100%" onclick="document.getElementById('buildWarning').remove()">Verstanden</button>
+  </div>
+</div>
 <div class="shell">
 <header>
   <div class="top"><div><div class="brand">Lern Coach</div><div class="sub">Lernen. Spielen. Weiterkommen.</div></div><div style="font-size:25px">✦</div></div>
@@ -103,7 +113,7 @@
   <div class="panel"><b>Hinweis</b><p class="notice">Die Statistik wird lokal auf diesem Gerät gespeichert. Bei gelöschten Browserdaten kann sie verloren gehen.</p><button class="btn secondary" onclick="exportData()">Daten exportieren</button></div>
 </section>
 </main>
-<div class="footer-version">5. Klasse (<a href="https://hillreinermichael.github.io/U11-Coach/U11-Coach-Versionshistory.md" target="_blank" rel="noopener noreferrer">V1.</a>016 by Mike)<span id="appVersionStatus" aria-live="polite">Versionsprüfung wird gestartet …</span></div>
+<div class="footer-version">5. Klasse (<a href="https://hillreinermichael.github.io/U11-Coach/U11-Coach-Versionshistory.md" target="_blank" rel="noopener noreferrer">V1.</a>017 by Mike)<span id="appVersionStatus" aria-live="polite">Versionsprüfung wird gestartet …</span></div>
 </div>
 
 <nav class="nav"><div class="navin">
@@ -308,7 +318,7 @@ if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventL
 </script>
 <script>
 (() => {
-  const APP_VERSION = "1.016";
+  const APP_VERSION = "1.017";
   const VERSION_URL = "./version.json";
   let registration = null, checking = false, reloading = false, notice = null, status = null;
   function compareVersions(a,b) {
