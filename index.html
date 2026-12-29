@@ -173,12 +173,24 @@ function showQuestion(){
  <div id="quizFeedback"></div><button class="btn secondary" id="nextQuestion" style="width:100%;display:none;margin-top:8px" onclick="quizIndex++;showQuestion()">Weiter</button>`;
  document.getElementById('quizAnswer').focus();
 }
-function normalizeAnswer(s){return String(s).toLowerCase().trim().replace(/[.!?…(),]/g,'').replace(/\s+/g,' ')}
+function normalizeAnswer(s){return String(s).toLowerCase().trim().replace(/[.!?…(),=]/g,'').replace(/\s+/g,' ')}
+function getAnswerOptions(expected){
+ const options=[];
+ expected.split(';').forEach(part=>{
+  options.push(normalizeAnswer(part));
+  const matches=[...part.matchAll(/\(([^()]*)\)/g)];
+  matches.forEach(m=>options.push(normalizeAnswer(m[1])));
+  options.push(normalizeAnswer(part.replace(/\([^()]*\)/g,'')));
+  const beforeEquals=part.split('=')[0];
+  if(beforeEquals)options.push(normalizeAnswer(beforeEquals));
+ });
+ return [...new Set(options.filter(Boolean))];
+}
 function checkAnswer(){
  const input=document.getElementById('quizAnswer');if(!input||input.disabled)return;
  const w=activeWords[quizIndex],expected=quizDirection==='de-en'?w.en:w.de;
  const answer=normalizeAnswer(input.value);
- const options=expected.split(';').map(normalizeAnswer).filter(Boolean);
+ const options=getAnswerOptions(expected);
  const ok=options.some(x=>x===answer);
  const partial=!ok&&answer.length>=3&&options.some(x=>x.startsWith(answer+' ')||x.startsWith(answer));
  input.disabled=true;
