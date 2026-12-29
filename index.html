@@ -114,7 +114,7 @@
   <div class="panel"><b>Hinweis</b><p class="notice">Die Statistik wird lokal auf diesem Gerät gespeichert. Bei gelöschten Browserdaten kann sie verloren gehen.</p><button class="btn secondary" onclick="exportData()">Daten exportieren</button></div>
 </section>
 </main>
-<div class="footer-version">5. Klasse (<a href="https://hillreinermichael.github.io/U11-Coach/U11-Coach-Versionshistory.md" target="_blank" rel="noopener noreferrer">V1.</a>018 by Mike)<span id="appVersionStatus" aria-live="polite">Versionsprüfung wird gestartet …</span></div>
+<div class="footer-version">5. Klasse (<a href="https://hillreinermichael.github.io/U11-Coach/U11-Coach-Versionshistory.md" target="_blank" rel="noopener noreferrer">V1.</a>019 by Mike)<span id="appVersionStatus" aria-live="polite">Versionsprüfung wird gestartet …</span></div>
 </div>
 
 <nav class="nav"><div class="navin">
@@ -221,7 +221,8 @@ function checkChoice(choice){
  else{quizWrong++;data.wrong++;if(activeGameMode==='boss')hearts=Math.max(0,hearts-1)}
  document.querySelectorAll('.choice-btn').forEach(b=>{b.disabled=true;if(normalizeAnswer(b.textContent)===normalizeAnswer((expected.split(';')[0]||'')))b.classList.add('correct')});
  document.getElementById('quizFeedback').innerHTML='<div class="feedback '+(ok?'good':'bad')+'">'+(ok?'Richtig! +10 XP':'Nicht richtig · Richtige Antwort: '+escapeHTML(expected))+'</div>';
- const next=document.getElementById('nextQuestion');next.style.display='block';next.textContent=activeGameMode==='boss'&&hearts===0?'Bosskampf beenden':'Weiter';save();
+ const next=document.getElementById('nextQuestion');next.style.display='block';
+ requestAnimationFrame(()=>{next.scrollIntoView({behavior:'smooth',block:'center'});next.focus({preventScroll:true})});next.textContent=activeGameMode==='boss'&&hearts===0?'Bosskampf beenden':'Weiter';save();
 }
 function startErrorHunt(){
  activeWords=errorWords.slice();errorWords=[];quizIndex=0;errorHuntMode=true;
@@ -282,6 +283,7 @@ function checkAnswer(){
  const status=ok?'Richtig! +10 XP':partial?'Teilweise richtig! +5 XP':'Noch nicht richtig';
  document.getElementById('quizFeedback').innerHTML='<div class="feedback '+(ok?'good':'bad')+'">'+status+'<br><b>Richtige Antwort: '+escapeHTML(expected)+'</b>'+(activeGameMode==='hearts'||activeGameMode==='boss'?'<br><span class="hearts">'+('♥'.repeat(hearts))+('♡'.repeat(3-hearts))+'</span>':'')+'</div>';
  const next=document.getElementById('nextQuestion');next.style.display='block';
+ requestAnimationFrame(()=>{next.scrollIntoView({behavior:'smooth',block:'center'});next.focus({preventScroll:true})});
  next.textContent=(activeGameMode==='hearts'||activeGameMode==='boss')&&hearts===0?'Runde beenden':(quizIndex===activeWords.length-1&&errorHuntMode&&errorWords.length?'Fehlerjagd starten':'Weiter');
  save();
 }
@@ -319,7 +321,7 @@ if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventL
 </script>
 <script>
 (() => {
-  const APP_VERSION = "1.018";
+  const APP_VERSION = "1.019";
   const VERSION_URL = "./version.json";
   let registration = null, checking = false, reloading = false, notice = null, status = null;
   function compareVersions(a,b) {
