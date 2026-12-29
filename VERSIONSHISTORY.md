@@ -1,5 +1,11 @@
 # Lern Coach – Versionshistorie
 
+## V1.016
+- Nach jeder Lernrunde wird eine Schulnote anhand der erreichten Punkte berechnet (1 bis 6).
+- Richtige Antworten zählen 1 Punkt, teilweise richtige Antworten 0,5 Punkte.
+- Die letzten Lernrunden mit Note und Prozentwert werden in der Statistik gespeichert.
+
+
 ## V1.015
 - Teilpunkte bei ähnlich geschriebenen Antworten ergänzt (mindestens 65 % Schreibähnlichkeit, ab vier Zeichen).
 - Bisherige Erkennung von passenden Wortanfängen bleibt erhalten.
