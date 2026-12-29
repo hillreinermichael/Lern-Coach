@@ -1,5 +1,9 @@
 # LernCoach – Versionshistorie
 
+## V1.005
+- Versionsanzeige unten im Format „5. Klasse (V1.005 by Mike)“ angepasst.
+- Versionsnummer V1. auf die Versionshistorie des U11-Coach verlinkt.
+
 ## V1.004
 - English zeigt nach Auswahl nur noch die Units 1 bis 4.
 - Beim Start einer Unit werden bis zu 10 zufällige Vokabeln aus der gesamten Unit abgefragt.
