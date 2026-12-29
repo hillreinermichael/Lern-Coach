@@ -1,5 +1,11 @@
 # LernCoach – Versionshistorie
 
+## V1.010
+- Nach Auswahl einer Unit erscheint zuerst die Auswahl des Spielmodus.
+- Normale Abfrage, Fehlerjagd und Herzsystem sind separat startbar.
+- Normale Abfragen laufen ohne Fehlerjagd-Wiederholung und ohne Herzverlust.
+- Fehlerjagd und Herzsystem aktivieren ausschließlich ihre jeweils ausgewählte Zusatzmechanik.
+
 ## V1.009
 - Herzsystem in die Quiz-Engine integriert: drei Fehler-Herzen pro Runde; bei null Herzen endet die Runde.
 - Fehlerjagd ergänzt: nach der normalen Abfrage werden ausschließlich falsch oder teilweise beantwortete Vokabeln einmal wiederholt.
