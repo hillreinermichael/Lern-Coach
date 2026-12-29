@@ -1,5 +1,10 @@
 # LernCoach – Versionshistorie
 
+## V1.009
+- Herzsystem in die Quiz-Engine integriert: drei Fehler-Herzen pro Runde; bei null Herzen endet die Runde.
+- Fehlerjagd ergänzt: nach der normalen Abfrage werden ausschließlich falsch oder teilweise beantwortete Vokabeln einmal wiederholt.
+- Spielmechaniken sind Teil der gemeinsamen Quiz-Engine und damit fachübergreifend nutzbar.
+
 ## V1.008
 - Automatische Versionsprüfung beim Aufruf und bei erneuter Rückkehr zur App ergänzt.
 - Neue veröffentlichte Versionen werden erkannt und können direkt aktualisiert werden.
