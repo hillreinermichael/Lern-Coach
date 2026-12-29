@@ -67,7 +67,7 @@
 <section id="english" class="page">
   <button class="back" onclick="openPage('home')">← Fächer</button><h1 class="page-title">English</h1><p class="muted">Unit 1 bis Unit 4 · Vokabeln lernen und abfragen.</p>
   <div class="panel"><div class="row"><b id="vocabCount">0 Vokabeln</b><span class="muted" id="lessonCount">0 Lektionen</span></div><div class="progress"><i id="vocabProgress" style="width:0%"></i></div><p class="notice">Die Lektionen orientieren sich an den Überschriften im Vokabelbuch.</p></div>
-  <div class="section-head"><h2>Einheiten und Themen</h2></div><div id="lessonList"></div>
+  <div class="section-head"><h2>Einheiten</h2></div><div id="lessonList"></div>
   <div id="quizPanel" class="panel" style="display:none"></div>
 </section>
 
@@ -141,33 +141,29 @@ let vocabData=[];
 let activeWords=[],quizIndex=0,quizCorrect=0,quizWrong=0,quizDirection='de-en',quizGroup='';
 fetch('./vocabularies.json').then(r=>r.json()).then(v=>{vocabData=v;renderLessons()}).catch(()=>{});
 function renderLessons(){
- const groupsMap=[]; const seen=new Set();
- vocabData.forEach(v=>{if(!seen.has(v.group)){seen.add(v.group);groupsMap.push({id:v.group,label:v.lesson,count:vocabData.filter(x=>x.group===v.group).length})}});
+ const units=[...new Set(vocabData.map(v=>(v.lesson.match(/^Unit \\d+/)||[])[0]).filter(Boolean))];
  document.getElementById('vocabCount').textContent=vocabData.length+' Vokabeln';
- document.getElementById('lessonCount').textContent=groupsMap.length+' Lektionen';
+ document.getElementById('lessonCount').textContent=units.length+' Units';
  document.getElementById('vocabProgress').style.width='100%';
- document.getElementById('lessonList').innerHTML=groupsMap.map(g=>`<div class="lesson-card"><div class="lesson-icon">📘</div><div class="lesson-info"><b>${g.label}</b><small>${g.count} Vokabeln</small></div><button class="btn secondary" onclick="showLesson('${g.id}')">Öffnen</button></div>`).join('');
-}
-function showLesson(id){
- quizGroup=id; const words=vocabData.filter(v=>v.group===id); const meta=words[0];
- const panel=document.getElementById('quizPanel');panel.style.display='block';
- panel.innerHTML=`<div class="row"><b>${meta.lesson}</b><button class="btn ghost" onclick="closeLesson()">Schließen ✕</button></div>
- <div class="section-head"><h2>Vokabelliste</h2><span class="muted">${words.length} Wörter</span></div>
- <div class="word-list">${words.map(w=>`<div class="word-row"><b>${escapeHTML(w.en)}</b><span>${escapeHTML(w.de)}</span></div>`).join('')}</div>
- <div class="section-head"><h2>Abfragen</h2></div><p class="muted">Wähle die Übersetzungsrichtung. Du bekommst pro Runde bis zu 10 zufällige Vokabeln.</p>
- <div class="grid"><button class="btn" onclick="startQuiz('${id}','de-en')">Deutsch → Englisch</button><button class="btn secondary" onclick="startQuiz('${id}','en-de')">Englisch → Deutsch</button></div>`;
- panel.scrollIntoView({behavior:'smooth',block:'start'});
+ document.getElementById('lessonList').innerHTML=units.map(unit=>{
+   const count=vocabData.filter(v=>v.lesson.startsWith(unit+' ·')).length;
+   const id=unit.toLowerCase().replace(' ','');
+   return '<div class="lesson-card"><div class="lesson-icon">📘</div><div class="lesson-info"><b>'+unit+'</b><small>'+count+' Vokabeln</small></div><button class="btn" onclick="startQuiz(\''+id+'\')">Starten</button></div>';
+ }).join('');
 }
 function closeLesson(){const p=document.getElementById('quizPanel');p.style.display='none';p.innerHTML=''}
 function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function startQuiz(id,dir){
- quizGroup=id;quizDirection=dir;activeWords=vocabData.filter(v=>v.group===id).slice().sort(()=>Math.random()-.5).slice(0,10);
- quizIndex=0;quizCorrect=0;quizWrong=0;showQuestion();
+function startQuiz(unit){
+ quizGroup=unit;
+ const label=unit.replace('unit','Unit ');
+ activeWords=vocabData.filter(v=>v.lesson.startsWith(label+' ·')).slice().sort(()=>Math.random()-.5).slice(0,10);
+ quizIndex=0;quizCorrect=0;quizWrong=0;
+ showQuestion();
 }
 function showQuestion(){
  const p=document.getElementById('quizPanel');p.style.display='block';
  if(quizIndex>=activeWords.length){finishQuiz();return}
- const w=activeWords[quizIndex],prompt=quizDirection==='de-en'?w.de:w.en;
+ const w=activeWords[quizIndex];quizDirection=Math.random()<0.5?'de-en':'en-de';const prompt=quizDirection==='de-en'?w.de:w.en;
  p.innerHTML=`<div class="row"><b>Vokabelrunde</b><span class="muted">${quizIndex+1} / ${activeWords.length}</span></div>
  <div class="progress"><i style="width:${quizIndex/activeWords.length*100}%"></i></div>
  <div class="quiz-hint">${quizDirection==='de-en'?'Übersetze ins Englische':'Übersetze ins Deutsche'}</div>
@@ -198,7 +194,7 @@ function finishQuiz(){
  if(quizCorrect>0){addStudy();if(!data.tasks[today()])data.tasks[today()]={};data.tasks[today()].learn=true}
  if(quizCorrect>=5){data.tasks[today()]??={};data.tasks[today()].correct5=true}
  save();
- p.innerHTML=`<div class="empty"><div class="big">🏁</div><h3>Runde abgeschlossen</h3><p>${quizCorrect} von ${activeWords.length} richtig beantwortet.</p><h2>+${quizCorrect*10} XP</h2><button class="btn" onclick="startQuiz('${quizGroup}','${quizDirection}')">Noch eine Runde</button> <button class="btn secondary" onclick="showLesson('${quizGroup}')">Zur Vokabelliste</button></div>`;
+ p.innerHTML=`<div class="empty"><div class="big">🏁</div><h3>Runde abgeschlossen</h3><p>${quizCorrect} von ${activeWords.length} richtig beantwortet.</p><h2>+${quizCorrect*10} XP</h2><button class="btn" onclick="startQuiz('${quizGroup}')">Noch eine Runde</button> <button class="btn secondary" onclick="closeLesson()">Zur Vokabelliste</button></div>`;
 }
 
 document.getElementById('todayLabel').textContent=new Date().toLocaleDateString('de-DE',{weekday:'long',day:'2-digit',month:'2-digit'});
