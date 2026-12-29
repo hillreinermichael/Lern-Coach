@@ -1,5 +1,11 @@
 # Lern Coach – Versionshistorie
 
+## V1.013
+- Boss-Modus ergänzt: 20 Fragen und drei Leben.
+- Vier-Antworten-Quiz ergänzt: vier Übersetzungsmöglichkeiten pro Frage.
+- Beide Modi sind nach Auswahl einer Unit separat startbar.
+
+
 ## V1.012
 - Vokabeln für Unit 5 und Unit 6 anhand der hochgeladenen Buchseiten ergänzt.
 - Einheiten-Auswahl auf Unit 1 bis Unit 6 erweitert.
