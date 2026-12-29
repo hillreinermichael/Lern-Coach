@@ -102,6 +102,7 @@
   <div class="panel"><b>Hinweis</b><p class="notice">Die Statistik wird lokal auf diesem Gerät gespeichert. Bei gelöschten Browserdaten kann sie verloren gehen.</p><button class="btn secondary" onclick="exportData()">Daten exportieren</button></div>
 </section>
 </main>
+<div class="footer-version">5. Klasse (<a href="https://hillreinermichael.github.io/U11-Coach/U11-Coach-Versionshistory.md" target="_blank" rel="noopener noreferrer">V1.</a>010 by Mike)<span id="appVersionStatus" aria-live="polite">Versionsprüfung wird gestartet …</span></div>
 </div>
 
 <nav class="nav"><div class="navin">
@@ -110,7 +111,7 @@
 <button data-page="achievements" onclick="openPage('achievements')"><span>🏅</span>Erfolge</button>
 <button data-page="stats" onclick="openPage('stats')"><span>▥</span>Statistik</button>
 </div></nav>
-<div class="toast" id="toast"></div>\n<div class="footer-version">5. Klasse (<a href="https://hillreinermichael.github.io/U11-Coach/U11-Coach-Versionshistory.md" target="_blank" rel="noopener noreferrer">V1.</a>010 by Mike)</div>
+<div class="toast" id="toast"></div>
 <script>
 const KEY='lerncoach-save-v1';
 const defaults={xp:0,correct:0,wrong:0,streak:0,bestStreak:0,lastStudy:null,studyDays:[],tasks:{},badges:[]};
@@ -305,5 +306,4 @@ if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventL
   window.setInterval(()=>{if(document.visibilityState==="visible")checkVersion()},15*60*1000);
 })();
 </script>
-<div class="footer-version" style="margin-top:-14px;padding-top:0"><span id="appVersionStatus" aria-live="polite">Versionsprüfung wird gestartet …</span></div>
 </body></html>
