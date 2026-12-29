@@ -41,7 +41,7 @@
     .feedback{border-radius:12px;padding:12px;margin:10px 0;font-size:13px}
     .game-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:9px 0 14px}
     .hearts{font-size:20px;letter-spacing:2px;color:#dc3545;white-space:nowrap}
-    .game-tag{font-size:11px;font-weight:700;color:#3157d5;background:#edf1ff;border-radius:99px;padding:5px 9px}.feedback.good{background:#e5f6ed;color:#11633f}.feedback.bad{background:#fff0e8;color:#8a3c19}
+    .game-tag{font-size:11px;font-weight:700;color:#3157d5;background:#edf1ff;border-radius:99px;padding:5px 9px}.choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:15px 0}.choice-btn{min-height:58px;padding:10px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-weight:650}.choice-btn:disabled{opacity:.75}.choice-btn.correct{border-color:var(--green);background:#e5f6ed;color:#11633f}.feedback.good{background:#e5f6ed;color:#11633f}.feedback.bad{background:#fff0e8;color:#8a3c19}
     .footer-version{max-width:760px;margin:18px auto 0;padding:0 16px 18px;color:#8790a3;font-size:12px;text-align:center;line-height:1.5}.footer-version a{color:inherit;text-decoration:none}.footer-version a:hover{text-decoration:underline}
     #appVersionStatus{display:block;margin-top:5px;font-size:11px;color:#8790a3}
     #appUpdateNotice{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);width:min(92vw,440px);padding:14px 16px;background:#fff;border:1px solid #d8deea;border-radius:14px;box-shadow:0 8px 30px rgba(20,30,60,.18);z-index:100;display:flex;align-items:center;gap:12px;justify-content:space-between}
@@ -165,16 +165,20 @@ function selectGameMode(unit){
  quizGroup=unit;
  const p=document.getElementById('quizPanel');p.style.display='block';
  p.innerHTML='<button class="back" onclick="closeLesson()">← Zurück zu den Units</button><h2 style="margin:8px 0">Spielmodus wählen</h2><p class="muted">'+unit.replace('unit','Unit ')+' · Wähle, wie du lernen möchtest.</p>'+
- '<div class="lesson-card"><div class="lesson-icon">📖</div><div class="lesson-info"><b>Normale Abfrage</b><small>Zufällige Vokabeln und Übersetzungsrichtung. Ohne Zusatzregeln.</small></div><button class="btn" onclick="startQuiz(\''+unit+'\',\'normal\')">Starten</button></div>'+
- '<div class="lesson-card"><div class="lesson-icon">🔎</div><div class="lesson-info"><b>Fehlerjagd</b><small>Falsche und teilweise richtige Antworten kommen am Ende erneut.</small></div><button class="btn" onclick="startQuiz(\''+unit+'\',\'errorhunt\')">Starten</button></div>'+
- '<div class="lesson-card"><div class="lesson-icon">❤️</div><div class="lesson-info"><b>Herzsystem</b><small>Drei Herzen. Bei jedem Fehler verlierst du eines; bei null endet die Runde.</small></div><button class="btn" onclick="startQuiz(\''+unit+'\',\'hearts\')">Starten</button></div>';
+ '<div class="lesson-card"><div class="lesson-icon">📖</div><div class="lesson-info"><b>Normale Abfrage</b><small>Zufällige Vokabeln und Übersetzungsrichtung. Ohne Zusatzregeln.</small></div><button class="btn" onclick="startQuiz(\\''+unit+'\\',\\'normal\\')">Starten</button></div>'+
+ '<div class="lesson-card"><div class="lesson-icon">🔎</div><div class="lesson-info"><b>Fehlerjagd</b><small>Falsche und teilweise richtige Antworten kommen am Ende erneut.</small></div><button class="btn" onclick="startQuiz(\\''+unit+'\\',\\'errorhunt\\')">Starten</button></div>'+
+ '<div class="lesson-card"><div class="lesson-icon">❤️</div><div class="lesson-info"><b>Herzsystem</b><small>Drei Herzen. Bei jedem Fehler verlierst du eines; bei null endet die Runde.</small></div><button class="btn" onclick="startQuiz(\\''+unit+'\\',\\'hearts\\')">Starten</button></div>'+
+ '<div class="lesson-card"><div class="lesson-icon">🏆</div><div class="lesson-info"><b>Boss-Modus</b><small>20 Fragen, drei Leben. Schaffst du den Endgegner?</small></div><button class="btn" onclick="startQuiz(\\''+unit+'\\',\\'boss\\')">Starten</button></div>'+
+ '<div class="lesson-card"><div class="lesson-icon">🎯</div><div class="lesson-info"><b>Vier-Antworten-Quiz</b><small>Wähle bei jeder Vokabel die richtige Übersetzung aus vier Antworten.</small></div><button class="btn" onclick="startQuiz(\\''+unit+'\\',\\'multiple\\')">Starten</button></div>';
 }
 function closeLesson(){const p=document.getElementById('quizPanel');p.style.display='none';p.innerHTML=''}
 function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function startQuiz(unit,mode='normal'){
  quizGroup=unit;activeGameMode=mode;errorHuntMode=mode==='errorhunt';
  const label=unit.replace('unit','Unit ');
- activeWords=vocabData.filter(v=>v.lesson.startsWith(label+' ·')).slice().sort(()=>Math.random()-.5).slice(0,10);
+ const pool=vocabData.filter(v=>v.lesson.startsWith(label+' ·'));
+ const count=mode==='boss'?20:10;
+ activeWords=pool.slice().sort(()=>Math.random()-.5).slice(0,Math.min(count,pool.length));
  quizIndex=0;quizCorrect=0;quizHalf=0;quizWrong=0;hearts=3;errorWords=[];
  showQuestion();
 }
@@ -182,15 +186,30 @@ function showQuestion(){
  const p=document.getElementById('quizPanel');p.style.display='block';
  if(quizIndex>=activeWords.length){advanceQuiz();return}
  const w=activeWords[quizIndex];quizDirection=Math.random()<0.5?'de-en':'en-de';const prompt=quizDirection==='de-en'?w.de:w.en;
- p.innerHTML=`<div class="row"><b>${errorHuntMode?'Fehlerjagd':'Vokabelrunde'}</b><span class="muted">${quizIndex+1} / ${activeWords.length}</span></div>
- <div class="game-meta"><span class="game-tag">${errorHuntMode?'Nur deine Fehler':'Zufällige Abfrage'}</span><span class="hearts" aria-label="${hearts} Leben">${'♥'.repeat(hearts)}${'♡'.repeat(3-hearts)}</span></div>
- <div class="progress"><i style="width:${quizIndex/activeWords.length*100}%"></i></div>
- <div class="quiz-hint">${quizDirection==='de-en'?'Übersetze ins Englische':'Übersetze ins Deutsche'}</div>
- <div class="quiz-word">${escapeHTML(prompt)}</div>
- <input id="quizAnswer" class="quiz-input" autocomplete="off" placeholder="Deine Antwort" onkeydown="if(event.key==='Enter')checkAnswer()">
- <button class="btn" style="width:100%" onclick="checkAnswer()">Antwort prüfen</button>
- <div id="quizFeedback"></div><button class="btn secondary" id="nextQuestion" style="width:100%;display:none;margin-top:8px" onclick="advanceQuiz()">Weiter</button>`;
- document.getElementById('quizAnswer').focus();
+ const isHearts=activeGameMode==='hearts'||activeGameMode==='boss';
+ const modeTitle=activeGameMode==='boss'?'Boss-Modus':activeGameMode==='multiple'?'Vier-Antworten-Quiz':errorHuntMode?'Fehlerjagd':'Vokabelrunde';
+ const modeTag=activeGameMode==='boss'?'20 Fragen · Bosskampf':activeGameMode==='multiple'?'Eine Antwort ist richtig':errorHuntMode?'Nur deine Fehler':activeGameMode==='hearts'?'Drei Leben':'Zufällige Abfrage';
+ let body='';
+ if(activeGameMode==='multiple'){
+  const correctRaw=(quizDirection==='de-en'?w.en:w.de).split(';')[0].trim();
+  const candidates=vocabData.filter(v=>v.id!==w.id).map(v=>(quizDirection==='de-en'?v.en:v.de).split(';')[0].trim()).filter(x=>x&&normalizeAnswer(x)!==normalizeAnswer(correctRaw));
+  const distractors=[...new Set(candidates)].sort(()=>Math.random()-.5).slice(0,3);
+  const choices=[correctRaw,...distractors].sort(()=>Math.random()-.5);
+  body='<div class="quiz-hint">Wähle die richtige Übersetzung</div><div class="quiz-word">'+escapeHTML(prompt)+'</div><div class="choice-grid">'+choices.map((c,i)=>'<button class="choice-btn" onclick="checkChoice('+JSON.stringify(c).replace(/'/g,"&#39;")+')" >'+escapeHTML(c)+'</button>').join('')+'</div><div id="quizFeedback"></div><button class="btn secondary" id="nextQuestion" style="width:100%;display:none;margin-top:8px" onclick="advanceQuiz()">Weiter</button>';
+ }else{
+  body='<div class="quiz-hint">'+(quizDirection==='de-en'?'Übersetze ins Englische':'Übersetze ins Deutsche')+'</div><div class="quiz-word">'+escapeHTML(prompt)+'</div><input id="quizAnswer" class="quiz-input" autocomplete="off" placeholder="Deine Antwort" onkeydown="if(event.key===\'Enter\')checkAnswer()"><button class="btn" style="width:100%" onclick="checkAnswer()">Antwort prüfen</button><div id="quizFeedback"></div><button class="btn secondary" id="nextQuestion" style="width:100%;display:none;margin-top:8px" onclick="advanceQuiz()">Weiter</button>';
+ }
+ p.innerHTML='<div class="row"><b>'+modeTitle+'</b><span class="muted">'+(quizIndex+1)+' / '+activeWords.length+'</span></div><div class="game-meta"><span class="game-tag">'+modeTag+'</span>'+(isHearts?'<span class="hearts" aria-label="'+hearts+' Leben">'+('♥'.repeat(hearts))+('♡'.repeat(3-hearts))+'</span>':'')+'</div><div class="progress"><i style="width="'+(quizIndex/activeWords.length*100)+'%"></i></div>'+body;
+ const input=document.getElementById('quizAnswer');if(input)input.focus();
+}
+function checkChoice(choice){
+ const w=activeWords[quizIndex],expected=quizDirection==='de-en'?w.en:w.de;
+ const accepted=getAnswerOptions(expected);const ok=accepted.includes(normalizeAnswer(choice));
+ if(ok){quizCorrect++;data.correct++;data.xp+=10;addStudy();checkBadges()}
+ else{quizWrong++;data.wrong++;if(activeGameMode==='boss')hearts=Math.max(0,hearts-1)}
+ document.querySelectorAll('.choice-btn').forEach(b=>{b.disabled=true;if(normalizeAnswer(b.textContent)===normalizeAnswer((expected.split(';')[0]||'')))b.classList.add('correct')});
+ document.getElementById('quizFeedback').innerHTML='<div class="feedback '+(ok?'good':'bad')+'">'+(ok?'Richtig! +10 XP':'Nicht richtig · Richtige Antwort: '+escapeHTML(expected))+'</div>';
+ const next=document.getElementById('nextQuestion');next.style.display='block';next.textContent=activeGameMode==='boss'&&hearts===0?'Bosskampf beenden':'Weiter';save();
 }
 function startErrorHunt(){
  activeWords=errorWords.slice();errorWords=[];quizIndex=0;errorHuntMode=true;
@@ -219,22 +238,27 @@ function getAnswerOptions(expected){
 function checkAnswer(){
  const input=document.getElementById('quizAnswer');if(!input||input.disabled)return;
  const w=activeWords[quizIndex],expected=quizDirection==='de-en'?w.en:w.de;
- const answer=normalizeAnswer(input.value);
- const options=getAnswerOptions(expected);
- const ok=options.some(x=>x===answer);
+ const answer=normalizeAnswer(input.value),options=getAnswerOptions(expected),ok=options.some(x=>x===answer);
  const partial=!ok&&answer.length>=3&&options.some(x=>x.startsWith(answer+' ')||x.startsWith(answer));
  input.disabled=true;
  if(ok){quizCorrect++;data.correct++;data.xp+=10;addStudy();checkBadges()}
  else{
   if(partial){quizHalf++;data.xp+=5;addStudy()}else{quizWrong++;data.wrong++}
-  if(activeGameMode==='hearts')hearts=Math.max(0,hearts-1);
+  if(activeGameMode==='hearts'||activeGameMode==='boss')hearts=Math.max(0,hearts-1);
   if(errorHuntMode&&!errorWords.some(item=>item.id===w.id))errorWords.push(w);
  }
- const status=ok?'Richtig! +10 XP':partial?'Teilweise richtig! +5 XP · ein Herz verloren':'Noch nicht richtig · ein Herz verloren';
- document.getElementById('quizFeedback').innerHTML=`<div class="feedback ${ok?'good':'bad'}">${status}<br><b>Richtige Antwort: ${escapeHTML(expected)}</b><br><span class="hearts">${'♥'.repeat(hearts)}${'♡'.repeat(3-hearts)}</span></div>`;
+ const status=ok?'Richtig! +10 XP':partial?'Teilweise richtig! +5 XP':'Noch nicht richtig';
+ document.getElementById('quizFeedback').innerHTML='<div class="feedback '+(ok?'good':'bad')+'">'+status+'<br><b>Richtige Antwort: '+escapeHTML(expected)+'</b>'+(activeGameMode==='hearts'||activeGameMode==='boss'?'<br><span class="hearts">'+('♥'.repeat(hearts))+('♡'.repeat(3-hearts))+'</span>':'')+'</div>';
  const next=document.getElementById('nextQuestion');next.style.display='block';
- next.textContent=activeGameMode==='hearts'&&hearts===0?'Ergebnis anzeigen':(quizIndex===activeWords.length-1&&errorHuntMode&&errorWords.length?'Fehlerjagd starten':'Weiter');
+ next.textContent=(activeGameMode==='hearts'||activeGameMode==='boss')&&hearts===0?'Runde beenden':(quizIndex===activeWords.length-1&&errorHuntMode&&errorWords.length?'Fehlerjagd starten':'Weiter');
  save();
+}
+function advanceQuiz(){
+ if((activeGameMode==='hearts'||activeGameMode==='boss')&&hearts<=0){finishQuiz();return}
+ quizIndex++;
+ if(quizIndex<activeWords.length){showQuestion();return}
+ if(errorHuntMode&&errorWords.length){startErrorHunt();return}
+ finishQuiz();
 }
 function finishQuiz(){
  const p=document.getElementById('quizPanel');
@@ -243,16 +267,17 @@ function finishQuiz(){
  if(quizCorrect>0||quizHalf>0){addStudy();if(!data.tasks[today()])data.tasks[today()]={};data.tasks[today()].learn=true}
  if(quizCorrect>=5){data.tasks[today()]??={};data.tasks[today()].correct5=true}
  save();
- p.innerHTML=`<div class="empty"><div class="big">🏁</div><h3>Runde abgeschlossen</h3><p>${quizCorrect} richtig, ${quizHalf} teilweise richtig, ${quizWrong} falsch.</p><p class="hearts">${'♥'.repeat(hearts)}${'♡'.repeat(3-hearts)} verbleibend</p><p>${errorHuntMode?'Fehlerjagd abgeschlossen.':'Fehlerjagd wurde '+(errorWords.length?'durchgeführt.':'nicht benötigt.')}</p><h2>+${quizCorrect*10+quizHalf*5} XP</h2><button class="btn" onclick="startQuiz('${quizGroup}')">Noch eine Runde</button> <button class="btn secondary" onclick="closeLesson()">Zurück</button></div>`;
+ const lives=(activeGameMode==='hearts'||activeGameMode==='boss')?'<p class="hearts">'+('♥'.repeat(hearts))+('♡'.repeat(3-hearts))+' verbleibend</p>':'';
+ const result=activeGameMode==='boss'?(hearts===0?'Der Boss hat gewonnen. Versuch es erneut!':quizCorrect===activeWords.length?'Boss besiegt!':'Bosskampf abgeschlossen.'):'Runde abgeschlossen.';
+ p.innerHTML='<div class="empty"><div class="big">'+(activeGameMode==='boss'?'🏆':'🏁')+'</div><h3>'+result+'</h3><p>'+quizCorrect+' richtig, '+quizHalf+' teilweise richtig, '+quizWrong+' falsch.</p>'+lives+'<h2>+'+(quizCorrect*10+quizHalf*5)+' XP</h2><button class="btn" onclick="startQuiz(\''+quizGroup+'\',\''+activeGameMode+'\')">Noch eine Runde</button> <button class="btn secondary" onclick="closeLesson()">Zurück</button></div>';
 }
-
 document.getElementById('todayLabel').textContent=new Date().toLocaleDateString('de-DE',{weekday:'long',day:'2-digit',month:'2-digit'});
 render();
 if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}))}
 </script>
 <script>
 (() => {
-  const APP_VERSION = "1.012";
+  const APP_VERSION = "1.013";
   const VERSION_URL = "./version.json";
   let registration = null, checking = false, reloading = false, notice = null, status = null;
   function compareVersions(a,b) {
