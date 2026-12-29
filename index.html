@@ -110,7 +110,7 @@
 <button data-page="achievements" onclick="openPage('achievements')"><span>🏅</span>Erfolge</button>
 <button data-page="stats" onclick="openPage('stats')"><span>▥</span>Statistik</button>
 </div></nav>
-<div class="toast" id="toast"></div>\n<div class="footer-version">5. Klasse (<a href="https://hillreinermichael.github.io/U11-Coach/U11-Coach-Versionshistory.md" target="_blank" rel="noopener noreferrer">V1.</a>009 by Mike)</div>
+<div class="toast" id="toast"></div>\n<div class="footer-version">5. Klasse (<a href="https://hillreinermichael.github.io/U11-Coach/U11-Coach-Versionshistory.md" target="_blank" rel="noopener noreferrer">V1.</a>010 by Mike)</div>
 <script>
 const KEY='lerncoach-save-v1';
 const defaults={xp:0,correct:0,wrong:0,streak:0,bestStreak:0,lastStudy:null,studyDays:[],tasks:{},badges:[]};
@@ -147,7 +147,7 @@ let toastTimer;function toast(s){const el=document.getElementById('toast');el.te
 function exportData(){const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='lerncoach-fortschritt.json';a.click();URL.revokeObjectURL(a.href)}
 
 let vocabData=[];
-let activeWords=[],errorWords=[],quizIndex=0,quizCorrect=0,quizHalf=0,quizWrong=0,quizDirection='de-en',quizGroup='',hearts=3,errorHuntMode=false;
+let activeWords=[],errorWords=[],quizIndex=0,quizCorrect=0,quizHalf=0,quizWrong=0,quizDirection='de-en',quizGroup='',hearts=3,errorHuntMode=false,activeGameMode='normal';
 fetch('./vocabularies.json').then(r=>r.json()).then(v=>{vocabData=v;renderLessons()}).catch(()=>{});
 function renderLessons(){
  const units=[...new Set(vocabData.map(v=>(v.lesson.match(/^Unit \d+/)||[])[0]).filter(Boolean))];
@@ -155,18 +155,26 @@ function renderLessons(){
  document.getElementById('lessonCount').textContent=units.length+' Units';
  document.getElementById('vocabProgress').style.width='100%';
  document.getElementById('lessonList').innerHTML=units.map(unit=>{
-   const count=vocabData.filter(v=>v.lesson.startsWith(unit+' ·')).length;
-   const id=unit.toLowerCase().replace(' ','');
-   return '<div class="lesson-card"><div class="lesson-icon">📘</div><div class="lesson-info"><b>'+unit+'</b><small>'+count+' Vokabeln</small></div><button class="btn" onclick="startQuiz(\''+id+'\')">Starten</button></div>';
+  const count=vocabData.filter(v=>v.lesson.startsWith(unit+' ·')).length;
+  const id=unit.toLowerCase().replace(' ','');
+  return '<div class="lesson-card"><div class="lesson-icon">📘</div><div class="lesson-info"><b>'+unit+'</b><small>'+count+' Vokabeln</small></div><button class="btn" onclick="selectGameMode(\''+id+'\')">Auswählen</button></div>';
  }).join('');
+}
+function selectGameMode(unit){
+ quizGroup=unit;
+ const p=document.getElementById('quizPanel');p.style.display='block';
+ p.innerHTML='<button class="back" onclick="closeLesson()">← Zurück zu den Units</button><h2 style="margin:8px 0">Spielmodus wählen</h2><p class="muted">'+unit.replace('unit','Unit ')+' · Wähle, wie du lernen möchtest.</p>'+
+ '<div class="lesson-card"><div class="lesson-icon">📖</div><div class="lesson-info"><b>Normale Abfrage</b><small>Zufällige Vokabeln und Übersetzungsrichtung. Ohne Zusatzregeln.</small></div><button class="btn" onclick="startQuiz(\''+unit+'\',\'normal\')">Starten</button></div>'+
+ '<div class="lesson-card"><div class="lesson-icon">🔎</div><div class="lesson-info"><b>Fehlerjagd</b><small>Falsche und teilweise richtige Antworten kommen am Ende erneut.</small></div><button class="btn" onclick="startQuiz(\''+unit+'\',\'errorhunt\')">Starten</button></div>'+
+ '<div class="lesson-card"><div class="lesson-icon">❤️</div><div class="lesson-info"><b>Herzsystem</b><small>Drei Herzen. Bei jedem Fehler verlierst du eines; bei null endet die Runde.</small></div><button class="btn" onclick="startQuiz(\''+unit+'\',\'hearts\')">Starten</button></div>';
 }
 function closeLesson(){const p=document.getElementById('quizPanel');p.style.display='none';p.innerHTML=''}
 function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function startQuiz(unit){
- quizGroup=unit;
+function startQuiz(unit,mode='normal'){
+ quizGroup=unit;activeGameMode=mode;errorHuntMode=mode==='errorhunt';
  const label=unit.replace('unit','Unit ');
  activeWords=vocabData.filter(v=>v.lesson.startsWith(label+' ·')).slice().sort(()=>Math.random()-.5).slice(0,10);
- quizIndex=0;quizCorrect=0;quizHalf=0;quizWrong=0;hearts=3;errorWords=[];errorHuntMode=false;
+ quizIndex=0;quizCorrect=0;quizHalf=0;quizWrong=0;hearts=3;errorWords=[];
  showQuestion();
 }
 function showQuestion(){
@@ -188,10 +196,10 @@ function startErrorHunt(){
  showQuestion();
 }
 function advanceQuiz(){
- if(hearts<=0){finishQuiz();return}
+ if(activeGameMode==='hearts'&&hearts<=0){finishQuiz();return}
  quizIndex++;
  if(quizIndex<activeWords.length){showQuestion();return}
- if(!errorHuntMode&&errorWords.length){startErrorHunt();return}
+ if(errorHuntMode&&errorWords.length){startErrorHunt();return}
  finishQuiz();
 }
 function normalizeAnswer(s){return String(s).toLowerCase().trim().replace(/[.!?…(),=]/g,'').replace(/\s+/g,' ')}
@@ -218,13 +226,13 @@ function checkAnswer(){
  if(ok){quizCorrect++;data.correct++;data.xp+=10;addStudy();checkBadges()}
  else{
   if(partial){quizHalf++;data.xp+=5;addStudy()}else{quizWrong++;data.wrong++}
-  hearts=Math.max(0,hearts-1);
-  if(!errorHuntMode&&!errorWords.some(item=>item.id===w.id))errorWords.push(w);
+  if(activeGameMode==='hearts')hearts=Math.max(0,hearts-1);
+  if(errorHuntMode&&!errorWords.some(item=>item.id===w.id))errorWords.push(w);
  }
  const status=ok?'Richtig! +10 XP':partial?'Teilweise richtig! +5 XP · ein Herz verloren':'Noch nicht richtig · ein Herz verloren';
  document.getElementById('quizFeedback').innerHTML=`<div class="feedback ${ok?'good':'bad'}">${status}<br><b>Richtige Antwort: ${escapeHTML(expected)}</b><br><span class="hearts">${'♥'.repeat(hearts)}${'♡'.repeat(3-hearts)}</span></div>`;
  const next=document.getElementById('nextQuestion');next.style.display='block';
- next.textContent=hearts===0?'Ergebnis anzeigen':(quizIndex===activeWords.length-1&&!errorHuntMode&&errorWords.length?'Fehlerjagd starten':'Weiter');
+ next.textContent=activeGameMode==='hearts'&&hearts===0?'Ergebnis anzeigen':(quizIndex===activeWords.length-1&&errorHuntMode&&errorWords.length?'Fehlerjagd starten':'Weiter');
  save();
 }
 function finishQuiz(){
@@ -243,7 +251,7 @@ if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventL
 </script>
 <script>
 (() => {
-  const APP_VERSION = "1.009";
+  const APP_VERSION = "1.010";
   const VERSION_URL = "./version.json";
   let registration = null, checking = false, reloading = false, notice = null, status = null;
   function compareVersions(a,b) {
