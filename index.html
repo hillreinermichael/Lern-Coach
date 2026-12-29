@@ -38,7 +38,10 @@
     .word-list{max-height:300px;overflow:auto;margin-top:12px}.word-row{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
     .quiz-word{font-size:25px;font-weight:800;text-align:center;padding:24px 8px 12px}.quiz-hint{text-align:center;color:var(--muted);font-size:12px}
     .quiz-input{width:100%;padding:13px;border:1px solid var(--line);border-radius:12px;margin:14px 0}
-    .feedback{border-radius:12px;padding:12px;margin:10px 0;font-size:13px}.feedback.good{background:#e5f6ed;color:#11633f}.feedback.bad{background:#fff0e8;color:#8a3c19}
+    .feedback{border-radius:12px;padding:12px;margin:10px 0;font-size:13px}
+    .game-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:9px 0 14px}
+    .hearts{font-size:20px;letter-spacing:2px;color:#dc3545;white-space:nowrap}
+    .game-tag{font-size:11px;font-weight:700;color:#3157d5;background:#edf1ff;border-radius:99px;padding:5px 9px}.feedback.good{background:#e5f6ed;color:#11633f}.feedback.bad{background:#fff0e8;color:#8a3c19}
     .footer-version{max-width:760px;margin:18px auto 0;padding:0 16px 18px;color:#8790a3;font-size:12px;text-align:center;line-height:1.5}.footer-version a{color:inherit;text-decoration:none}.footer-version a:hover{text-decoration:underline}
     #appVersionStatus{display:block;margin-top:5px;font-size:11px;color:#8790a3}
     #appUpdateNotice{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);width:min(92vw,440px);padding:14px 16px;background:#fff;border:1px solid #d8deea;border-radius:14px;box-shadow:0 8px 30px rgba(20,30,60,.18);z-index:100;display:flex;align-items:center;gap:12px;justify-content:space-between}
@@ -107,7 +110,7 @@
 <button data-page="achievements" onclick="openPage('achievements')"><span>🏅</span>Erfolge</button>
 <button data-page="stats" onclick="openPage('stats')"><span>▥</span>Statistik</button>
 </div></nav>
-<div class="toast" id="toast"></div>\n<div class="footer-version">5. Klasse (<a href="https://hillreinermichael.github.io/U11-Coach/U11-Coach-Versionshistory.md" target="_blank" rel="noopener noreferrer">V1.</a>008 by Mike)</div>
+<div class="toast" id="toast"></div>\n<div class="footer-version">5. Klasse (<a href="https://hillreinermichael.github.io/U11-Coach/U11-Coach-Versionshistory.md" target="_blank" rel="noopener noreferrer">V1.</a>009 by Mike)</div>
 <script>
 const KEY='lerncoach-save-v1';
 const defaults={xp:0,correct:0,wrong:0,streak:0,bestStreak:0,lastStudy:null,studyDays:[],tasks:{},badges:[]};
@@ -144,7 +147,7 @@ let toastTimer;function toast(s){const el=document.getElementById('toast');el.te
 function exportData(){const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='lerncoach-fortschritt.json';a.click();URL.revokeObjectURL(a.href)}
 
 let vocabData=[];
-let activeWords=[],quizIndex=0,quizCorrect=0,quizHalf=0,quizWrong=0,quizDirection='de-en',quizGroup='';
+let activeWords=[],errorWords=[],quizIndex=0,quizCorrect=0,quizHalf=0,quizWrong=0,quizDirection='de-en',quizGroup='',hearts=3,errorHuntMode=false;
 fetch('./vocabularies.json').then(r=>r.json()).then(v=>{vocabData=v;renderLessons()}).catch(()=>{});
 function renderLessons(){
  const units=[...new Set(vocabData.map(v=>(v.lesson.match(/^Unit \d+/)||[])[0]).filter(Boolean))];
@@ -163,21 +166,33 @@ function startQuiz(unit){
  quizGroup=unit;
  const label=unit.replace('unit','Unit ');
  activeWords=vocabData.filter(v=>v.lesson.startsWith(label+' ·')).slice().sort(()=>Math.random()-.5).slice(0,10);
- quizIndex=0;quizCorrect=0;quizHalf=0;quizWrong=0;
+ quizIndex=0;quizCorrect=0;quizHalf=0;quizWrong=0;hearts=3;errorWords=[];errorHuntMode=false;
  showQuestion();
 }
 function showQuestion(){
  const p=document.getElementById('quizPanel');p.style.display='block';
- if(quizIndex>=activeWords.length){finishQuiz();return}
+ if(quizIndex>=activeWords.length){advanceQuiz();return}
  const w=activeWords[quizIndex];quizDirection=Math.random()<0.5?'de-en':'en-de';const prompt=quizDirection==='de-en'?w.de:w.en;
- p.innerHTML=`<div class="row"><b>Vokabelrunde</b><span class="muted">${quizIndex+1} / ${activeWords.length}</span></div>
+ p.innerHTML=`<div class="row"><b>${errorHuntMode?'Fehlerjagd':'Vokabelrunde'}</b><span class="muted">${quizIndex+1} / ${activeWords.length}</span></div>
+ <div class="game-meta"><span class="game-tag">${errorHuntMode?'Nur deine Fehler':'Zufällige Abfrage'}</span><span class="hearts" aria-label="${hearts} Leben">${'♥'.repeat(hearts)}${'♡'.repeat(3-hearts)}</span></div>
  <div class="progress"><i style="width:${quizIndex/activeWords.length*100}%"></i></div>
  <div class="quiz-hint">${quizDirection==='de-en'?'Übersetze ins Englische':'Übersetze ins Deutsche'}</div>
  <div class="quiz-word">${escapeHTML(prompt)}</div>
  <input id="quizAnswer" class="quiz-input" autocomplete="off" placeholder="Deine Antwort" onkeydown="if(event.key==='Enter')checkAnswer()">
  <button class="btn" style="width:100%" onclick="checkAnswer()">Antwort prüfen</button>
- <div id="quizFeedback"></div><button class="btn secondary" id="nextQuestion" style="width:100%;display:none;margin-top:8px" onclick="quizIndex++;showQuestion()">Weiter</button>`;
+ <div id="quizFeedback"></div><button class="btn secondary" id="nextQuestion" style="width:100%;display:none;margin-top:8px" onclick="advanceQuiz()">Weiter</button>`;
  document.getElementById('quizAnswer').focus();
+}
+function startErrorHunt(){
+ activeWords=errorWords.slice();errorWords=[];quizIndex=0;errorHuntMode=true;
+ showQuestion();
+}
+function advanceQuiz(){
+ if(hearts<=0){finishQuiz();return}
+ quizIndex++;
+ if(quizIndex<activeWords.length){showQuestion();return}
+ if(!errorHuntMode&&errorWords.length){startErrorHunt();return}
+ finishQuiz();
 }
 function normalizeAnswer(s){return String(s).toLowerCase().trim().replace(/[.!?…(),=]/g,'').replace(/\s+/g,' ')}
 function getAnswerOptions(expected){
@@ -201,21 +216,25 @@ function checkAnswer(){
  const partial=!ok&&answer.length>=3&&options.some(x=>x.startsWith(answer+' ')||x.startsWith(answer));
  input.disabled=true;
  if(ok){quizCorrect++;data.correct++;data.xp+=10;addStudy();checkBadges()}
- else if(partial){quizHalf++;data.xp+=5;addStudy()}
- else{quizWrong++;data.wrong++}
- const status=ok?'Richtig! +10 XP':partial?'Teilweise richtig! +5 XP':'Noch nicht richtig.';
- document.getElementById('quizFeedback').innerHTML=`<div class="feedback ${ok||partial?'good':'bad'}">${status}<br><b>Richtige Antwort: ${escapeHTML(expected)}</b></div>`;
- document.getElementById('nextQuestion').style.display='block';
+ else{
+  if(partial){quizHalf++;data.xp+=5;addStudy()}else{quizWrong++;data.wrong++}
+  hearts=Math.max(0,hearts-1);
+  if(!errorHuntMode&&!errorWords.some(item=>item.id===w.id))errorWords.push(w);
+ }
+ const status=ok?'Richtig! +10 XP':partial?'Teilweise richtig! +5 XP · ein Herz verloren':'Noch nicht richtig · ein Herz verloren';
+ document.getElementById('quizFeedback').innerHTML=`<div class="feedback ${ok?'good':'bad'}">${status}<br><b>Richtige Antwort: ${escapeHTML(expected)}</b><br><span class="hearts">${'♥'.repeat(hearts)}${'♡'.repeat(3-hearts)}</span></div>`;
+ const next=document.getElementById('nextQuestion');next.style.display='block';
+ next.textContent=hearts===0?'Ergebnis anzeigen':(quizIndex===activeWords.length-1&&!errorHuntMode&&errorWords.length?'Fehlerjagd starten':'Weiter');
  save();
 }
 function finishQuiz(){
  const p=document.getElementById('quizPanel');
- const perfect=quizWrong===0&&quizCorrect>0;
+ const perfect=quizWrong===0&&quizHalf===0&&quizCorrect>0;
  if(perfect)unlock('perfect');
- if(quizCorrect>0){addStudy();if(!data.tasks[today()])data.tasks[today()]={};data.tasks[today()].learn=true}
+ if(quizCorrect>0||quizHalf>0){addStudy();if(!data.tasks[today()])data.tasks[today()]={};data.tasks[today()].learn=true}
  if(quizCorrect>=5){data.tasks[today()]??={};data.tasks[today()].correct5=true}
  save();
- p.innerHTML=`<div class="empty"><div class="big">🏁</div><h3>Runde abgeschlossen</h3><p>${quizCorrect} richtig, ${quizHalf} teilweise richtig, ${quizWrong} falsch.</p><h2>+${quizCorrect*10+quizHalf*5} XP</h2><button class="btn" onclick="startQuiz('${quizGroup}')">Noch eine Runde</button> <button class="btn secondary" onclick="closeLesson()">Zur Vokabelliste</button></div>`;
+ p.innerHTML=`<div class="empty"><div class="big">🏁</div><h3>Runde abgeschlossen</h3><p>${quizCorrect} richtig, ${quizHalf} teilweise richtig, ${quizWrong} falsch.</p><p class="hearts">${'♥'.repeat(hearts)}${'♡'.repeat(3-hearts)} verbleibend</p><p>${errorHuntMode?'Fehlerjagd abgeschlossen.':'Fehlerjagd wurde '+(errorWords.length?'durchgeführt.':'nicht benötigt.')}</p><h2>+${quizCorrect*10+quizHalf*5} XP</h2><button class="btn" onclick="startQuiz('${quizGroup}')">Noch eine Runde</button> <button class="btn secondary" onclick="closeLesson()">Zurück</button></div>`;
 }
 
 document.getElementById('todayLabel').textContent=new Date().toLocaleDateString('de-DE',{weekday:'long',day:'2-digit',month:'2-digit'});
@@ -224,7 +243,7 @@ if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventL
 </script>
 <script>
 (() => {
-  const APP_VERSION = "1.008";
+  const APP_VERSION = "1.009";
   const VERSION_URL = "./version.json";
   let registration = null, checking = false, reloading = false, notice = null, status = null;
   function compareVersions(a,b) {
