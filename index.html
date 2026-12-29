@@ -99,6 +99,7 @@
   </div>
   <div class="panel"><div class="row"><b>Level</b><b id="sLevel">1</b></div><div class="progress"><i id="sLevelBar" style="width:0%"></i></div><p class="notice" id="sLevelHint">Noch 100 XP bis Level 2.</p></div>
   <div class="panel"><b>Lernserie</b><h2 id="sStreak">0 Tage</h2><span class="muted" id="sBest">Bisher längste Serie: 0 Tage</span></div>
+  <div class="panel"><b>Letzte Noten</b><div id="gradeHistory" class="notice">Noch keine abgeschlossenen Lernrunden.</div></div>
   <div class="panel"><b>Hinweis</b><p class="notice">Die Statistik wird lokal auf diesem Gerät gespeichert. Bei gelöschten Browserdaten kann sie verloren gehen.</p><button class="btn secondary" onclick="exportData()">Daten exportieren</button></div>
 </section>
 </main>
@@ -114,7 +115,7 @@
 <div class="toast" id="toast"></div>
 <script>
 const KEY='lerncoach-save-v1';
-const defaults={xp:0,correct:0,wrong:0,streak:0,bestStreak:0,lastStudy:null,studyDays:[],tasks:{},badges:[]};
+const defaults={xp:0,correct:0,wrong:0,streak:0,bestStreak:0,lastStudy:null,studyDays:[],tasks:{},badges:[],grades:[]};
 let data=load();
 const taskDefs=[
  {id:'learn',title:'Eine Lernrunde absolvieren',detail:'Lerne mindestens eine Lektion.',xp:30},
@@ -141,7 +142,7 @@ function completeTask(id){if(data.tasks[today()]?.[id])return;data.tasks[today()
 function renderTasks(){const done=data.tasks[today()]||{};const html=taskDefs.map(t=>`<div class="task"><div class="check ${done[t.id]?'done':''}">${done[t.id]?'✓':''}</div><div style="flex:1"><b>${t.title}</b><div class="muted">${t.detail}</div></div><b style="color:var(--gold)">+${t.xp} XP</b></div>`).join('');document.getElementById('dailyTasks').innerHTML=html;document.getElementById('dailyHome').innerHTML=`<div class="row"><b>${Object.keys(done).filter(k=>done[k]).length} von 3 Aufgaben</b><span class="muted">Tagesziele</span></div><div class="progress"><i style="width:${Object.keys(done).filter(k=>done[k]).length/3*100}%"></i></div><div style="margin-top:10px">${taskDefs.map(t=>`<div class="task"><div class="check ${done[t.id]?'done':''}">${done[t.id]?'✓':''}</div><div style="flex:1"><b>${t.title}</b></div><span class="muted">+${t.xp} XP</span></div>`).join('')}</div>`}
 function renderWeek(){const el=document.getElementById('week');if(!el)return;const names=['Mo','Di','Mi','Do','Fr','Sa','So'];const now=new Date();const day=(now.getDay()+6)%7;const monday=new Date(now);monday.setDate(now.getDate()-day);el.innerHTML=names.map((n,i)=>{const d=new Date(monday);d.setDate(monday.getDate()+i);const key=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;return `<div class="day"><i class="${data.studyDays.includes(key)?'on':''}">${data.studyDays.includes(key)?'✓':'·'}</i>${n}</div>`}).join('')}
 function renderBadges(){document.getElementById('badgeGrid').innerHTML=badgeDefs.map(b=>`<div class="badgecard ${data.badges.includes(b.id)?'':'locked'}"><div class="medal">${b.icon}</div><b>${b.name}</b><small>${b.desc}</small><div class="notice">${data.badges.includes(b.id)?'Freigeschaltet':'Noch gesperrt'}</div></div>`).join('')}
-function render(){const l=level(),within=data.xp%100,acc=data.correct+data.wrong?Math.round(data.correct/(data.correct+data.wrong)*100)+'%':'–';document.getElementById('levelName').textContent=levelName(l)+' · Level '+l;document.getElementById('xpText').textContent=within+' / 100 XP';document.getElementById('xpTotal').textContent=data.xp+' XP gesamt';document.getElementById('xpBar').style.width=within+'%';document.getElementById('streakTop').textContent=data.streak+' 🔥';document.getElementById('correctTop').textContent=data.correct;document.getElementById('accuracyTop').textContent=acc;document.getElementById('homeXP').textContent=data.xp+' XP';document.getElementById('homeXPBar').style.width=within+'%';document.getElementById('homeBadges').textContent=data.badges.length+' / '+badgeDefs.length;document.getElementById('sXP').textContent=data.xp;document.getElementById('sCorrect').textContent=data.correct;document.getElementById('sAccuracy').textContent=acc;document.getElementById('sLevel').textContent=l;document.getElementById('sLevelBar').style.width=within+'%';document.getElementById('sLevelHint').textContent=`Noch ${100-within} XP bis Level ${l+1}.`;document.getElementById('sStreak').textContent=data.streak+' Tage';document.getElementById('sBest').textContent='Bisher längste Serie: '+data.bestStreak+' Tage';renderTasks();renderWeek();renderBadges()}
+function render(){renderGradeHistory();const l=level(),within=data.xp%100,acc=data.correct+data.wrong?Math.round(data.correct/(data.correct+data.wrong)*100)+'%':'–';document.getElementById('levelName').textContent=levelName(l)+' · Level '+l;document.getElementById('xpText').textContent=within+' / 100 XP';document.getElementById('xpTotal').textContent=data.xp+' XP gesamt';document.getElementById('xpBar').style.width=within+'%';document.getElementById('streakTop').textContent=data.streak+' 🔥';document.getElementById('correctTop').textContent=data.correct;document.getElementById('accuracyTop').textContent=acc;document.getElementById('homeXP').textContent=data.xp+' XP';document.getElementById('homeXPBar').style.width=within+'%';document.getElementById('homeBadges').textContent=data.badges.length+' / '+badgeDefs.length;document.getElementById('sXP').textContent=data.xp;document.getElementById('sCorrect').textContent=data.correct;document.getElementById('sAccuracy').textContent=acc;document.getElementById('sLevel').textContent=l;document.getElementById('sLevelBar').style.width=within+'%';document.getElementById('sLevelHint').textContent=`Noch ${100-within} XP bis Level ${l+1}.`;document.getElementById('sStreak').textContent=data.streak+' Tage';document.getElementById('sBest').textContent='Bisher längste Serie: '+data.bestStreak+' Tage';renderTasks();renderWeek();renderBadges()}
 function openPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0)}
 function comingSoon(s){toast(s+' wird später ergänzt.')}
 let toastTimer;function toast(s){const el=document.getElementById('toast');el.textContent=s;el.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.style.display='none',2300)}
@@ -280,16 +281,26 @@ function advanceQuiz(){
  if(errorHuntMode&&errorWords.length){startErrorHunt();return}
  finishQuiz();
 }
+function gradeFor(percent){return percent>=95?1:percent>=80?2:percent>=65?3:percent>=50?4:percent>=30?5:6}
+function gradeText(grade){return ({1:'Sehr gut',2:'Gut',3:'Befriedigend',4:'Ausreichend',5:'Mangelhaft',6:'Ungenügend'})[grade]}
+function renderGradeHistory(){
+ const el=document.getElementById('gradeHistory');if(!el)return;
+ const recent=(data.grades||[]).slice(-8).reverse();
+ el.innerHTML=recent.length?recent.map(g=>'<div class="row" style="padding:7px 0;border-bottom:1px solid var(--line)"><span>'+escapeHTML(g.unit)+' · '+escapeHTML(g.mode)+'<br><small class="muted">'+escapeHTML(g.date)+'</small></span><b>Note '+g.grade+' · '+g.percent+' %</b></div>').join(''):'Noch keine abgeschlossenen Lernrunden.';
+}
 function finishQuiz(){
  const p=document.getElementById('quizPanel');
  const perfect=quizWrong===0&&quizHalf===0&&quizCorrect>0;
  if(perfect)unlock('perfect');
  if(quizCorrect>0||quizHalf>0){addStudy();if(!data.tasks[today()])data.tasks[today()]={};data.tasks[today()].learn=true}
  if(quizCorrect>=5){data.tasks[today()]??={};data.tasks[today()].correct5=true}
+ const answered=quizCorrect+quizHalf+quizWrong,points=quizCorrect+quizHalf*0.5,maxPoints=answered,percent=answered?Math.round(points/maxPoints*100):0,grade=gradeFor(percent);
+ data.grades??=[];data.grades.push({date:new Date().toLocaleDateString('de-DE'),unit:quizGroup.replace('unit','Unit '),mode:({normal:'Normal',errorhunt:'Fehlerjagd',hearts:'Herzsystem',boss:'Boss-Modus',multiple:'Vier-Antworten-Quiz'})[activeGameMode]||activeGameMode,correct:quizCorrect,half:quizHalf,wrong:quizWrong,percent,grade});
+ if(data.grades.length>100)data.grades=data.grades.slice(-100);
  save();
  const lives=(activeGameMode==='hearts'||activeGameMode==='boss')?'<p class="hearts">'+('♥'.repeat(hearts))+('♡'.repeat(3-hearts))+' verbleibend</p>':'';
  const result=activeGameMode==='boss'?(hearts===0?'Der Boss hat gewonnen. Versuch es erneut!':quizCorrect===activeWords.length?'Boss besiegt!':'Bosskampf abgeschlossen.'):'Runde abgeschlossen.';
- p.innerHTML='<div class="empty"><div class="big">'+(activeGameMode==='boss'?'🏆':'🏁')+'</div><h3>'+result+'</h3><p>'+quizCorrect+' richtig, '+quizHalf+' teilweise richtig, '+quizWrong+' falsch.</p>'+lives+'<h2>+'+(quizCorrect*10+quizHalf*5)+' XP</h2><button class="btn" onclick="startQuiz(\''+quizGroup+'\',\''+activeGameMode+'\')">Noch eine Runde</button> <button class="btn secondary" onclick="closeLesson()">Zurück</button></div>';
+ p.innerHTML='<div class="empty"><div class="big">'+(activeGameMode==='boss'?'🏆':'🏁')+'</div><h3>'+result+'</h3><p>'+quizCorrect+' richtig, '+quizHalf+' teilweise richtig, '+quizWrong+' falsch.</p>'+lives+'<div class="panel" style="margin:14px auto;max-width:320px"><div class="muted">Deine Note</div><h2 style="font-size:38px;margin:5px 0">Note '+grade+'</h2><b>'+gradeText(grade)+'</b><p>'+percent+' % · '+points.toLocaleString('de-DE')+' von '+maxPoints+' Punkten</p></div><h2>+'+(quizCorrect*10+quizHalf*5)+' XP</h2><button class="btn" onclick="startQuiz(\\''+quizGroup+'\\',\\''+activeGameMode+'\\')">Noch eine Runde</button> <button class="btn secondary" onclick="closeLesson()">Zurück</button></div>';
 }
 document.getElementById('todayLabel').textContent=new Date().toLocaleDateString('de-DE',{weekday:'long',day:'2-digit',month:'2-digit'});
 render();
@@ -297,7 +308,7 @@ if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventL
 </script>
 <script>
 (() => {
-  const APP_VERSION = "1.015";
+  const APP_VERSION = "1.016";
   const VERSION_URL = "./version.json";
   let registration = null, checking = false, reloading = false, notice = null, status = null;
   function compareVersions(a,b) {
