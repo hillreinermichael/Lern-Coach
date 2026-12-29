@@ -235,11 +235,31 @@ function getAnswerOptions(expected){
  });
  return [...new Set(options.filter(Boolean))];
 }
+function spellingSimilarity(a,b){
+ a=normalizeAnswer(a);b=normalizeAnswer(b);
+ if(!a||!b)return 0;
+ const prev=Array.from({length:b.length+1},(_,i)=>i);
+ for(let i=1;i<=a.length;i++){
+  const cur=[i];
+  for(let j=1;j<=b.length;j++)cur[j]=Math.min(cur[j-1]+1,prev[j]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));
+  for(let j=1;j<=b.length;j++)prev[j]=cur[j];
+ }
+ return 1-prev[b.length]/Math.max(a.length,b.length);
+}
+function isHalfPointAnswer(answer,options){
+ if(answer.length<3)return false;
+ return options.some(option=>{
+  if(option.startsWith(answer+' ')||option.startsWith(answer))return true;
+  const a=answer.replace(/\s/g,''),b=option.replace(/\s/g,'');
+  if(Math.min(a.length,b.length)<4)return false;
+  return spellingSimilarity(a,b)>=0.65;
+ });
+}
 function checkAnswer(){
  const input=document.getElementById('quizAnswer');if(!input||input.disabled)return;
  const w=activeWords[quizIndex],expected=quizDirection==='de-en'?w.en:w.de;
  const answer=normalizeAnswer(input.value),options=getAnswerOptions(expected),ok=options.some(x=>x===answer);
- const partial=!ok&&answer.length>=3&&options.some(x=>x.startsWith(answer+' ')||x.startsWith(answer));
+ const partial=!ok&&isHalfPointAnswer(answer,options);
  input.disabled=true;
  if(ok){quizCorrect++;data.correct++;data.xp+=10;addStudy();checkBadges()}
  else{
@@ -277,7 +297,7 @@ if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventL
 </script>
 <script>
 (() => {
-  const APP_VERSION = "1.014";
+  const APP_VERSION = "1.015";
   const VERSION_URL = "./version.json";
   let registration = null, checking = false, reloading = false, notice = null, status = null;
   function compareVersions(a,b) {
