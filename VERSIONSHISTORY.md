@@ -1,5 +1,10 @@
 # LernCoach – Versionshistorie
 
+## V1.008
+- Automatische Versionsprüfung beim Aufruf und bei erneuter Rückkehr zur App ergänzt.
+- Neue veröffentlichte Versionen werden erkannt und können direkt aktualisiert werden.
+- Versionsprüfung umgeht Browser- und Service-Worker-Cache.
+
 ## V1.007
 - Alternative Übersetzungen in Klammern werden einzeln als gültige Antworten erkannt (z. B. „he is“ bei „he's (= he is)“).
 
