@@ -1,5 +1,9 @@
 # Lern Coach – Versionshistorie
 
+## V1.019
+- Nach Abgabe einer Antwort wird automatisch zum eingeblendeten „Weiter“-Button gescrollt und dieser fokussiert.
+
+
 ## V1.018
 - Nach Auswahl einer Unit wird die Spielmodus-Auswahl auf dem Handy automatisch ins sichtbare Fenster gescrollt und fokussiert.
 
