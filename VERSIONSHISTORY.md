@@ -1,5 +1,9 @@
 # Lern Coach – Versionshistorie
 
+## V1.012
+- Vokabeln für Unit 5 und Unit 6 anhand der hochgeladenen Buchseiten ergänzt.
+- Einheiten-Auswahl auf Unit 1 bis Unit 6 erweitert.
+
 ## V1.011
 - App-Name auf „Lern Coach“ geändert, einschließlich PWA-Installationsname und Seitentitel.
 
