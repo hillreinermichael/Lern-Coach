@@ -1,5 +1,11 @@
 # Lern Coach – Versionshistorie
 
+## V1.023
+- Gemeinsames Gehege als neuer Bereich ergänzt.
+- Monster werden durch abgeschlossene Tagesaufgaben freigeschaltet und lokal gespeichert.
+- Pixelartige Monster bewegen sich im Gehege; Anklicken öffnet ihre Detailansicht.
+
+
 ## V1.022
 - Zufallsmodus bei der Unit-Auswahl ergänzt: zehn zufällige Vokabeln aus allen verfügbaren Units.
 - Tägliche Aufgabe „Tages-Zufallsmodus spielen“ ergänzt; sie wird nach Abschluss einer Runde im Zufallsmodus abgehakt.
