@@ -1,5 +1,10 @@
 # Lern Coach – Versionshistorie
 
+## V1.017
+- Beim Öffnen der App erscheint ein Hinweis, dass sich Lern Coach noch im Aufbau befindet.
+- Hinweis informiert darüber, dass Fragen und Antworten noch nicht vollständig geprüft wurden.
+
+
 ## V1.016
 - Nach jeder Lernrunde wird eine Schulnote anhand der erreichten Punkte berechnet (1 bis 6).
 - Richtige Antworten zählen 1 Punkt, teilweise richtige Antworten 0,5 Punkte.
