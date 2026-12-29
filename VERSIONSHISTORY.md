@@ -1,5 +1,10 @@
 # Lern Coach – Versionshistorie
 
+## V1.027
+- Teilweise richtige Antworten zählen bei der Aufgabe „Eine fehlerfreie Runde schaffen“ nicht mehr als Fehler.
+- Eine Runde gilt als perfekt, wenn keine Antwort falsch war und mindestens eine Antwort richtig oder teilweise richtig ist.
+
+
 ## V1.026
 - Insgesamt 151 unterschiedliche Monster im Gehege ergänzt.
 - Ein zufälliges, noch nicht freigeschaltetes Monster gibt es erst, wenn alle vier Tagesaufgaben erledigt sind.
