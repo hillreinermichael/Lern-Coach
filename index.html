@@ -116,7 +116,7 @@
   <div class="panel"><b>Hinweis</b><p class="notice">Die Statistik wird lokal auf diesem Gerät gespeichert. Bei gelöschten Browserdaten kann sie verloren gehen.</p><button class="btn secondary" onclick="exportData()">Daten exportieren</button></div>
 </section>
 </main>
-<div class="footer-version">5. Klasse (<a href="https://hillreinermichael.github.io/U11-Coach/U11-Coach-Versionshistory.md" target="_blank" rel="noopener noreferrer">V1.</a>026 by Mike)<span id="appVersionStatus" aria-live="polite">Versionsprüfung wird gestartet …</span></div>
+<div class="footer-version">5. Klasse (<a href="https://hillreinermichael.github.io/U11-Coach/U11-Coach-Versionshistory.md" target="_blank" rel="noopener noreferrer">V1.</a>027 by Mike)<span id="appVersionStatus" aria-live="polite">Versionsprüfung wird gestartet …</span></div>
 </div>
 
 <nav class="nav"><div class="navin">
@@ -338,7 +338,7 @@ function renderGradeHistory(){
 }
 function finishQuiz(){
  const p=document.getElementById('quizPanel');
- const perfect=quizWrong===0&&quizHalf===0&&quizCorrect>0;
+ const perfect=quizWrong===0&&(quizCorrect+quizHalf)>0;
  if(perfect){unlock('perfect');markDailyTask('perfect')}
  if(quizCorrect>0||quizHalf>0){addStudy();markDailyTask('learn')}
  if(quizCorrect>=5)markDailyTask('correct5')
@@ -357,7 +357,7 @@ if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventL
 </script>
 <script>
 (() => {
-  const APP_VERSION = "1.026";
+  const APP_VERSION = "1.027";
   const VERSION_URL = "./version.json";
   let registration = null, checking = false, reloading = false, notice = null, status = null;
   function compareVersions(a,b) {
