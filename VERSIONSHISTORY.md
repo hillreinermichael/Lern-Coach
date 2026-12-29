@@ -1,0 +1,20 @@
+# LernCoach – Versionshistorie
+
+## V1.002
+- Versionsnummerierung auf das fortlaufende Format V1.002, V1.003, V1.004 usw. umgestellt.
+- Bestehenden Funktionsumfang und Vokabelbestand aus dem bisherigen V1.1-Stand übernommen.
+- PWA-Service-Worker-Cache auf V1.002 aktualisiert.
+
+## V1.1
+- Vokabeln aus den Fotos zu Unit 1 und Unit 2 eingepflegt.
+- Lektionen nach sichtbaren Buchüberschriften gegliedert.
+- Vokabellisten mit Englisch- und Deutsch-Spalte ergänzt.
+- Abfragemodus Deutsch → Englisch und Englisch → Deutsch integriert.
+- Zufällige Runden mit bis zu zehn Vokabeln.
+- Richtige Antworten geben 10 XP; Lernstatistik und Abzeichen werden aktualisiert.
+- PWA-Cache für die Vokabeldatei erweitert.
+
+## V1.0
+- Grundgerüst der mobilen LernCoach-PWA erstellt.
+- Fachauswahl, XP-/Levelsystem, tägliche Aufgaben, Lernserie, Abzeichen und Statistik.
+- Lokale Speicherung und PWA-Grundstruktur.
