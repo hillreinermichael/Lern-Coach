@@ -114,7 +114,7 @@
   <div class="panel"><b>Hinweis</b><p class="notice">Die Statistik wird lokal auf diesem Gerät gespeichert. Bei gelöschten Browserdaten kann sie verloren gehen.</p><button class="btn secondary" onclick="exportData()">Daten exportieren</button></div>
 </section>
 </main>
-<div class="footer-version">5. Klasse (<a href="https://hillreinermichael.github.io/U11-Coach/U11-Coach-Versionshistory.md" target="_blank" rel="noopener noreferrer">V1.</a>019 by Mike)<span id="appVersionStatus" aria-live="polite">Versionsprüfung wird gestartet …</span></div>
+<div class="footer-version">5. Klasse (<a href="https://hillreinermichael.github.io/U11-Coach/U11-Coach-Versionshistory.md" target="_blank" rel="noopener noreferrer">V1.</a>020 by Mike)<span id="appVersionStatus" aria-live="polite">Versionsprüfung wird gestartet …</span></div>
 </div>
 
 <nav class="nav"><div class="navin">
@@ -182,6 +182,8 @@ function selectGameMode(unit){
  '<div class="lesson-card"><div class="lesson-icon">❤️</div><div class="lesson-info"><b>Herzsystem</b><small>Drei Herzen. Bei jedem Fehler verlierst du eines; bei null endet die Runde.</small></div><button class="btn" onclick="startQuiz(\''+unit+'\',\'hearts\')">Starten</button></div>'+
  '<div class="lesson-card"><div class="lesson-icon">🏆</div><div class="lesson-info"><b>Boss-Modus</b><small>20 Fragen, drei Leben. Schaffst du den Endgegner?</small></div><button class="btn" onclick="startQuiz(\''+unit+'\',\'boss\')">Starten</button></div>'+
  '<div class="lesson-card"><div class="lesson-icon">🎯</div><div class="lesson-info"><b>Vier-Antworten-Quiz</b><small>Wähle bei jeder Vokabel die richtige Übersetzung aus vier Antworten.</small></div><button class="btn" onclick="startQuiz(\''+unit+'\',\'multiple\')">Starten</button></div>';
+
+ requestAnimationFrame(()=>{const target=document.getElementById('gameModeHeading');if(!target)return;const top=target.getBoundingClientRect().top+window.scrollY-12;window.scrollTo({top:Math.max(0,top),behavior:'smooth'});target.focus({preventScroll:true})});
 }
 function closeLesson(){const p=document.getElementById('quizPanel');p.style.display='none';p.innerHTML=''}
 function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -321,7 +323,7 @@ if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventL
 </script>
 <script>
 (() => {
-  const APP_VERSION = "1.019";
+  const APP_VERSION = "1.020";
   const VERSION_URL = "./version.json";
   let registration = null, checking = false, reloading = false, notice = null, status = null;
   function compareVersions(a,b) {
