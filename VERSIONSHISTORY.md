@@ -1,5 +1,11 @@
 # Lern Coach – Versionshistorie
 
+## V1.024
+- „Gehege“ als fünften Menüpunkt in die untere Navigation aufgenommen.
+- Den zusätzlichen Gehege-Kasten von der Startseite entfernt.
+- Navigation auf fünf gleich breite Menüpunkte angepasst.
+
+
 ## V1.023
 - Gemeinsames Gehege als neuer Bereich ergänzt.
 - Monster werden durch abgeschlossene Tagesaufgaben freigeschaltet und lokal gespeichert.
