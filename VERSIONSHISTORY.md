@@ -1,5 +1,10 @@
 # Lern Coach – Versionshistorie
 
+## V1.014
+- Fehler bei den anklickbaren Antwortoptionen im Vier-Antworten-Quiz behoben.
+- Fortschrittsanzeige im Quiz korrigiert.
+
+
 ## V1.013
 - Boss-Modus ergänzt: 20 Fragen und drei Leben.
 - Vier-Antworten-Quiz ergänzt: vier Übersetzungsmöglichkeiten pro Frage.
