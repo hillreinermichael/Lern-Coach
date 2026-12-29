@@ -1,5 +1,12 @@
 # Lern Coach – Versionshistorie
 
+## V1.026
+- Insgesamt 151 unterschiedliche Monster im Gehege ergänzt.
+- Ein zufälliges, noch nicht freigeschaltetes Monster gibt es erst, wenn alle vier Tagesaufgaben erledigt sind.
+- Pro Kalendertag ist maximal ein Monster freischaltbar; bereits gesammelte Monster werden nicht erneut vergeben.
+- Das Gehege bleibt leer, bis das erste Monster freigeschaltet wurde.
+
+
 ## V1.025
 - Fehler beim Öffnen des Geheges behoben: Ein Verweis auf ein nicht vorhandenes Startseiten-Element wurde entfernt.
 - Das Gehege ist jetzt auch ohne freigeschaltete Monster anklickbar und zeigt einen sichtbaren Leerzustand.
