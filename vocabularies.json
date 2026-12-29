@@ -2056,5 +2056,1580 @@
     "lesson": "Grundwortschatz · Zahlen & Park",
     "en": "to ride",
     "de": "fahren; reiten"
+  },
+  {
+    "id": "u3_intro_1",
+    "group": "u3_intro",
+    "lesson": "Unit 3 · Intro",
+    "en": "after",
+    "de": "nach"
+  },
+  {
+    "id": "u3_intro_2",
+    "group": "u3_intro",
+    "lesson": "Unit 3 · Intro",
+    "en": "to watch TV",
+    "de": "fernsehen"
+  },
+  {
+    "id": "u3_intro_3",
+    "group": "u3_intro",
+    "lesson": "Unit 3 · Intro",
+    "en": "famous",
+    "de": "berühmt"
+  },
+  {
+    "id": "u3_intro_4",
+    "group": "u3_intro",
+    "lesson": "Unit 3 · Intro",
+    "en": "netball",
+    "de": "Korball"
+  },
+  {
+    "id": "u3_intro_5",
+    "group": "u3_intro",
+    "lesson": "Unit 3 · Intro",
+    "en": "team",
+    "de": "Team; Mannschaft"
+  },
+  {
+    "id": "u3_intro_6",
+    "group": "u3_intro",
+    "lesson": "Unit 3 · Intro",
+    "en": "to win",
+    "de": "gewinnen; siegen"
+  },
+  {
+    "id": "u3_intro_7",
+    "group": "u3_intro",
+    "lesson": "Unit 3 · Intro",
+    "en": "practice",
+    "de": "Training; Übung"
+  },
+  {
+    "id": "u3_intro_8",
+    "group": "u3_intro",
+    "lesson": "Unit 3 · Intro",
+    "en": "to run around",
+    "de": "herumrennen; herumlaufen"
+  },
+  {
+    "id": "u3_intro_9",
+    "group": "u3_intro",
+    "lesson": "Unit 3 · Intro",
+    "en": "animal rescue shelter",
+    "de": "Tierheim"
+  },
+  {
+    "id": "u3_intro_10",
+    "group": "u3_intro",
+    "lesson": "Unit 3 · Intro",
+    "en": "animal",
+    "de": "Tier"
+  },
+  {
+    "id": "u3_intro_11",
+    "group": "u3_intro",
+    "lesson": "Unit 3 · Intro",
+    "en": "horse",
+    "de": "Pferd"
+  },
+  {
+    "id": "u3_intro_12",
+    "group": "u3_intro",
+    "lesson": "Unit 3 · Intro",
+    "en": "weekend",
+    "de": "Wochenende"
+  },
+  {
+    "id": "u3_intro_13",
+    "group": "u3_intro",
+    "lesson": "Unit 3 · Intro",
+    "en": "cinema",
+    "de": "Kino"
+  },
+  {
+    "id": "u3_intro_14",
+    "group": "u3_intro",
+    "lesson": "Unit 3 · Intro",
+    "en": "every",
+    "de": "jede; jeder"
+  },
+  {
+    "id": "u3_intro_15",
+    "group": "u3_intro",
+    "lesson": "Unit 3 · Intro",
+    "en": "month",
+    "de": "Monat"
+  },
+  {
+    "id": "u3_intro_16",
+    "group": "u3_intro",
+    "lesson": "Unit 3 · Intro",
+    "en": "science fiction",
+    "de": "Science-Fiction"
+  },
+  {
+    "id": "u3_intro_17",
+    "group": "u3_intro",
+    "lesson": "Unit 3 · Intro",
+    "en": "afternoon",
+    "de": "Nachmittag"
+  },
+  {
+    "id": "u3_intro_18",
+    "group": "u3_intro",
+    "lesson": "Unit 3 · Intro",
+    "en": "to meet",
+    "de": "(sich) treffen"
+  },
+  {
+    "id": "u3_topic1_19",
+    "group": "u3_topic1",
+    "lesson": "Unit 3 · Topic 1",
+    "en": "hair",
+    "de": "Haar; Haare"
+  },
+  {
+    "id": "u3_topic1_20",
+    "group": "u3_topic1",
+    "lesson": "Unit 3 · Topic 1",
+    "en": "height",
+    "de": "Höhe; Größe"
+  },
+  {
+    "id": "u3_topic1_21",
+    "group": "u3_topic1",
+    "lesson": "Unit 3 · Topic 1",
+    "en": "metre",
+    "de": "Meter"
+  },
+  {
+    "id": "u3_topic1_22",
+    "group": "u3_topic1",
+    "lesson": "Unit 3 · Topic 1",
+    "en": "tall",
+    "de": "groß"
+  },
+  {
+    "id": "u3_topic1_23",
+    "group": "u3_topic1",
+    "lesson": "Unit 3 · Topic 1",
+    "en": "best",
+    "de": "beste"
+  },
+  {
+    "id": "u3_topic1_24",
+    "group": "u3_topic1",
+    "lesson": "Unit 3 · Topic 1",
+    "en": "eleven",
+    "de": "elf"
+  },
+  {
+    "id": "u3_topic1_25",
+    "group": "u3_topic1",
+    "lesson": "Unit 3 · Topic 1",
+    "en": "twelve",
+    "de": "zwölf"
+  },
+  {
+    "id": "u3_topic1_26",
+    "group": "u3_topic1",
+    "lesson": "Unit 3 · Topic 1",
+    "en": "thirteen",
+    "de": "dreizehn"
+  },
+  {
+    "id": "u3_topic1_27",
+    "group": "u3_topic1",
+    "lesson": "Unit 3 · Topic 1",
+    "en": "fourteen",
+    "de": "vierzehn"
+  },
+  {
+    "id": "u3_topic1_28",
+    "group": "u3_topic1",
+    "lesson": "Unit 3 · Topic 1",
+    "en": "fifteen",
+    "de": "fünfzehn"
+  },
+  {
+    "id": "u3_topic1_29",
+    "group": "u3_topic1",
+    "lesson": "Unit 3 · Topic 1",
+    "en": "sixteen",
+    "de": "sechzehn"
+  },
+  {
+    "id": "u3_topic1_30",
+    "group": "u3_topic1",
+    "lesson": "Unit 3 · Topic 1",
+    "en": "seventeen",
+    "de": "siebzehn"
+  },
+  {
+    "id": "u3_topic1_31",
+    "group": "u3_topic1",
+    "lesson": "Unit 3 · Topic 1",
+    "en": "eighteen",
+    "de": "achtzehn"
+  },
+  {
+    "id": "u3_topic1_32",
+    "group": "u3_topic1",
+    "lesson": "Unit 3 · Topic 1",
+    "en": "nineteen",
+    "de": "neunzehn"
+  },
+  {
+    "id": "u3_topic1_33",
+    "group": "u3_topic1",
+    "lesson": "Unit 3 · Topic 1",
+    "en": "twenty",
+    "de": "zwanzig"
+  },
+  {
+    "id": "u3_topic1_34",
+    "group": "u3_topic1",
+    "lesson": "Unit 3 · Topic 1",
+    "en": "twenty-one",
+    "de": "einundzwanzig"
+  },
+  {
+    "id": "u3_topic1_35",
+    "group": "u3_topic1",
+    "lesson": "Unit 3 · Topic 1",
+    "en": "twenty-two",
+    "de": "zweiundzwanzig"
+  },
+  {
+    "id": "u3_topic1_36",
+    "group": "u3_topic1",
+    "lesson": "Unit 3 · Topic 1",
+    "en": "thirty",
+    "de": "dreißig"
+  },
+  {
+    "id": "u3_topic1_37",
+    "group": "u3_topic1",
+    "lesson": "Unit 3 · Topic 1",
+    "en": "forty",
+    "de": "vierzig"
+  },
+  {
+    "id": "u3_topic1_38",
+    "group": "u3_topic1",
+    "lesson": "Unit 3 · Topic 1",
+    "en": "fifty",
+    "de": "fünfzig"
+  },
+  {
+    "id": "u3_topic1_39",
+    "group": "u3_topic1",
+    "lesson": "Unit 3 · Topic 1",
+    "en": "sixty",
+    "de": "sechzig"
+  },
+  {
+    "id": "u3_topic1_40",
+    "group": "u3_topic1",
+    "lesson": "Unit 3 · Topic 1",
+    "en": "seventy",
+    "de": "siebzig"
+  },
+  {
+    "id": "u3_topic1_41",
+    "group": "u3_topic1",
+    "lesson": "Unit 3 · Topic 1",
+    "en": "eighty",
+    "de": "achtzig"
+  },
+  {
+    "id": "u3_topic1_42",
+    "group": "u3_topic1",
+    "lesson": "Unit 3 · Topic 1",
+    "en": "ninety",
+    "de": "neunzig"
+  },
+  {
+    "id": "u3_topic1_43",
+    "group": "u3_topic1",
+    "lesson": "Unit 3 · Topic 1",
+    "en": "a/one hundred",
+    "de": "hundert"
+  },
+  {
+    "id": "u3_topic1_44",
+    "group": "u3_topic1",
+    "lesson": "Unit 3 · Topic 1",
+    "en": "guitar",
+    "de": "Gitarre"
+  },
+  {
+    "id": "u3_topic1_45",
+    "group": "u3_topic1",
+    "lesson": "Unit 3 · Topic 1",
+    "en": "to draw",
+    "de": "zeichnen"
+  },
+  {
+    "id": "u3_topic1_46",
+    "group": "u3_topic1",
+    "lesson": "Unit 3 · Topic 1",
+    "en": "judo",
+    "de": "Judo"
+  },
+  {
+    "id": "u3_topic1_47",
+    "group": "u3_topic1",
+    "lesson": "Unit 3 · Topic 1",
+    "en": "horse riding",
+    "de": "Reiten"
+  },
+  {
+    "id": "u3_topic2_48",
+    "group": "u3_topic2",
+    "lesson": "Unit 3 · Topic 2",
+    "en": "interview",
+    "de": "Interview; Befragung"
+  },
+  {
+    "id": "u3_topic2_49",
+    "group": "u3_topic2",
+    "lesson": "Unit 3 · Topic 2",
+    "en": "article",
+    "de": "Artikel; Bericht"
+  },
+  {
+    "id": "u3_topic2_50",
+    "group": "u3_topic2",
+    "lesson": "Unit 3 · Topic 2",
+    "en": "of course",
+    "de": "natürlich; selbstverständlich"
+  },
+  {
+    "id": "u3_topic2_51",
+    "group": "u3_topic2",
+    "lesson": "Unit 3 · Topic 2",
+    "en": "to practise",
+    "de": "üben; trainieren"
+  },
+  {
+    "id": "u3_topic2_52",
+    "group": "u3_topic2",
+    "lesson": "Unit 3 · Topic 2",
+    "en": "much",
+    "de": "viel"
+  },
+  {
+    "id": "u3_topic2_53",
+    "group": "u3_topic2",
+    "lesson": "Unit 3 · Topic 2",
+    "en": "so",
+    "de": "deshalb; also"
+  },
+  {
+    "id": "u3_topic2_54",
+    "group": "u3_topic2",
+    "lesson": "Unit 3 · Topic 2",
+    "en": "before",
+    "de": "bevor"
+  },
+  {
+    "id": "u3_topic2_55",
+    "group": "u3_topic2",
+    "lesson": "Unit 3 · Topic 2",
+    "en": "to get up",
+    "de": "aufstehen"
+  },
+  {
+    "id": "u3_topic2_56",
+    "group": "u3_topic2",
+    "lesson": "Unit 3 · Topic 2",
+    "en": "early",
+    "de": "früh"
+  },
+  {
+    "id": "u3_topic2_57",
+    "group": "u3_topic2",
+    "lesson": "Unit 3 · Topic 2",
+    "en": "morning",
+    "de": "Morgen; Vormittag"
+  },
+  {
+    "id": "u3_topic2_58",
+    "group": "u3_topic2",
+    "lesson": "Unit 3 · Topic 2",
+    "en": "usually",
+    "de": "normalerweise; gewöhnlich"
+  },
+  {
+    "id": "u3_topic2_59",
+    "group": "u3_topic2",
+    "lesson": "Unit 3 · Topic 2",
+    "en": "o'clock",
+    "de": "Uhr"
+  },
+  {
+    "id": "u3_topic2_60",
+    "group": "u3_topic2",
+    "lesson": "Unit 3 · Topic 2",
+    "en": "to have breakfast",
+    "de": "frühstücken"
+  },
+  {
+    "id": "u3_topic2_61",
+    "group": "u3_topic2",
+    "lesson": "Unit 3 · Topic 2",
+    "en": "quarter to",
+    "de": "Viertel vor"
+  },
+  {
+    "id": "u3_topic2_62",
+    "group": "u3_topic2",
+    "lesson": "Unit 3 · Topic 2",
+    "en": "painting",
+    "de": "Malen; Gemälde"
+  },
+  {
+    "id": "u3_topic2_63",
+    "group": "u3_topic2",
+    "lesson": "Unit 3 · Topic 2",
+    "en": "fun",
+    "de": "Spaß; Freude"
+  },
+  {
+    "id": "u3_topic2_64",
+    "group": "u3_topic2",
+    "lesson": "Unit 3 · Topic 2",
+    "en": "hand",
+    "de": "Hand"
+  },
+  {
+    "id": "u3_topic2_65",
+    "group": "u3_topic2",
+    "lesson": "Unit 3 · Topic 2",
+    "en": "us",
+    "de": "uns"
+  },
+  {
+    "id": "u3_topic2_66",
+    "group": "u3_topic2",
+    "lesson": "Unit 3 · Topic 2",
+    "en": "together",
+    "de": "zusammen; gemeinsam"
+  },
+  {
+    "id": "u3_topic2_67",
+    "group": "u3_topic2",
+    "lesson": "Unit 3 · Topic 2",
+    "en": "match",
+    "de": "Wettkampf; Spiel; Match"
+  },
+  {
+    "id": "u3_topic2_68",
+    "group": "u3_topic2",
+    "lesson": "Unit 3 · Topic 2",
+    "en": "half past (two)",
+    "de": "halb (drei)"
+  },
+  {
+    "id": "u3_topic2_69",
+    "group": "u3_topic2",
+    "lesson": "Unit 3 · Topic 2",
+    "en": "past",
+    "de": "nach (bei Uhrzeitangaben)"
+  },
+  {
+    "id": "u3_topic2_70",
+    "group": "u3_topic2",
+    "lesson": "Unit 3 · Topic 2",
+    "en": "a.m.",
+    "de": "vormittags"
+  },
+  {
+    "id": "u3_topic2_71",
+    "group": "u3_topic2",
+    "lesson": "Unit 3 · Topic 2",
+    "en": "p.m.",
+    "de": "nachmittags"
+  },
+  {
+    "id": "u3_topic2_72",
+    "group": "u3_topic2",
+    "lesson": "Unit 3 · Topic 2",
+    "en": "to brush one's teeth",
+    "de": "sich die Zähne putzen"
+  },
+  {
+    "id": "u3_topic2_73",
+    "group": "u3_topic2",
+    "lesson": "Unit 3 · Topic 2",
+    "en": "to get home",
+    "de": "nach Hause kommen"
+  },
+  {
+    "id": "u3_topic2_74",
+    "group": "u3_topic2",
+    "lesson": "Unit 3 · Topic 2",
+    "en": "to go to bed",
+    "de": "ins Bett gehen"
+  },
+  {
+    "id": "u3_topic2_75",
+    "group": "u3_topic2",
+    "lesson": "Unit 3 · Topic 2",
+    "en": "to go shopping",
+    "de": "einkaufen gehen"
+  },
+  {
+    "id": "u3_topic2_76",
+    "group": "u3_topic2",
+    "lesson": "Unit 3 · Topic 2",
+    "en": "to clean",
+    "de": "sauber machen; putzen"
+  },
+  {
+    "id": "u3_topic3_77",
+    "group": "u3_topic3",
+    "lesson": "Unit 3 · Topic 3",
+    "en": "could",
+    "de": "könnte(st, n, t)"
+  },
+  {
+    "id": "u3_topic3_78",
+    "group": "u3_topic3",
+    "lesson": "Unit 3 · Topic 3",
+    "en": "to go swimming",
+    "de": "schwimmen gehen"
+  },
+  {
+    "id": "u3_topic3_79",
+    "group": "u3_topic3",
+    "lesson": "Unit 3 · Topic 3",
+    "en": "swimming pool",
+    "de": "Schwimmbad"
+  },
+  {
+    "id": "u3_topic3_80",
+    "group": "u3_topic3",
+    "lesson": "Unit 3 · Topic 3",
+    "en": "to need",
+    "de": "brauchen"
+  },
+  {
+    "id": "u3_topic3_81",
+    "group": "u3_topic3",
+    "lesson": "Unit 3 · Topic 3",
+    "en": "swimming trunks",
+    "de": "Badehose"
+  },
+  {
+    "id": "u3_topic3_82",
+    "group": "u3_topic3",
+    "lesson": "Unit 3 · Topic 3",
+    "en": "no problem",
+    "de": "kein Problem"
+  },
+  {
+    "id": "u3_topic3_83",
+    "group": "u3_topic3",
+    "lesson": "Unit 3 · Topic 3",
+    "en": "to give",
+    "de": "geben"
+  },
+  {
+    "id": "u3_topic3_84",
+    "group": "u3_topic3",
+    "lesson": "Unit 3 · Topic 3",
+    "en": "fantastic",
+    "de": "fantastisch; großartig"
+  },
+  {
+    "id": "u3_topic3_85",
+    "group": "u3_topic3",
+    "lesson": "Unit 3 · Topic 3",
+    "en": "never",
+    "de": "nie; niemals"
+  },
+  {
+    "id": "u3_topic3_86",
+    "group": "u3_topic3",
+    "lesson": "Unit 3 · Topic 3",
+    "en": "to swim",
+    "de": "schwimmen"
+  },
+  {
+    "id": "u3_topic3_87",
+    "group": "u3_topic3",
+    "lesson": "Unit 3 · Topic 3",
+    "en": "some",
+    "de": "einige; ein paar"
+  },
+  {
+    "id": "u3_topic3_88",
+    "group": "u3_topic3",
+    "lesson": "Unit 3 · Topic 3",
+    "en": "many",
+    "de": "viele"
+  },
+  {
+    "id": "u3_topic3_89",
+    "group": "u3_topic3",
+    "lesson": "Unit 3 · Topic 3",
+    "en": "picnic",
+    "de": "Picknick"
+  },
+  {
+    "id": "u3_text_90",
+    "group": "u3_text",
+    "lesson": "Unit 3 · Text",
+    "en": "story",
+    "de": "Geschichte"
+  },
+  {
+    "id": "u3_text_91",
+    "group": "u3_text",
+    "lesson": "Unit 3 · Text",
+    "en": "everybody",
+    "de": "jeder; alle"
+  },
+  {
+    "id": "u3_text_92",
+    "group": "u3_text",
+    "lesson": "Unit 3 · Text",
+    "en": "to wash",
+    "de": "(sich) waschen; spülen"
+  },
+  {
+    "id": "u3_text_93",
+    "group": "u3_text",
+    "lesson": "Unit 3 · Text",
+    "en": "face",
+    "de": "Gesicht"
+  },
+  {
+    "id": "u3_text_94",
+    "group": "u3_text",
+    "lesson": "Unit 3 · Text",
+    "en": "again",
+    "de": "wieder; noch einmal"
+  },
+  {
+    "id": "u3_text_95",
+    "group": "u3_text",
+    "lesson": "Unit 3 · Text",
+    "en": "work",
+    "de": "Arbeit"
+  },
+  {
+    "id": "u3_text_96",
+    "group": "u3_text",
+    "lesson": "Unit 3 · Text",
+    "en": "to look after",
+    "de": "aufpassen; hüten"
+  },
+  {
+    "id": "u3_text_97",
+    "group": "u3_text",
+    "lesson": "Unit 3 · Text",
+    "en": "bad",
+    "de": "schlecht"
+  },
+  {
+    "id": "u3_text_98",
+    "group": "u3_text",
+    "lesson": "Unit 3 · Text",
+    "en": "to bark",
+    "de": "bellen"
+  },
+  {
+    "id": "u3_text_99",
+    "group": "u3_text",
+    "lesson": "Unit 3 · Text",
+    "en": "to run away",
+    "de": "weglaufen"
+  },
+  {
+    "id": "u3_text_100",
+    "group": "u3_text",
+    "lesson": "Unit 3 · Text",
+    "en": "to learn",
+    "de": "lernen"
+  },
+  {
+    "id": "u3_text_101",
+    "group": "u3_text",
+    "lesson": "Unit 3 · Text",
+    "en": "trick",
+    "de": "Trick; Streich; Kunststück"
+  },
+  {
+    "id": "u3_text_102",
+    "group": "u3_text",
+    "lesson": "Unit 3 · Text",
+    "en": "more",
+    "de": "mehr"
+  },
+  {
+    "id": "u3_text_103",
+    "group": "u3_text",
+    "lesson": "Unit 3 · Text",
+    "en": "evening",
+    "de": "Abend"
+  },
+  {
+    "id": "u3_text_104",
+    "group": "u3_text",
+    "lesson": "Unit 3 · Text",
+    "en": "to throw",
+    "de": "werfen"
+  },
+  {
+    "id": "u3_text_105",
+    "group": "u3_text",
+    "lesson": "Unit 3 · Text",
+    "en": "shoe",
+    "de": "Schuh"
+  },
+  {
+    "id": "u4_intro_106",
+    "group": "u4_intro",
+    "lesson": "Unit 4 · Intro",
+    "en": "how many",
+    "de": "wie viele"
+  },
+  {
+    "id": "u4_intro_107",
+    "group": "u4_intro",
+    "lesson": "Unit 4 · Intro",
+    "en": "January",
+    "de": "Januar"
+  },
+  {
+    "id": "u4_intro_108",
+    "group": "u4_intro",
+    "lesson": "Unit 4 · Intro",
+    "en": "February",
+    "de": "Februar"
+  },
+  {
+    "id": "u4_intro_109",
+    "group": "u4_intro",
+    "lesson": "Unit 4 · Intro",
+    "en": "March",
+    "de": "März"
+  },
+  {
+    "id": "u4_intro_110",
+    "group": "u4_intro",
+    "lesson": "Unit 4 · Intro",
+    "en": "April",
+    "de": "April"
+  },
+  {
+    "id": "u4_intro_111",
+    "group": "u4_intro",
+    "lesson": "Unit 4 · Intro",
+    "en": "May",
+    "de": "Mai"
+  },
+  {
+    "id": "u4_intro_112",
+    "group": "u4_intro",
+    "lesson": "Unit 4 · Intro",
+    "en": "June",
+    "de": "Juni"
+  },
+  {
+    "id": "u4_intro_113",
+    "group": "u4_intro",
+    "lesson": "Unit 4 · Intro",
+    "en": "Trick or treat!",
+    "de": "Süßes, sonst gibt's Saures!"
+  },
+  {
+    "id": "u4_intro_114",
+    "group": "u4_intro",
+    "lesson": "Unit 4 · Intro",
+    "en": "Merry Christmas!",
+    "de": "Frohe Weihnachten!"
+  },
+  {
+    "id": "u4_intro_115",
+    "group": "u4_intro",
+    "lesson": "Unit 4 · Intro",
+    "en": "July",
+    "de": "Juli"
+  },
+  {
+    "id": "u4_intro_116",
+    "group": "u4_intro",
+    "lesson": "Unit 4 · Intro",
+    "en": "August",
+    "de": "August"
+  },
+  {
+    "id": "u4_intro_117",
+    "group": "u4_intro",
+    "lesson": "Unit 4 · Intro",
+    "en": "September",
+    "de": "September"
+  },
+  {
+    "id": "u4_intro_118",
+    "group": "u4_intro",
+    "lesson": "Unit 4 · Intro",
+    "en": "October",
+    "de": "Oktober"
+  },
+  {
+    "id": "u4_intro_119",
+    "group": "u4_intro",
+    "lesson": "Unit 4 · Intro",
+    "en": "November",
+    "de": "November"
+  },
+  {
+    "id": "u4_intro_120",
+    "group": "u4_intro",
+    "lesson": "Unit 4 · Intro",
+    "en": "December",
+    "de": "Dezember"
+  },
+  {
+    "id": "u4_intro_121",
+    "group": "u4_intro",
+    "lesson": "Unit 4 · Intro",
+    "en": "costume",
+    "de": "Kostüm"
+  },
+  {
+    "id": "u4_intro_122",
+    "group": "u4_intro",
+    "lesson": "Unit 4 · Intro",
+    "en": "street",
+    "de": "Straße"
+  },
+  {
+    "id": "u4_intro_123",
+    "group": "u4_intro",
+    "lesson": "Unit 4 · Intro",
+    "en": "nose",
+    "de": "Nase"
+  },
+  {
+    "id": "u4_intro_124",
+    "group": "u4_intro",
+    "lesson": "Unit 4 · Intro",
+    "en": "to collect",
+    "de": "sammeln"
+  },
+  {
+    "id": "u4_intro_125",
+    "group": "u4_intro",
+    "lesson": "Unit 4 · Intro",
+    "en": "money",
+    "de": "Geld"
+  },
+  {
+    "id": "u4_intro_126",
+    "group": "u4_intro",
+    "lesson": "Unit 4 · Intro",
+    "en": "charity",
+    "de": "Wohltätigkeitsorganisation; wohltätige Zwecke"
+  },
+  {
+    "id": "u4_intro_127",
+    "group": "u4_intro",
+    "lesson": "Unit 4 · Intro",
+    "en": "special",
+    "de": "besonders; speziell"
+  },
+  {
+    "id": "u4_intro_128",
+    "group": "u4_intro",
+    "lesson": "Unit 4 · Intro",
+    "en": "fire",
+    "de": "Feuer"
+  },
+  {
+    "id": "u4_intro_129",
+    "group": "u4_intro",
+    "lesson": "Unit 4 · Intro",
+    "en": "Eid",
+    "de": "Eid (muslimisches Fest)"
+  },
+  {
+    "id": "u4_intro_130",
+    "group": "u4_intro",
+    "lesson": "Unit 4 · Intro",
+    "en": "Muslim",
+    "de": "Muslim; Muslima"
+  },
+  {
+    "id": "u4_intro_131",
+    "group": "u4_intro",
+    "lesson": "Unit 4 · Intro",
+    "en": "different",
+    "de": "anders; unterschiedlich"
+  },
+  {
+    "id": "u4_intro_132",
+    "group": "u4_intro",
+    "lesson": "Unit 4 · Intro",
+    "en": "present",
+    "de": "Geschenk"
+  },
+  {
+    "id": "u4_topic1_133",
+    "group": "u4_topic1",
+    "lesson": "Unit 4 · Topic 1",
+    "en": "ham",
+    "de": "Schinken"
+  },
+  {
+    "id": "u4_topic1_134",
+    "group": "u4_topic1",
+    "lesson": "Unit 4 · Topic 1",
+    "en": "packet",
+    "de": "Packung; Tüte"
+  },
+  {
+    "id": "u4_topic1_135",
+    "group": "u4_topic1",
+    "lesson": "Unit 4 · Topic 1",
+    "en": "chicken",
+    "de": "Huhn; Hühnchen"
+  },
+  {
+    "id": "u4_topic1_136",
+    "group": "u4_topic1",
+    "lesson": "Unit 4 · Topic 1",
+    "en": "cheese",
+    "de": "Käse"
+  },
+  {
+    "id": "u4_topic1_137",
+    "group": "u4_topic1",
+    "lesson": "Unit 4 · Topic 1",
+    "en": "milk",
+    "de": "Milch"
+  },
+  {
+    "id": "u4_topic1_138",
+    "group": "u4_topic1",
+    "lesson": "Unit 4 · Topic 1",
+    "en": "bottle",
+    "de": "Flasche"
+  },
+  {
+    "id": "u4_topic1_139",
+    "group": "u4_topic1",
+    "lesson": "Unit 4 · Topic 1",
+    "en": "bread",
+    "de": "Brot"
+  },
+  {
+    "id": "u4_topic1_140",
+    "group": "u4_topic1",
+    "lesson": "Unit 4 · Topic 1",
+    "en": "butter",
+    "de": "Butter"
+  },
+  {
+    "id": "u4_topic1_141",
+    "group": "u4_topic1",
+    "lesson": "Unit 4 · Topic 1",
+    "en": "egg",
+    "de": "Ei"
+  },
+  {
+    "id": "u4_topic1_142",
+    "group": "u4_topic1",
+    "lesson": "Unit 4 · Topic 1",
+    "en": "banana",
+    "de": "Banane"
+  },
+  {
+    "id": "u4_topic1_143",
+    "group": "u4_topic1",
+    "lesson": "Unit 4 · Topic 1",
+    "en": "orange",
+    "de": "Orange"
+  },
+  {
+    "id": "u4_topic1_144",
+    "group": "u4_topic1",
+    "lesson": "Unit 4 · Topic 1",
+    "en": "strawberry",
+    "de": "Erdbeere"
+  },
+  {
+    "id": "u4_topic1_145",
+    "group": "u4_topic1",
+    "lesson": "Unit 4 · Topic 1",
+    "en": "plum",
+    "de": "Pflaume"
+  },
+  {
+    "id": "u4_topic1_146",
+    "group": "u4_topic1",
+    "lesson": "Unit 4 · Topic 1",
+    "en": "balloon",
+    "de": "Luftballon"
+  },
+  {
+    "id": "u4_topic1_147",
+    "group": "u4_topic1",
+    "lesson": "Unit 4 · Topic 1",
+    "en": "candle",
+    "de": "Kerze"
+  },
+  {
+    "id": "u4_topic1_148",
+    "group": "u4_topic1",
+    "lesson": "Unit 4 · Topic 1",
+    "en": "water",
+    "de": "Wasser"
+  },
+  {
+    "id": "u4_topic1_149",
+    "group": "u4_topic1",
+    "lesson": "Unit 4 · Topic 1",
+    "en": "shopping list",
+    "de": "Einkaufszettel"
+  },
+  {
+    "id": "u4_topic1_150",
+    "group": "u4_topic1",
+    "lesson": "Unit 4 · Topic 1",
+    "en": "supermarket",
+    "de": "Supermarkt"
+  },
+  {
+    "id": "u4_topic1_151",
+    "group": "u4_topic1",
+    "lesson": "Unit 4 · Topic 1",
+    "en": "anything",
+    "de": "irgendetwas; hier: nichts"
+  },
+  {
+    "id": "u4_topic1_152",
+    "group": "u4_topic1",
+    "lesson": "Unit 4 · Topic 1",
+    "en": "over there",
+    "de": "da drüben; dort drüben"
+  },
+  {
+    "id": "u4_topic1_153",
+    "group": "u4_topic1",
+    "lesson": "Unit 4 · Topic 1",
+    "en": "which",
+    "de": "welche"
+  },
+  {
+    "id": "u4_topic1_154",
+    "group": "u4_topic1",
+    "lesson": "Unit 4 · Topic 1",
+    "en": "tomato",
+    "de": "Tomate"
+  },
+  {
+    "id": "u4_topic1_155",
+    "group": "u4_topic1",
+    "lesson": "Unit 4 · Topic 1",
+    "en": "tomatoes",
+    "de": "Tomaten"
+  },
+  {
+    "id": "u4_topic1_156",
+    "group": "u4_topic1",
+    "lesson": "Unit 4 · Topic 1",
+    "en": "sandwich",
+    "de": "Sandwich; belegtes Brot"
+  },
+  {
+    "id": "u4_topic1_157",
+    "group": "u4_topic1",
+    "lesson": "Unit 4 · Topic 1",
+    "en": "fruit salad",
+    "de": "Obstsalat"
+  },
+  {
+    "id": "u4_topic1_158",
+    "group": "u4_topic1",
+    "lesson": "Unit 4 · Topic 1",
+    "en": "these",
+    "de": "diese"
+  },
+  {
+    "id": "u4_topic1_159",
+    "group": "u4_topic1",
+    "lesson": "Unit 4 · Topic 1",
+    "en": "How much (is/are) ...?",
+    "de": "Wie viel (kostet/kosten) ...?"
+  },
+  {
+    "id": "u4_topic1_160",
+    "group": "u4_topic1",
+    "lesson": "Unit 4 · Topic 1",
+    "en": "pound",
+    "de": "Pfund"
+  },
+  {
+    "id": "u4_topic1_161",
+    "group": "u4_topic1",
+    "lesson": "Unit 4 · Topic 1",
+    "en": "cake",
+    "de": "Kuchen"
+  },
+  {
+    "id": "u4_topic1_162",
+    "group": "u4_topic1",
+    "lesson": "Unit 4 · Topic 1",
+    "en": "chips",
+    "de": "Pommes frites"
+  },
+  {
+    "id": "u4_topic1_163",
+    "group": "u4_topic1",
+    "lesson": "Unit 4 · Topic 1",
+    "en": "crisps",
+    "de": "Kartoffelchips"
+  },
+  {
+    "id": "u4_topic1_164",
+    "group": "u4_topic1",
+    "lesson": "Unit 4 · Topic 1",
+    "en": "those",
+    "de": "jene"
+  },
+  {
+    "id": "u4_topic1_165",
+    "group": "u4_topic1",
+    "lesson": "Unit 4 · Topic 1",
+    "en": "... are 30p",
+    "de": "... kosten 30 Pence"
+  },
+  {
+    "id": "u4_topic2_166",
+    "group": "u4_topic2",
+    "lesson": "Unit 4 · Topic 2",
+    "en": "birthday",
+    "de": "Geburtstag"
+  },
+  {
+    "id": "u4_topic2_167",
+    "group": "u4_topic2",
+    "lesson": "Unit 4 · Topic 2",
+    "en": "to end",
+    "de": "enden"
+  },
+  {
+    "id": "u4_topic2_168",
+    "group": "u4_topic2",
+    "lesson": "Unit 4 · Topic 2",
+    "en": "letter",
+    "de": "Buchstabe; Brief"
+  },
+  {
+    "id": "u4_topic2_169",
+    "group": "u4_topic2",
+    "lesson": "Unit 4 · Topic 2",
+    "en": "to start",
+    "de": "anfangen; beginnen; starten"
+  },
+  {
+    "id": "u4_topic2_170",
+    "group": "u4_topic2",
+    "lesson": "Unit 4 · Topic 2",
+    "en": "cold",
+    "de": "kalt"
+  },
+  {
+    "id": "u4_topic2_171",
+    "group": "u4_topic2",
+    "lesson": "Unit 4 · Topic 2",
+    "en": "sugar",
+    "de": "Zucker"
+  },
+  {
+    "id": "u4_topic2_172",
+    "group": "u4_topic2",
+    "lesson": "Unit 4 · Topic 2",
+    "en": "flour",
+    "de": "Mehl"
+  },
+  {
+    "id": "u4_topic2_173",
+    "group": "u4_topic2",
+    "lesson": "Unit 4 · Topic 2",
+    "en": "to invite",
+    "de": "einladen"
+  },
+  {
+    "id": "u4_topic2_174",
+    "group": "u4_topic2",
+    "lesson": "Unit 4 · Topic 2",
+    "en": "all",
+    "de": "alle"
+  },
+  {
+    "id": "u4_topic2_175",
+    "group": "u4_topic2",
+    "lesson": "Unit 4 · Topic 2",
+    "en": "should",
+    "de": "sollte"
+  },
+  {
+    "id": "u4_topic2_176",
+    "group": "u4_topic2",
+    "lesson": "Unit 4 · Topic 2",
+    "en": "invitation",
+    "de": "Einladung"
+  },
+  {
+    "id": "u4_topic2_177",
+    "group": "u4_topic2",
+    "lesson": "Unit 4 · Topic 2",
+    "en": "to choose",
+    "de": "wählen; auswählen"
+  },
+  {
+    "id": "u4_topic2_178",
+    "group": "u4_topic2",
+    "lesson": "Unit 4 · Topic 2",
+    "en": "bar of chocolate",
+    "de": "Tafel Schokolade"
+  },
+  {
+    "id": "u4_topic3_179",
+    "group": "u4_topic3",
+    "lesson": "Unit 4 · Topic 3",
+    "en": "without",
+    "de": "ohne"
+  },
+  {
+    "id": "u4_topic3_180",
+    "group": "u4_topic3",
+    "lesson": "Unit 4 · Topic 3",
+    "en": "wore",
+    "de": "simple past von to wear (tragen)"
+  },
+  {
+    "id": "u4_topic3_181",
+    "group": "u4_topic3",
+    "lesson": "Unit 4 · Topic 3",
+    "en": "own",
+    "de": "eigene"
+  },
+  {
+    "id": "u4_topic3_182",
+    "group": "u4_topic3",
+    "lesson": "Unit 4 · Topic 3",
+    "en": "clothes",
+    "de": "Kleider; Kleidung"
+  },
+  {
+    "id": "u4_topic3_183",
+    "group": "u4_topic3",
+    "lesson": "Unit 4 · Topic 3",
+    "en": "bought",
+    "de": "simple past von to buy (kaufen)"
+  },
+  {
+    "id": "u4_text_184",
+    "group": "u4_text",
+    "lesson": "Unit 4 · Text",
+    "en": "The United Kingdom",
+    "de": "Vereinigtes Königreich von Großbritannien und Nordirland"
+  },
+  {
+    "id": "u4_text_185",
+    "group": "u4_text",
+    "lesson": "Unit 4 · Text",
+    "en": "to organise",
+    "de": "organisieren"
+  },
+  {
+    "id": "u4_text_186",
+    "group": "u4_text",
+    "lesson": "Unit 4 · Text",
+    "en": "for example",
+    "de": "zum Beispiel"
+  },
+  {
+    "id": "u4_text_187",
+    "group": "u4_text",
+    "lesson": "Unit 4 · Text",
+    "en": "silly",
+    "de": "albern; dumm"
+  },
+  {
+    "id": "u4_text_188",
+    "group": "u4_text",
+    "lesson": "Unit 4 · Text",
+    "en": "selfie",
+    "de": "Selfie"
+  },
+  {
+    "id": "u4_text_189",
+    "group": "u4_text",
+    "lesson": "Unit 4 · Text",
+    "en": "to take a picture",
+    "de": "ein Foto machen"
+  },
+  {
+    "id": "u4_text_190",
+    "group": "u4_text",
+    "lesson": "Unit 4 · Text",
+    "en": "took a picture",
+    "de": "machte ein Foto (simple past)"
+  },
+  {
+    "id": "u4_text_191",
+    "group": "u4_text",
+    "lesson": "Unit 4 · Text",
+    "en": "against",
+    "de": "gegen"
+  },
+  {
+    "id": "u4_text_192",
+    "group": "u4_text",
+    "lesson": "Unit 4 · Text",
+    "en": "queen",
+    "de": "Königin"
+  },
+  {
+    "id": "u4_text_193",
+    "group": "u4_text",
+    "lesson": "Unit 4 · Text",
+    "en": "car wash",
+    "de": "Autowaschen; Autowäsche"
+  },
+  {
+    "id": "u4_text_194",
+    "group": "u4_text",
+    "lesson": "Unit 4 · Text",
+    "en": "told",
+    "de": "simple past von to tell (erzählen; sagen)"
+  },
+  {
+    "id": "u4_text_195",
+    "group": "u4_text",
+    "lesson": "Unit 4 · Text",
+    "en": "neighbour",
+    "de": "Nachbar; Nachbarin"
+  },
+  {
+    "id": "u4_text_196",
+    "group": "u4_text",
+    "lesson": "Unit 4 · Text",
+    "en": "hour",
+    "de": "Stunde"
+  },
+  {
+    "id": "u4_text_197",
+    "group": "u4_text",
+    "lesson": "Unit 4 · Text",
+    "en": "sign",
+    "de": "Schild"
+  },
+  {
+    "id": "u4_text_198",
+    "group": "u4_text",
+    "lesson": "Unit 4 · Text",
+    "en": "mouth",
+    "de": "Mund"
+  },
+  {
+    "id": "u4_text_199",
+    "group": "u4_text",
+    "lesson": "Unit 4 · Text",
+    "en": "around",
+    "de": "herum; umher"
+  },
+  {
+    "id": "u4_text_200",
+    "group": "u4_text",
+    "lesson": "Unit 4 · Text",
+    "en": "to spend / spent",
+    "de": "ausgeben (Geld); verbringen (Zeit)"
+  },
+  {
+    "id": "u4_text_201",
+    "group": "u4_text",
+    "lesson": "Unit 4 · Text",
+    "en": "night",
+    "de": "Nacht"
+  },
+  {
+    "id": "u4_text_202",
+    "group": "u4_text",
+    "lesson": "Unit 4 · Text",
+    "en": "sports hall",
+    "de": "Sporthalle"
+  },
+  {
+    "id": "u4_text_203",
+    "group": "u4_text",
+    "lesson": "Unit 4 · Text",
+    "en": "Northern Ireland",
+    "de": "Nordirland"
+  },
+  {
+    "id": "u4_text_204",
+    "group": "u4_text",
+    "lesson": "Unit 4 · Text",
+    "en": "near",
+    "de": "in der Nähe von"
+  },
+  {
+    "id": "u4_text_205",
+    "group": "u4_text",
+    "lesson": "Unit 4 · Text",
+    "en": "Wales",
+    "de": "Wales"
+  },
+  {
+    "id": "u4_text_206",
+    "group": "u4_text",
+    "lesson": "Unit 4 · Text",
+    "en": "south",
+    "de": "Süden"
+  },
+  {
+    "id": "u4_text_207",
+    "group": "u4_text",
+    "lesson": "Unit 4 · Text",
+    "en": "person",
+    "de": "Person; Mensch"
+  },
+  {
+    "id": "u4_text_208",
+    "group": "u4_text",
+    "lesson": "Unit 4 · Text",
+    "en": "dessert",
+    "de": "Nachspeise; Dessert"
+  },
+  {
+    "id": "u4_text_209",
+    "group": "u4_text",
+    "lesson": "Unit 4 · Text",
+    "en": "to stand",
+    "de": "stehen"
+  },
+  {
+    "id": "u4_text_210",
+    "group": "u4_text",
+    "lesson": "Unit 4 · Text",
+    "en": "creative",
+    "de": "kreativ"
+  },
+  {
+    "id": "u4_text_211",
+    "group": "u4_text",
+    "lesson": "Unit 4 · Text",
+    "en": "during",
+    "de": "während"
+  },
+  {
+    "id": "u4_text_212",
+    "group": "u4_text",
+    "lesson": "Unit 4 · Text",
+    "en": "sale",
+    "de": "Verkauf"
+  },
+  {
+    "id": "u4_text_213",
+    "group": "u4_text",
+    "lesson": "Unit 4 · Text",
+    "en": "idea",
+    "de": "Idee"
+  },
+  {
+    "id": "u4_text_214",
+    "group": "u4_text",
+    "lesson": "Unit 4 · Text",
+    "en": "long",
+    "de": "lang"
+  },
+  {
+    "id": "u4_text_215",
+    "group": "u4_text",
+    "lesson": "Unit 4 · Text",
+    "en": "queue",
+    "de": "Warteschlange"
+  },
+  {
+    "id": "u4_text_216",
+    "group": "u4_text",
+    "lesson": "Unit 4 · Text",
+    "en": "wet",
+    "de": "nass"
+  },
+  {
+    "id": "u4_text_217",
+    "group": "u4_text",
+    "lesson": "Unit 4 · Text",
+    "en": "sponge",
+    "de": "Schwamm"
+  },
+  {
+    "id": "u4_text_218",
+    "group": "u4_text",
+    "lesson": "Unit 4 · Text",
+    "en": "poor",
+    "de": "arm"
+  },
+  {
+    "id": "u4_text_219",
+    "group": "u4_text",
+    "lesson": "Unit 4 · Text",
+    "en": "Africa",
+    "de": "Afrika"
+  },
+  {
+    "id": "u4_text_220",
+    "group": "u4_text",
+    "lesson": "Unit 4 · Text",
+    "en": "pyjamas",
+    "de": "Schlafanzug; Pyjama"
+  },
+  {
+    "id": "u4_text_221",
+    "group": "u4_text",
+    "lesson": "Unit 4 · Text",
+    "en": "to run / ran",
+    "de": "rennen; laufen"
+  },
+  {
+    "id": "u4_text_222",
+    "group": "u4_text",
+    "lesson": "Unit 4 · Text",
+    "en": "baby",
+    "de": "Baby"
+  },
+  {
+    "id": "u4_text_223",
+    "group": "u4_text",
+    "lesson": "Unit 4 · Text",
+    "en": "to try / tried",
+    "de": "probieren; versuchen"
+  },
+  {
+    "id": "u4_text_224",
+    "group": "u4_text",
+    "lesson": "Unit 4 · Text",
+    "en": "voice",
+    "de": "Stimme"
+  },
+  {
+    "id": "u4_text_225",
+    "group": "u4_text",
+    "lesson": "Unit 4 · Text",
+    "en": "rose",
+    "de": "Rennen"
   }
 ]
