@@ -1,5 +1,10 @@
 # Lern Coach – Versionshistorie
 
+## V1.021
+- Nach Auswahl einer Unit wird die Unit-Liste ausgeblendet, damit während der Spielmodus-Auswahl und der Fragerunde keine andere Unit ausgewählt werden kann.
+- Über „Zurück zu den Units“ wird die Unit-Liste wieder eingeblendet.
+
+
 ## V1.020
 - Automatisches Scrollen zur Überschrift „Spielmodus wählen“ nach Unit-Auswahl korrigiert und direkt auf die Überschrift ausgerichtet.
 
