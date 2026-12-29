@@ -138,7 +138,7 @@ let toastTimer;function toast(s){const el=document.getElementById('toast');el.te
 function exportData(){const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='lerncoach-fortschritt.json';a.click();URL.revokeObjectURL(a.href)}
 
 let vocabData=[];
-let activeWords=[],quizIndex=0,quizCorrect=0,quizWrong=0,quizDirection='de-en',quizGroup='';
+let activeWords=[],quizIndex=0,quizCorrect=0,quizHalf=0,quizWrong=0,quizDirection='de-en',quizGroup='';
 fetch('./vocabularies.json').then(r=>r.json()).then(v=>{vocabData=v;renderLessons()}).catch(()=>{});
 function renderLessons(){
  const units=[...new Set(vocabData.map(v=>(v.lesson.match(/^Unit \d+/)||[])[0]).filter(Boolean))];
@@ -157,7 +157,7 @@ function startQuiz(unit){
  quizGroup=unit;
  const label=unit.replace('unit','Unit ');
  activeWords=vocabData.filter(v=>v.lesson.startsWith(label+' ·')).slice().sort(()=>Math.random()-.5).slice(0,10);
- quizIndex=0;quizCorrect=0;quizWrong=0;
+ quizIndex=0;quizCorrect=0;quizHalf=0;quizWrong=0;
  showQuestion();
 }
 function showQuestion(){
@@ -173,17 +173,20 @@ function showQuestion(){
  <div id="quizFeedback"></div><button class="btn secondary" id="nextQuestion" style="width:100%;display:none;margin-top:8px" onclick="quizIndex++;showQuestion()">Weiter</button>`;
  document.getElementById('quizAnswer').focus();
 }
-function normalizeAnswer(s){return String(s).toLowerCase().trim().replace(/[.!?]/g,'').replace(/\s+/g,' ')}
+function normalizeAnswer(s){return String(s).toLowerCase().trim().replace(/[.!?…(),]/g,'').replace(/\s+/g,' ')}
 function checkAnswer(){
  const input=document.getElementById('quizAnswer');if(!input||input.disabled)return;
  const w=activeWords[quizIndex],expected=quizDirection==='de-en'?w.en:w.de;
  const answer=normalizeAnswer(input.value);
- const options=expected.split(';').map(normalizeAnswer);
+ const options=expected.split(';').map(normalizeAnswer).filter(Boolean);
  const ok=options.some(x=>x===answer);
+ const partial=!ok&&answer.length>=3&&options.some(x=>x.startsWith(answer+' ')||x.startsWith(answer));
  input.disabled=true;
  if(ok){quizCorrect++;data.correct++;data.xp+=10;addStudy();checkBadges()}
+ else if(partial){quizHalf++;data.xp+=5;addStudy()}
  else{quizWrong++;data.wrong++}
- document.getElementById('quizFeedback').innerHTML=`<div class="feedback ${ok?'good':'bad'}">${ok?'Richtig! +10 XP':'Noch nicht richtig.'}<br><b>Lösung: ${escapeHTML(expected)}</b></div>`;
+ const status=ok?'Richtig! +10 XP':partial?'Teilweise richtig! +5 XP':'Noch nicht richtig.';
+ document.getElementById('quizFeedback').innerHTML=`<div class="feedback ${ok||partial?'good':'bad'}">${status}<br><b>Richtige Antwort: ${escapeHTML(expected)}</b></div>`;
  document.getElementById('nextQuestion').style.display='block';
  save();
 }
@@ -194,7 +197,7 @@ function finishQuiz(){
  if(quizCorrect>0){addStudy();if(!data.tasks[today()])data.tasks[today()]={};data.tasks[today()].learn=true}
  if(quizCorrect>=5){data.tasks[today()]??={};data.tasks[today()].correct5=true}
  save();
- p.innerHTML=`<div class="empty"><div class="big">🏁</div><h3>Runde abgeschlossen</h3><p>${quizCorrect} von ${activeWords.length} richtig beantwortet.</p><h2>+${quizCorrect*10} XP</h2><button class="btn" onclick="startQuiz('${quizGroup}')">Noch eine Runde</button> <button class="btn secondary" onclick="closeLesson()">Zur Vokabelliste</button></div>`;
+ p.innerHTML=`<div class="empty"><div class="big">🏁</div><h3>Runde abgeschlossen</h3><p>${quizCorrect} richtig, ${quizHalf} teilweise richtig, ${quizWrong} falsch.</p><h2>+${quizCorrect*10+quizHalf*5} XP</h2><button class="btn" onclick="startQuiz('${quizGroup}')">Noch eine Runde</button> <button class="btn secondary" onclick="closeLesson()">Zur Vokabelliste</button></div>`;
 }
 
 document.getElementById('todayLabel').textContent=new Date().toLocaleDateString('de-DE',{weekday:'long',day:'2-digit',month:'2-digit'});
