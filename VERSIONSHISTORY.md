@@ -1,5 +1,11 @@
 # LernCoach – Versionshistorie
 
+## V1.004
+- English zeigt nach Auswahl nur noch die Units 1 bis 4.
+- Beim Start einer Unit werden bis zu 10 zufällige Vokabeln aus der gesamten Unit abgefragt.
+- Die Übersetzungsrichtung (Englisch oder Deutsch) wird für jede Frage zufällig bestimmt.
+- Versionsanzeige im Footer auf V1.004 aktualisiert.
+
 ## V1.003
 - Vokabelbestand für Unit 3 und Unit 4 anhand der bereitgestellten Buchseiten ergänzt.
 - Lernbereich auf Unit 1 bis Unit 4 aktualisiert.
