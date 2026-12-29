@@ -1,5 +1,10 @@
 # Lern Coach – Versionshistorie
 
+## V1.022
+- Zufallsmodus bei der Unit-Auswahl ergänzt: zehn zufällige Vokabeln aus allen verfügbaren Units.
+- Tägliche Aufgabe „Tages-Zufallsmodus spielen“ ergänzt; sie wird nach Abschluss einer Runde im Zufallsmodus abgehakt.
+
+
 ## V1.021
 - Nach Auswahl einer Unit wird die Unit-Liste ausgeblendet, damit während der Spielmodus-Auswahl und der Fragerunde keine andere Unit ausgewählt werden kann.
 - Über „Zurück zu den Units“ wird die Unit-Liste wieder eingeblendet.
