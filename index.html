@@ -25,7 +25,7 @@
     .panel{margin-top:11px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.progress{height:9px;background:#edf0f5;border-radius:99px;overflow:hidden;margin-top:9px}.progress i{display:block;height:100%;background:var(--blue);border-radius:99px}
     .btn{border:0;border-radius:12px;background:var(--blue);color:#fff;padding:11px 15px;font-weight:700}.btn.secondary{background:#edf1ff;color:var(--blue)}.btn.ghost{background:transparent;color:var(--blue);padding:7px}.btn:disabled{opacity:.4;cursor:not-allowed}
     .nav{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5;padding:7px 8px calc(7px + env(safe-area-inset-bottom))}
-    .navin{width:min(760px,100%);display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.nav button{background:transparent;border:0;color:#778197;border-radius:12px;padding:7px 2px;font-size:11px}.nav button span{display:block;font-size:19px;margin-bottom:1px}.nav button.active{background:#edf1ff;color:var(--blue);font-weight:750}
+    .navin{width:min(760px,100%);display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.nav button{background:transparent;border:0;color:#778197;border-radius:12px;padding:7px 2px;font-size:11px}.nav button span{display:block;font-size:19px;margin-bottom:1px}.nav button.active{background:#edf1ff;color:var(--blue);font-weight:750}
     .page{display:none}.page.active{display:block}.back{background:none;border:0;color:var(--blue);font-weight:700;padding:8px 0}.page-title{font-size:23px;margin:8px 0 4px}.empty{text-align:center;padding:27px 15px}.empty .big{font-size:42px}.empty h3{margin:8px 0 5px}.empty p{color:var(--muted);font-size:13px;max-width:390px;margin:0 auto 15px}
     .lesson{display:flex;align-items:center;gap:12px}.lesson-icon{width:44px;height:44px;border-radius:14px;background:#edf1ff;display:grid;place-items:center;font-size:22px}.lesson-info{flex:1}.lesson-info b{display:block}.lesson-info small{color:var(--muted)}
     .task{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}.check{width:24px;height:24px;border-radius:8px;border:1.5px solid #cbd2df;display:grid;place-items:center;color:white;flex:none}.check.done{background:var(--green);border-color:var(--green)}
@@ -79,7 +79,6 @@
     <button class="tile" onclick="comingSoon('Deutsch')"><span class="ico">📚</span><strong>Deutsch</strong><small>Kommt später</small></button>
     <button class="tile" onclick="comingSoon('Mathe')"><span class="ico">➗</span><strong>Mathe</strong><small>Kommt später</small></button>
   </div>
-  <div class="section-head"><h2>Gehege</h2><span class="muted" id="homeMonsterCount">0 Monster</span></div><button class="tile" style="width:100%;min-height:88px;flex-direction:row;align-items:center" onclick="openPage('habitat')"><span class="ico">🌿</span><span style="flex:1;text-align:left"><strong>Dein Gehege</strong><small>Freigeschaltete Monster besuchen</small></span><b>→</b></button>
   <div class="section-head"><h2>Heute</h2><span class="muted" id="todayLabel"></span></div>
   <div class="panel" id="dailyHome"></div>
   <div class="section-head"><h2>Dein Fortschritt</h2><button class="btn ghost" onclick="openPage('stats')">Details →</button></div>
@@ -117,7 +116,7 @@
   <div class="panel"><b>Hinweis</b><p class="notice">Die Statistik wird lokal auf diesem Gerät gespeichert. Bei gelöschten Browserdaten kann sie verloren gehen.</p><button class="btn secondary" onclick="exportData()">Daten exportieren</button></div>
 </section>
 </main>
-<div class="footer-version">5. Klasse (<a href="https://hillreinermichael.github.io/U11-Coach/U11-Coach-Versionshistory.md" target="_blank" rel="noopener noreferrer">V1.</a>023 by Mike)<span id="appVersionStatus" aria-live="polite">Versionsprüfung wird gestartet …</span></div>
+<div class="footer-version">5. Klasse (<a href="https://hillreinermichael.github.io/U11-Coach/U11-Coach-Versionshistory.md" target="_blank" rel="noopener noreferrer">V1.</a>024 by Mike)<span id="appVersionStatus" aria-live="polite">Versionsprüfung wird gestartet …</span></div>
 </div>
 
 <nav class="nav"><div class="navin">
@@ -125,6 +124,7 @@
 <button data-page="tasks" onclick="openPage('tasks')"><span>✓</span>Aufgaben</button>
 <button data-page="achievements" onclick="openPage('achievements')"><span>🏅</span>Erfolge</button>
 <button data-page="stats" onclick="openPage('stats')"><span>▥</span>Statistik</button>
+<button data-page="habitat" onclick="openPage('habitat')"><span>🌿</span>Gehege</button>
 </div></nav>
 <div class="toast" id="toast"></div><div class="habitat-detail" id="monsterDetail" onclick="if(event.target===this)closeMonster()"></div>
 <script>
@@ -358,7 +358,7 @@ if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventL
 </script>
 <script>
 (() => {
-  const APP_VERSION = "1.023";
+  const APP_VERSION = "1.024";
   const VERSION_URL = "./version.json";
   let registration = null, checking = false, reloading = false, notice = null, status = null;
   function compareVersions(a,b) {
