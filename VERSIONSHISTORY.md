@@ -1,5 +1,10 @@
 # LernCoach – Versionshistorie
 
+## V1.006
+- Teilweise richtige Antworten werden mit 5 XP bewertet.
+- Antworten, die eine gültige Übersetzung sinnvoll beginnen, gelten als teilweise richtig.
+- Bei jeder Antwort wird die vollständige Musterlösung angezeigt.
+
 ## V1.005
 - Versionsanzeige unten im Format „5. Klasse (V1.005 by Mike)“ angepasst.
 - Versionsnummer V1. auf die Versionshistorie des U11-Coach verlinkt.
