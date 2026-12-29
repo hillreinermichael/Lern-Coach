@@ -195,7 +195,7 @@ function showQuestion(){
   const candidates=vocabData.filter(v=>v.id!==w.id).map(v=>(quizDirection==='de-en'?v.en:v.de).split(';')[0].trim()).filter(x=>x&&normalizeAnswer(x)!==normalizeAnswer(correctRaw));
   const distractors=[...new Set(candidates)].sort(()=>Math.random()-.5).slice(0,3);
   const choices=[correctRaw,...distractors].sort(()=>Math.random()-.5);
-  body='<div class="quiz-hint">Wähle die richtige Übersetzung</div><div class="quiz-word">'+escapeHTML(prompt)+'</div><div class="choice-grid">'+choices.map((c,i)=>'<button class="choice-btn" onclick="checkChoice('+JSON.stringify(c).replace(/'/g,"&#39;")+')" >'+escapeHTML(c)+'</button>').join('')+'</div><div id="quizFeedback"></div><button class="btn secondary" id="nextQuestion" style="width:100%;display:none;margin-top:8px" onclick="advanceQuiz()">Weiter</button>';
+  body='<div class="quiz-hint">Wähle die richtige Übersetzung</div><div class="quiz-word">'+escapeHTML(prompt)+'</div><div class="choice-grid">'+choices.map((c,i)=>'<button type="button" class="choice-btn" data-choice="'+escapeHTML(c)+'" onclick="checkChoice(this.dataset.choice)">'+escapeHTML(c)+'</button>').join('')+'</div><div id="quizFeedback"></div><button class="btn secondary" id="nextQuestion" style="width:100%;display:none;margin-top:8px" onclick="advanceQuiz()">Weiter</button>';
  }else{
   body='<div class="quiz-hint">'+(quizDirection==='de-en'?'Übersetze ins Englische':'Übersetze ins Deutsche')+'</div><div class="quiz-word">'+escapeHTML(prompt)+'</div><input id="quizAnswer" class="quiz-input" autocomplete="off" placeholder="Deine Antwort" onkeydown="if(event.key===\'Enter\')checkAnswer()"><button class="btn" style="width:100%" onclick="checkAnswer()">Antwort prüfen</button><div id="quizFeedback"></div><button class="btn secondary" id="nextQuestion" style="width:100%;display:none;margin-top:8px" onclick="advanceQuiz()">Weiter</button>';
  }
@@ -277,7 +277,7 @@ if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventL
 </script>
 <script>
 (() => {
-  const APP_VERSION = "1.013";
+  const APP_VERSION = "1.014";
   const VERSION_URL = "./version.json";
   let registration = null, checking = false, reloading = false, notice = null, status = null;
   function compareVersions(a,b) {
