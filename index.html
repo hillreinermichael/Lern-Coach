@@ -116,7 +116,7 @@
   <div class="panel"><b>Hinweis</b><p class="notice">Die Statistik wird lokal auf diesem Gerät gespeichert. Bei gelöschten Browserdaten kann sie verloren gehen.</p><button class="btn secondary" onclick="exportData()">Daten exportieren</button></div>
 </section>
 </main>
-<div class="footer-version">5. Klasse (<a href="https://hillreinermichael.github.io/U11-Coach/U11-Coach-Versionshistory.md" target="_blank" rel="noopener noreferrer">V1.</a>024 by Mike)<span id="appVersionStatus" aria-live="polite">Versionsprüfung wird gestartet …</span></div>
+<div class="footer-version">5. Klasse (<a href="https://hillreinermichael.github.io/U11-Coach/U11-Coach-Versionshistory.md" target="_blank" rel="noopener noreferrer">V1.</a>025 by Mike)<span id="appVersionStatus" aria-live="polite">Versionsprüfung wird gestartet …</span></div>
 </div>
 
 <nav class="nav"><div class="navin">
@@ -163,7 +163,7 @@ function grantMonster(taskId){data.monsters=data.monsters||[];data.monsterTasks=
 function markDailyTask(id){data.tasks[today()]=data.tasks[today()]||{};if(data.tasks[today()][id])return;data.tasks[today()][id]=true;grantMonster(today()+':'+id)}
 function showMonster(id){let m=monsterDefs.find(x=>x.id===id);if(!m)return;let box=document.getElementById('monsterDetail');box.innerHTML='<div class="habitat-detail-card">'+monsterSprite(m)+'<h2>'+m.name+'</h2><p><b>'+m.type+'</b> · '+m.rarity+'</p><p>'+m.desc+'</p><button class="btn" onclick="closeMonster()">Schließen</button></div>';box.classList.add('open')}
 function closeMonster(){document.getElementById('monsterDetail').classList.remove('open')}
-function renderHabitat(){let scene=document.getElementById('habitatScene');if(!scene)return;let owned=(data.monsters||[]).map(id=>monsterDefs.find(m=>m.id===id)).filter(Boolean);document.getElementById('habitatCount').textContent=owned.length+' von '+monsterDefs.length+' Monstern freigeschaltet';document.getElementById('homeMonsterCount').textContent=owned.length+' Monster';scene.innerHTML='<div class="habitat-fence"></div>'+owned.map((m,i)=>'<button class="habitat-monster" style="left:'+(8+(i*29)%78)+'%;top:'+(12+(i*37)%65)+'%;animation-delay:-'+(i*.37)+'s" onclick="showMonster(\''+m.id+'\')" aria-label="'+m.name+' anzeigen">'+monsterSprite(m)+'<span>'+m.name+'</span></button>').join('');if(!owned.length)scene.innerHTML+='<div class="habitat-empty">Hier ist noch Platz für deine ersten Monster.<br>Erledige eine Tagesaufgabe, um eines freizuschalten.</div>'}
+function renderHabitat(){let scene=document.getElementById('habitatScene');if(!scene)return;let owned=(data.monsters||[]).map(id=>monsterDefs.find(m=>m.id===id)).filter(Boolean);document.getElementById('habitatCount').textContent=owned.length+' von '+monsterDefs.length+' Monstern freigeschaltet';scene.innerHTML='<div class="habitat-fence"></div>'+owned.map((m,i)=>'<button class="habitat-monster" style="left:'+(8+(i*29)%78)+'%;top:'+(12+(i*37)%65)+'%;animation-delay:-'+(i*.37)+'s" onclick="showMonster(\''+m.id+'\')" aria-label="'+m.name+' anzeigen">'+monsterSprite(m)+'<span>'+m.name+'</span></button>').join('');if(!owned.length)scene.innerHTML+='<div class="habitat-empty">Hier ist noch Platz für deine ersten Monster.<br>Erledige eine Tagesaufgabe, um eines freizuschalten.</div>'}
 
 const badgeDefs=[
  {id:'first',icon:'🌱',name:'Erster Schritt',desc:'Die erste Lernrunde abschließen.'},
@@ -358,7 +358,7 @@ if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventL
 </script>
 <script>
 (() => {
-  const APP_VERSION = "1.024";
+  const APP_VERSION = "1.025";
   const VERSION_URL = "./version.json";
   let registration = null, checking = false, reloading = false, notice = null, status = null;
   function compareVersions(a,b) {
