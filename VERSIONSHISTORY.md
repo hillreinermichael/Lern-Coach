@@ -1,5 +1,9 @@
 # Lern Coach – Versionshistorie
 
+## V1.018
+- Nach Auswahl einer Unit wird die Spielmodus-Auswahl auf dem Handy automatisch ins sichtbare Fenster gescrollt und fokussiert.
+
+
 ## V1.017
 - Beim Öffnen der App erscheint ein Hinweis, dass sich Lern Coach noch im Aufbau befindet.
 - Hinweis informiert darüber, dass Fragen und Antworten noch nicht vollständig geprüft wurden.
