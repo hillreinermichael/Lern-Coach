@@ -1,5 +1,8 @@
 # LernCoach – Versionshistorie
 
+## V1.007
+- Alternative Übersetzungen in Klammern werden einzeln als gültige Antworten erkannt (z. B. „he is“ bei „he's (= he is)“).
+
 ## V1.006
 - Teilweise richtige Antworten werden mit 5 XP bewertet.
 - Antworten, die eine gültige Übersetzung sinnvoll beginnen, gelten als teilweise richtig.
