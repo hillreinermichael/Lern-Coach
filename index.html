@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#172554">
-  <meta name="description" content="LernCoach – spielerisch lernen, Fortschritte sammeln.">
+  <meta name="description" content="Lern Coach – spielerisch lernen, Fortschritte sammeln.">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-  <title>LernCoach</title>
+  <title>Lern Coach</title>
   <style>
     :root{--bg:#f4f6fb;--card:#fff;--ink:#172033;--muted:#667085;--blue:#3157d5;--blue2:#172554;--line:#e4e8f0;--green:#16865b;--gold:#d79b25;--shadow:0 8px 26px #17255412}
     *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
@@ -55,7 +55,7 @@
 <body>
 <div class="shell">
 <header>
-  <div class="top"><div><div class="brand">LernCoach</div><div class="sub">Lernen. Spielen. Weiterkommen.</div></div><div style="font-size:25px">✦</div></div>
+  <div class="top"><div><div class="brand">Lern Coach</div><div class="sub">Lernen. Spielen. Weiterkommen.</div></div><div style="font-size:25px">✦</div></div>
   <div class="profile"><div class="avatar">🎓</div><div class="profile-info"><b id="levelName">Lernstarter · Level 1</b><div class="levelrow"><span id="xpText">0 / 100 XP</span><span id="xpTotal">0 XP gesamt</span></div><div class="bar"><i id="xpBar" style="width:0%"></i></div></div></div>
   <div class="stats"><div class="stat"><b id="streakTop">0 🔥</b><span>Lernserie</span></div><div class="stat"><b id="correctTop">0</b><span>Richtig beantwortet</span></div><div class="stat"><b id="accuracyTop">–</b><span>Trefferquote</span></div></div>
 </header>
@@ -102,7 +102,7 @@
   <div class="panel"><b>Hinweis</b><p class="notice">Die Statistik wird lokal auf diesem Gerät gespeichert. Bei gelöschten Browserdaten kann sie verloren gehen.</p><button class="btn secondary" onclick="exportData()">Daten exportieren</button></div>
 </section>
 </main>
-<div class="footer-version">5. Klasse (<a href="https://hillreinermichael.github.io/U11-Coach/U11-Coach-Versionshistory.md" target="_blank" rel="noopener noreferrer">V1.</a>010 by Mike)<span id="appVersionStatus" aria-live="polite">Versionsprüfung wird gestartet …</span></div>
+<div class="footer-version">5. Klasse (<a href="https://hillreinermichael.github.io/U11-Coach/U11-Coach-Versionshistory.md" target="_blank" rel="noopener noreferrer">V1.</a>011 by Mike)<span id="appVersionStatus" aria-live="polite">Versionsprüfung wird gestartet …</span></div>
 </div>
 
 <nav class="nav"><div class="navin">
@@ -252,7 +252,7 @@ if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventL
 </script>
 <script>
 (() => {
-  const APP_VERSION = "1.010";
+  const APP_VERSION = "1.011";
   const VERSION_URL = "./version.json";
   let registration = null, checking = false, reloading = false, notice = null, status = null;
   function compareVersions(a,b) {
