@@ -1,5 +1,9 @@
 # Lern Coach – Versionshistorie
 
+## V1.020
+- Automatisches Scrollen zur Überschrift „Spielmodus wählen“ nach Unit-Auswahl korrigiert und direkt auf die Überschrift ausgerichtet.
+
+
 ## V1.019
 - Nach Abgabe einer Antwort wird automatisch zum eingeblendeten „Weiter“-Button gescrollt und dieser fokussiert.
 
