@@ -1,6 +1,6 @@
 {
-  "name": "LernCoach",
-  "short_name": "LernCoach",
+  "name": "Lern Coach",
+  "short_name": "Lern Coach",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
