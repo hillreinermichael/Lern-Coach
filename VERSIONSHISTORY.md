@@ -1,5 +1,11 @@
 # LernCoach – Versionshistorie
 
+## V1.003
+- Vokabelbestand für Unit 3 und Unit 4 anhand der bereitgestellten Buchseiten ergänzt.
+- Lernbereich auf Unit 1 bis Unit 4 aktualisiert.
+- PWA-Service-Worker-Cache auf V1.003 aktualisiert.
+
+
 ## V1.002
 - Versionsnummerierung auf das fortlaufende Format V1.002, V1.003, V1.004 usw. umgestellt.
 - Bestehenden Funktionsumfang und Vokabelbestand aus dem bisherigen V1.1-Stand übernommen.
