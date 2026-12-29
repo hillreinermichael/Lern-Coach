@@ -1,4 +1,7 @@
-# LernCoach – Versionshistorie
+# Lern Coach – Versionshistorie
+
+## V1.011
+- App-Name auf „Lern Coach“ geändert, einschließlich PWA-Installationsname und Seitentitel.
 
 ## V1.010
 - Nach Auswahl einer Unit erscheint zuerst die Auswahl des Spielmodus.
