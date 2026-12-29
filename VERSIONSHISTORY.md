@@ -1,5 +1,10 @@
 # Lern Coach – Versionshistorie
 
+## V1.015
+- Teilpunkte bei ähnlich geschriebenen Antworten ergänzt (mindestens 65 % Schreibähnlichkeit, ab vier Zeichen).
+- Bisherige Erkennung von passenden Wortanfängen bleibt erhalten.
+
+
 ## V1.014
 - Fehler bei den anklickbaren Antwortoptionen im Vier-Antworten-Quiz behoben.
 - Fortschrittsanzeige im Quiz korrigiert.
