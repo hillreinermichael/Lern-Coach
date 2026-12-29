@@ -42,6 +42,7 @@
     .game-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:9px 0 14px}
     .hearts{font-size:20px;letter-spacing:2px;color:#dc3545;white-space:nowrap}
     .game-tag{font-size:11px;font-weight:700;color:#3157d5;background:#edf1ff;border-radius:99px;padding:5px 9px}.choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:15px 0}.choice-btn{min-height:58px;padding:10px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-weight:650}.choice-btn:disabled{opacity:.75}.choice-btn.correct{border-color:var(--green);background:#e5f6ed;color:#11633f}.feedback.good{background:#e5f6ed;color:#11633f}.feedback.bad{background:#fff0e8;color:#8a3c19}
+    #quizPanel{scroll-margin-top:16px}
     .footer-version{max-width:760px;margin:18px auto 0;padding:0 16px 18px;color:#8790a3;font-size:12px;text-align:center;line-height:1.5}.footer-version a{color:inherit;text-decoration:none}.footer-version a:hover{text-decoration:underline}
     #appVersionStatus{display:block;margin-top:5px;font-size:11px;color:#8790a3}
     #appUpdateNotice{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);width:min(92vw,440px);padding:14px 16px;background:#fff;border:1px solid #d8deea;border-radius:14px;box-shadow:0 8px 30px rgba(20,30,60,.18);z-index:100;display:flex;align-items:center;gap:12px;justify-content:space-between}
@@ -113,7 +114,7 @@
   <div class="panel"><b>Hinweis</b><p class="notice">Die Statistik wird lokal auf diesem Gerät gespeichert. Bei gelöschten Browserdaten kann sie verloren gehen.</p><button class="btn secondary" onclick="exportData()">Daten exportieren</button></div>
 </section>
 </main>
-<div class="footer-version">5. Klasse (<a href="https://hillreinermichael.github.io/U11-Coach/U11-Coach-Versionshistory.md" target="_blank" rel="noopener noreferrer">V1.</a>017 by Mike)<span id="appVersionStatus" aria-live="polite">Versionsprüfung wird gestartet …</span></div>
+<div class="footer-version">5. Klasse (<a href="https://hillreinermichael.github.io/U11-Coach/U11-Coach-Versionshistory.md" target="_blank" rel="noopener noreferrer">V1.</a>018 by Mike)<span id="appVersionStatus" aria-live="polite">Versionsprüfung wird gestartet …</span></div>
 </div>
 
 <nav class="nav"><div class="navin">
@@ -175,7 +176,7 @@ function renderLessons(){
 function selectGameMode(unit){
  quizGroup=unit;
  const p=document.getElementById('quizPanel');p.style.display='block';
- p.innerHTML='<button class="back" onclick="closeLesson()">← Zurück zu den Units</button><h2 style="margin:8px 0">Spielmodus wählen</h2><p class="muted">'+unit.replace('unit','Unit ')+' · Wähle, wie du lernen möchtest.</p>'+
+ p.innerHTML='<button class="back" onclick="closeLesson()">← Zurück zu den Units</button><h2 id="gameModeHeading" tabindex="-1" style="margin:8px 0">Spielmodus wählen</h2><p class="muted">'+unit.replace('unit','Unit ')+' · Wähle, wie du lernen möchtest.</p>'+
  '<div class="lesson-card"><div class="lesson-icon">📖</div><div class="lesson-info"><b>Normale Abfrage</b><small>Zufällige Vokabeln und Übersetzungsrichtung. Ohne Zusatzregeln.</small></div><button class="btn" onclick="startQuiz(\''+unit+'\',\'normal\')">Starten</button></div>'+
  '<div class="lesson-card"><div class="lesson-icon">🔎</div><div class="lesson-info"><b>Fehlerjagd</b><small>Falsche und teilweise richtige Antworten kommen am Ende erneut.</small></div><button class="btn" onclick="startQuiz(\''+unit+'\',\'errorhunt\')">Starten</button></div>'+
  '<div class="lesson-card"><div class="lesson-icon">❤️</div><div class="lesson-info"><b>Herzsystem</b><small>Drei Herzen. Bei jedem Fehler verlierst du eines; bei null endet die Runde.</small></div><button class="btn" onclick="startQuiz(\''+unit+'\',\'hearts\')">Starten</button></div>'+
@@ -318,7 +319,7 @@ if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventL
 </script>
 <script>
 (() => {
-  const APP_VERSION = "1.017";
+  const APP_VERSION = "1.018";
   const VERSION_URL = "./version.json";
   let registration = null, checking = false, reloading = false, notice = null, status = null;
   function compareVersions(a,b) {
