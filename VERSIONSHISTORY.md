@@ -1,5 +1,10 @@
 # Lern Coach – Versionshistorie
 
+## V1.025
+- Fehler beim Öffnen des Geheges behoben: Ein Verweis auf ein nicht vorhandenes Startseiten-Element wurde entfernt.
+- Das Gehege ist jetzt auch ohne freigeschaltete Monster anklickbar und zeigt einen sichtbaren Leerzustand.
+
+
 ## V1.024
 - „Gehege“ als fünften Menüpunkt in die untere Navigation aufgenommen.
 - Den zusätzlichen Gehege-Kasten von der Startseite entfernt.
