@@ -1,5 +1,9 @@
 # Lern Coach – Versionshistorie
 
+## V1.029
+- Versionsangabe im Footer ist nicht mehr verlinkt.
+
+
 ## V1.028
 - Den Hinweisdialog „Lern Coach ist noch im Aufbau“ beim Öffnen der App entfernt.
 
