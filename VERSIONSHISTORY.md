@@ -1,3 +1,7 @@
+## V1.043
+- JavaScript-Syntaxfehler in der Grammatik-Auswertung behoben, der das Laden der gesamten App verhindert hat.
+- Lokaler Speicher-Schlüssel und bestehende Fortschrittsdaten bleiben unverändert.
+
 ## V1.042
 - Englischen Lernbereich in Vokabeln und Grammatik getrennt: Die bisherigen Units 1–6 bleiben vollständig im Vokabelbereich.
 - Grammatikbereich mit sechs Units auf Basis der bereitgestellten Buchseiten ergänzt.
