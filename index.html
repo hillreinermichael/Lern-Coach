@@ -106,7 +106,7 @@
   <div class="panel"><b>Hinweis</b><p class="notice">Die Statistik wird lokal auf diesem Gerät gespeichert. Bei gelöschten Browserdaten kann sie verloren gehen.</p><button class="btn secondary" onclick="exportData()">Daten exportieren</button></div>
 </section>
 </main>
-<div class="footer-version">5. Klasse (V1.030 by Mike)<span id="appVersionStatus" aria-live="polite">Versionsprüfung wird gestartet …</span></div>
+<div class="footer-version">5. Klasse (V1.031 by Mike)<span id="appVersionStatus" aria-live="polite">Versionsprüfung wird gestartet …</span></div>
 </div>
 
 <nav class="nav"><div class="navin">
@@ -127,7 +127,6 @@ const taskDefs=[
  {id:'learn',title:'Eine Lernrunde absolvieren',detail:'Lerne mindestens eine Lektion.',xp:30},
  {id:'correct5',title:'5 Antworten richtig beantworten',detail:'Sammle fünf richtige Antworten.',xp:20},
  {id:'perfect',title:'Eine fehlerfreie Runde schaffen',detail:'Beantworte eine komplette Runde ohne Fehler.',xp:50},
- {id:'random',title:'Tages-Zufallsmodus spielen',detail:'Absolviere eine Lernrunde mit zufällig ausgewählten Vokabeln aus allen Units.',xp:30}
 ];
 
 const monsterNames=[
@@ -334,7 +333,6 @@ function finishQuiz(){
  if(perfect){unlock('perfect');markDailyTask('perfect')}
  if(quizCorrect>0||quizHalf>0){addStudy();markDailyTask('learn')}
  if(quizCorrect>=5)markDailyTask('correct5')
- if(quizGroup==='random')markDailyTask('random')
  const answered=quizCorrect+quizHalf+quizWrong,points=quizCorrect+quizHalf*0.5,maxPoints=answered,percent=answered?Math.round(points/maxPoints*100):0,grade=gradeFor(percent);
  data.grades??=[];data.grades.push({date:new Date().toLocaleDateString('de-DE'),unit:quizGroup==='random'?'Zufallsmodus':quizGroup.replace('unit','Unit '),mode:({normal:'Normal',errorhunt:'Fehlerjagd',hearts:'Herzsystem',boss:'Boss-Modus',multiple:'Vier-Antworten-Quiz'})[activeGameMode]||activeGameMode,correct:quizCorrect,half:quizHalf,wrong:quizWrong,percent,grade});
  if(data.grades.length>100)data.grades=data.grades.slice(-100);
@@ -351,7 +349,7 @@ if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventL
 </script>
 <script>
 (() => {
-  const APP_VERSION = "1.030";
+  const APP_VERSION = "1.031";
   const VERSION_URL = "./version.json";
   let registration = null, checking = false, reloading = false, notice = null, status = null;
   function compareVersions(a,b) {
