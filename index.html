@@ -115,7 +115,7 @@
   <div class="panel"><b>Hinweis</b><p class="notice">Die Statistik wird lokal auf diesem Gerät gespeichert. Bei gelöschten Browserdaten kann sie verloren gehen.</p><button class="btn secondary" onclick="exportData()">Daten exportieren</button></div>
 </section>
 </main>
-<div class="footer-version">5. Klasse (V1.050 by Mike)<span id="appVersionStatus" aria-live="polite">Versionsprüfung wird gestartet …</span></div>
+<div class="footer-version">5. Klasse (V1.051 by Mike)<span id="appVersionStatus" aria-live="polite">Versionsprüfung wird gestartet …</span></div>
 </div>
 
 <nav class="nav"><div class="navin">
@@ -230,7 +230,28 @@ function renderTasks(){syncDailyTasks();const done=data.tasks[today()]||{},tasks
 function renderWeek(){const el=document.getElementById('week');if(!el)return;const names=['Mo','Di','Mi','Do','Fr','Sa','So'];const now=new Date();const day=(now.getDay()+6)%7;const monday=new Date(now);monday.setDate(now.getDate()-day);el.innerHTML=names.map((n,i)=>{const d=new Date(monday);d.setDate(monday.getDate()+i);const key=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;return `<div class="day"><i class="${data.studyDays.includes(key)?'on':''}">${data.studyDays.includes(key)?'✓':'·'}</i>${n}</div>`}).join('')}
 function renderBadges(){document.getElementById('badgeGrid').innerHTML=badgeDefs.map(b=>`<div class="badgecard ${data.badges.includes(b.id)?'':'locked'}"><div class="medal">${b.icon}</div><b>${b.name}</b><small>${b.desc}</small><div class="notice">${data.badges.includes(b.id)?'Freigeschaltet':'Noch gesperrt'}</div></div>`).join('')}
 function render(){syncDailyTasks();checkLevelMonsterRewards();renderGradeHistory();const l=level(),prog=levelProgress(),within=prog.current,acc=data.correct+data.wrong?Math.round(data.correct/(data.correct+data.wrong)*100)+'%':'–';document.getElementById('levelName').textContent=levelName(l)+' · Level '+l;document.getElementById('xpText').textContent=within+' / '+prog.needed+' XP';document.getElementById('xpTotal').textContent=data.xp+' XP gesamt';document.getElementById('xpBar').style.width=prog.percent+'%';document.getElementById('streakTop').textContent=data.streak+' 🔥';document.getElementById('correctTop').textContent=data.correct;document.getElementById('accuracyTop').textContent=acc;document.getElementById('homeXP').textContent=data.xp+' XP';document.getElementById('homeXPBar').style.width=prog.percent+'%';document.getElementById('homeBadges').textContent=data.badges.length+' / '+badgeDefs.length;document.getElementById('sXP').textContent=data.xp;document.getElementById('sCorrect').textContent=data.correct;document.getElementById('sAccuracy').textContent=acc;document.getElementById('sLevel').textContent=l;document.getElementById('sLevelBar').style.width=prog.percent+'%';document.getElementById('sLevelHint').textContent=`Noch ${prog.needed-within} XP bis Level ${l+1} (${prog.needed} XP für dieses Level).`;document.getElementById('sStreak').textContent=data.streak+' Tage';document.getElementById('sBest').textContent='Bisher längste Serie: '+data.bestStreak+' Tage';renderTasks();renderWeek();renderBadges();renderHabitat()}
-function openPage(id){if(id==='habitat')renderHabitat();document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0)}
+function openPage(id){
+ if(id==='english'){
+  document.getElementById('englishCategoryContent').style.display='none';
+  document.getElementById('englishCategories').style.display='grid';
+  const breadcrumb=document.getElementById('englishBreadcrumb');
+  breadcrumb.innerHTML='<button type="button" class="back" onclick="openPage(\'home\')">← Fächer</button>';
+  breadcrumb.style.display='block';
+  document.getElementById('englishTitle').style.display='';
+  document.getElementById('englishIntro').style.display='';
+  document.getElementById('englishCategoryInfo').style.display='';
+  document.getElementById('englishCategoryInfo').innerHTML='';
+  document.getElementById('lessonList').style.display='block';
+  document.getElementById('lessonList').innerHTML='';
+  document.getElementById('quizPanel').style.display='none';
+  document.getElementById('quizPanel').innerHTML='';
+  englishCategory='';
+ }
+ if(id==='habitat')renderHabitat();
+ document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+ window.scrollTo(0,0)
+}
 function comingSoon(s){toast(s+' wird später ergänzt.')}
 let toastTimer;function toast(s){const el=document.getElementById('toast');el.textContent=s;el.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.style.display='none',2300)}
 function exportData(){const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='lerncoach-fortschritt.json';a.click();URL.revokeObjectURL(a.href)}
@@ -546,7 +567,7 @@ if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventL
 </script>
 <script>
 (() => {
-  const APP_VERSION = "1.050";
+  const APP_VERSION = "1.051";
   const VERSION_URL = "./version.json";
   let registration = null, checking = false, reloading = false, notice = null, status = null;
   function compareVersions(a,b) {
