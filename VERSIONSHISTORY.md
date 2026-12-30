@@ -1,3 +1,7 @@
+## V1.037
+- XP für richtige und teilweise richtige Antworten steigen pro Unit um 10 Prozentpunkte gegenüber der vorherigen Unit; Unit 1 bleibt bei den bisherigen XP-Werten.
+- Zufallsmodus und tägliche Aufgaben behalten ihre bisherigen XP-Werte.
+
 ## V1.036
 - Tagesziele werden täglich zufällig aus einem Pool von elf Aufgaben ausgewählt; es erscheinen immer drei Ziele.
 - Überschneidende Aufgaben werden bei der Auswahl ausgeschlossen.
