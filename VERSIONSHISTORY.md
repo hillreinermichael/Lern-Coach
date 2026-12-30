@@ -1,3 +1,7 @@
+## V1.058
+- Mobile-Gehege angepasst: Die Landschaft wird auf Smartphones über die gesamte Gehegefläche skaliert und die Szene erhält mehr Höhe. Dadurch sollen die leeren grünen Bereiche ober- und unterhalb des Zauns entfallen.
+- Desktop-Darstellung bleibt unverändert.
+
 ## V1.057
 - Den zusätzlichen Zurück-Link „← Zurück zu den Units“ im Auswahlbildschirm für den Vokabel-Spielmodus entfernt. Es bleibt nur die Breadcrumb im oberen Navigationsbereich.
 
