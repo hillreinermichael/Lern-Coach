@@ -1,3 +1,8 @@
+## V1.030
+- Tagesziele werden beim Wechsel des Kalendertags automatisch auf den neuen Tagesstand umgestellt; erledigte Ziele früherer Tage bleiben gespeichert.
+- Tagesstatus wird auch beim Zurückkehren in die geöffnete App aktualisiert.
+- Monsterbelohnung bleibt an das Erreichen aller vier Tagesziele gebunden und wird pro Tag nur einmal vergeben.
+
 # Lern Coach – Versionshistorie
 
 ## V1.029
