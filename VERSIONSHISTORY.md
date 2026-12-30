@@ -1,3 +1,7 @@
+## V1.062
+- Fehler beim Öffnen der Bereiche Vokabeln und Grammatik behoben: Nach dem Entfernen der Zwischenüberschrift wurde noch auf das nicht mehr vorhandene Element „englishUnitHeading“ zugegriffen. Dieser veraltete Zugriff ist entfernt.
+- Die Unit-Listen werden wieder korrekt gerendert.
+
 ## V1.061
 - Die Zwischenüberschriften „Vokabel-Units“ und „Grammatik-Units“ entfernt. Die jeweiligen Unit-Karten erscheinen direkt unter der Hauptüberschrift.
 
