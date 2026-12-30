@@ -1,3 +1,8 @@
+## V1.042
+- Englischen Lernbereich in Vokabeln und Grammatik getrennt: Die bisherigen Units 1–6 bleiben vollständig im Vokabelbereich.
+- Grammatikbereich mit sechs Units auf Basis der bereitgestellten Buchseiten ergänzt.
+- Jede Grammatik-Unit enthält zehn Multiple-Choice-Fragen mit Auswahlfeld, direkter Rückmeldung, XP-Vergabe und Notenauswertung.
+
 ## V1.041
 - Englisch in die Bereiche „Vokabeln“ und „Grammatik“ aufgeteilt.
 - Die bisherigen Units sind unter „Grammatik“ einsortiert; der Vokabelbereich ist für separate Inhalte vorbereitet.
