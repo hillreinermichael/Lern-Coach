@@ -1,3 +1,7 @@
+## V1.060
+- Neues Gehege-Bild aus `images/Gehege_details.png` als PNG-Hintergrund eingebunden; die bisherige SVG-Landschaft wird nicht mehr als Gehege-Hintergrund verwendet.
+- Monster bleiben als separate anklickbare App-Elemente über dem Bild.
+
 ## V1.059
 - Gehege-Hintergrund enger zugeschnitten: Der grüne Außenrand oberhalb und unterhalb des Zauns wird aus dem sichtbaren Bildbereich entfernt.
 - Mobile Szene behält ihre zusätzliche Höhe, damit ausreichend Platz für weitere Monster bleibt.
