@@ -1,3 +1,7 @@
+## V1.033
+- Steigerung der XP-Anforderung pro Level von 100 auf 50 XP reduziert: Level 1→2 benötigt 100 XP, 2→3 benötigt 150 XP, 3→4 benötigt 200 XP usw.
+- Monsterbelohnung bei jedem erreichten 10. Level bleibt bestehen.
+
 ## V1.032
 - Level benötigen ab sofort schrittweise mehr XP: Level 1→2 kostet 200 XP, 2→3 kostet 300 XP, 3→4 kostet 400 XP usw.
 - XP-Fortschritt und Rest-XP bis zum nächsten Level an die steigenden Anforderungen angepasst.
