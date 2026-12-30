@@ -116,7 +116,7 @@
   <div class="panel"><b>Hinweis</b><p class="notice">Die Statistik wird lokal auf diesem Gerät gespeichert. Bei gelöschten Browserdaten kann sie verloren gehen.</p><button class="btn secondary" onclick="exportData()">Daten exportieren</button></div>
 </section>
 </main>
-<div class="footer-version">5. Klasse (V1.061 by Mike)<span id="appVersionStatus" aria-live="polite">Versionsprüfung wird gestartet …</span></div>
+<div class="footer-version">5. Klasse (V1.062 by Mike)<span id="appVersionStatus" aria-live="polite">Versionsprüfung wird gestartet …</span></div>
 </div>
 
 <nav class="nav"><div class="navin">
@@ -274,7 +274,6 @@ function openEnglishCategory(category){
  document.getElementById('englishCategoryContent').style.display='block';
  const title=category==='grammar'?'Grammatik':'Vokabeln';
  document.getElementById('englishCategoryTitle').textContent=title;
- document.getElementById('englishUnitHeading').textContent=category==='grammar'?'Grammatik-Units':'Vokabel-Units';
  const info=document.getElementById('englishCategoryInfo');
  if(category==='grammar'){
   info.style.display='none';
@@ -577,7 +576,7 @@ if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventL
 </script>
 <script>
 (() => {
-  const APP_VERSION = "1.061";
+  const APP_VERSION = "1.062";
   const VERSION_URL = "./version.json";
   let registration = null, checking = false, reloading = false, notice = null, status = null;
   function compareVersions(a,b) {
