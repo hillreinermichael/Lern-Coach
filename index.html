@@ -115,7 +115,7 @@
   <div class="panel"><b>Hinweis</b><p class="notice">Die Statistik wird lokal auf diesem Gerät gespeichert. Bei gelöschten Browserdaten kann sie verloren gehen.</p><button class="btn secondary" onclick="exportData()">Daten exportieren</button></div>
 </section>
 </main>
-<div class="footer-version">5. Klasse (V1.053 by Mike)<span id="appVersionStatus" aria-live="polite">Versionsprüfung wird gestartet …</span></div>
+<div class="footer-version">5. Klasse (V1.054 by Mike)<span id="appVersionStatus" aria-live="polite">Versionsprüfung wird gestartet …</span></div>
 </div>
 
 <nav class="nav"><div class="navin">
@@ -293,6 +293,12 @@ function backEnglishCategories(){
  breadcrumb.style.display='block';
  document.getElementById('englishTitle').style.display='';
  document.getElementById('englishIntro').style.display='';
+ document.getElementById('lessonList').style.display='block';
+ document.getElementById('quizPanel').style.display='none';
+ document.getElementById('quizPanel').innerHTML='';
+ document.getElementById('englishCategoryInfo').style.display='';
+ document.getElementById('englishCategoryInfo').innerHTML='';
+ englishCategory='';
 }
 
 const grammarUnits=[
@@ -569,7 +575,7 @@ if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventL
 </script>
 <script>
 (() => {
-  const APP_VERSION = "1.053";
+  const APP_VERSION = "1.054";
   const VERSION_URL = "./version.json";
   let registration = null, checking = false, reloading = false, notice = null, status = null;
   function compareVersions(a,b) {
