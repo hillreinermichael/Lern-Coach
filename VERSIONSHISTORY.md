@@ -1,3 +1,6 @@
+## V1.050
+- Vokabelbereich vereinfacht: Der zusätzliche Infotext und der leere Infokasten unter „Vokabeln“ entfallen. Sichtbar bleiben Überschrift und Vokabel-Units.
+
 ## V1.049
 - Grammatikbereich vereinfacht: Der zusätzliche Infotext und der dadurch leere Infokasten unter „Grammatik“ entfallen. Sichtbar bleiben Überschrift und die sechs Grammatik-Units.
 
