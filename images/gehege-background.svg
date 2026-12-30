@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 680" shape-rendering="crispEdges">
+<defs>
+ <pattern id="grass" width="38" height="34" patternUnits="userSpaceOnUse"><rect width="38" height="34" fill="#83c84d"/><path d="M5 8h4v4H5zM25 21h5v3h-5zM14 28h3v3h-3z" fill="#6eb43d"/><path d="M31 5h3v3h-3z" fill="#a4dc65"/></pattern>
+ <linearGradient id="water" x2="0" y2="1"><stop stop-color="#35b8ef"/><stop offset="1" stop-color="#0878c5"/></linearGradient>
+ <pattern id="rock" width="28" height="24" patternUnits="userSpaceOnUse"><rect width="28" height="24" fill="#827b82"/><path d="M2 3h12v5H2zM17 14h9v4h-9z" fill="#a49aa0"/><path d="M5 18h6v3H5z" fill="#655f6a"/></pattern>
+ <g id="tree"><rect x="22" y="34" width="18" height="38" fill="#75452a"/><path d="M3 39L8 16 22 4 42 8 54 25 48 48 29 57 10 51z" fill="#287c31" stroke="#174c28" stroke-width="4"/><path d="M12 24L19 12 33 12 43 23 37 34 19 34z" fill="#48a83a"/><path d="M9 39l7-7 9 5-4 10-10 2z" fill="#62bf43"/></g>
+ <g id="bush"><path d="M2 24L5 12 15 7 24 11 31 2 44 8 50 20 46 32 8 34z" fill="#247b32" stroke="#155328" stroke-width="3"/><path d="M8 20l8-8 9 3 8-7 10 9-5 10H13z" fill="#56b83d"/></g>
+ <g id="flower"><path d="M10 15v12" stroke="#397b2b" stroke-width="3"/><circle cx="10" cy="10" r="5" fill="#ff75b6"/><circle cx="4" cy="13" r="4" fill="#ff9bc9"/><circle cx="16" cy="13" r="4" fill="#ff9bc9"/><circle cx="10" cy="16" r="3" fill="#ffd95d"/></g>
+ <g id="lamp"><rect x="8" y="12" width="12" height="28" fill="#70452b"/><path d="M4 13h20L21 5H7z" fill="#995f35" stroke="#58361f" stroke-width="3"/><rect x="8" y="15" width="12" height="14" fill="#ffd34f" stroke="#a75b22" stroke-width="2"/></g>
+</defs>
+<rect width="600" height="680" fill="url(#grass)"/>
+<!-- paths -->
+<path d="M210 0L260 60 230 112 185 157 218 210 305 260 360 310 318 366 270 420 300 480 350 540 325 600 300 680h55l-5-80 32-55-38-68 5-60 62-65-43-64-80-60-45-58 50-58 48-55L260 0z" fill="#e4bd70" stroke="#bc914d" stroke-width="5"/>
+<!-- volcanic grotto -->
+<path d="M20 24L60 5 142 8 180 38 183 111 149 140 45 140 12 104z" fill="url(#rock)" stroke="#4e4850" stroke-width="6"/><path d="M62 112L69 63 94 35 128 35 151 66 153 113z" fill="#4a332d"/><path d="M78 109L83 75 105 53 130 72 140 110z" fill="#ff8b18"/><path d="M91 109L100 82 118 68 130 91 132 110z" fill="#ffd13f"/><path d="M35 117l18-20 23 8-7 26H43z" fill="#f66b18"/>
+<!-- pond / waterfall -->
+<path d="M360 0h110l25 24 28 44-10 80-50 47-112-6-64-42 12-70z" fill="url(#rock)" stroke="#4f5660" stroke-width="5"/><path d="M363 54l30-24 65 4 45 36 2 52-28 48-80 13-65-27-16-48z" fill="url(#water)" stroke="#176da7" stroke-width="5"/><path d="M420 0h34l-2 73-16 20-18-15z" fill="#53d5ff"/><path d="M422 70l-9 19 18 10 15-13 12 14 18-10-11-20z" fill="#d8f6ff"/><path d="M383 105h38m-5 34h42m-70-6h18" stroke="#a7eaff" stroke-width="5"/><ellipse cx="385" cy="111" rx="18" ry="9" fill="#7ad64e" stroke="#2b8a42" stroke-width="4"/><ellipse cx="478" cy="78" rx="15" ry="8" fill="#7ad64e" stroke="#2b8a42" stroke-width="4"/>
+<!-- bridge -->
+<path d="M315 198h118v46H315z" fill="#85502d" stroke="#4b2d1e" stroke-width="5"/><path d="M321 205h106v29H321z" fill="#c17b3d"/><path d="M331 201v40m20-40v40m20-40v40m20-40v40m20-40v40" stroke="#6b3c23" stroke-width="4"/><path d="M310 198v-25h10v25m108 0v-25h10v25" fill="#a66b37" stroke="#4b2d1e" stroke-width="4"/>
+<!-- right crystal cave -->
+<path d="M455 310l32-44 66-8 39 44 8 66-32 44h-94l-30-48z" fill="url(#rock)" stroke="#4b4650" stroke-width="6"/><path d="M493 378l18-45 19-30 20 31 16 44z" fill="#34384e"/><path d="M511 370l10-50 18-24 10 45 17 29z" fill="#a855ed" stroke="#5b3196" stroke-width="4"/><path d="M523 365l5-42 10-18 6 45z" fill="#e8a4ff"/><path d="M466 404l18-25 16 23-8 20h-21z" fill="#5ed8ff" stroke="#267eb1" stroke-width="4"/>
+<!-- tree and campsite -->
+<use href="#tree" x="5" y="220" transform="translate(0 220) scale(1.35)"/><use href="#bush" x="28" y="176"/><use href="#bush" x="90" y="302"/><rect x="170" y="315" width="80" height="16" fill="#8d542c" stroke="#4e301e" stroke-width="4"/><path d="M178 331v18m64-18v18" stroke="#55351e" stroke-width="6"/><circle cx="205" cy="365" r="23" fill="#817b83" stroke="#514d58" stroke-width="4"/><path d="M188 366l17-28 15 28z" fill="#ff8a14" stroke="#a74b13" stroke-width="4"/><path d="M199 362l6-18 9 18z" fill="#ffe05a"/>
+<!-- extra plants -->
+<use href="#flower" x="255" y="50"/><use href="#flower" x="145" y="190"/><use href="#flower" x="85" y="430"/><use href="#flower" x="500" y="480"/><use href="#flower" x="375" y="555"/><use href="#flower" x="235" y="610"/><use href="#bush" x="470" y="190"/><use href="#bush" x="420" y="430"/><use href="#bush" x="40" y="520"/><use href="#bush" x="520" y="590"/><use href="#tree" x="0" y="0"/><use href="#tree" x="530" y="0"/><use href="#tree" x="520" y="560"/><use href="#tree" x="0" y="560"/>
+<!-- rocks -->
+<path d="M80 470l18-24 35 4 18 28-14 18H90zM445 520l20-28 42 4 18 29-19 18h-43zM278 500l10-12 17 4 7 17-17 8z" fill="url(#rock)" stroke="#5c5860" stroke-width="4"/>
+<!-- fence and gate -->
+<path d="M18 0v646M582 0v646M0 18h600M0 652h600" stroke="#70452b" stroke-width="10"/><path d="M18 0v646M582 0v646M0 18h600M0 652h600" stroke="#c58a4b" stroke-width="5" stroke-dasharray="18 18"/><path d="M240 652v-42h120v42" fill="#a66a35" stroke="#4e301e" stroke-width="6"/><rect x="262" y="617" width="76" height="28" fill="#d39a55" stroke="#5b3821" stroke-width="4"/><path d="M290 624q10-14 20 0l-4 8h-12zM281 634l8-5 7 8-2 6h-13zM312 634l8-5 7 8-2 6h-13z" fill="#51351f"/><use href="#lamp" x="205" y="595"/><use href="#lamp" x="365" y="595"/>
+</svg>
