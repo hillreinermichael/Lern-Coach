@@ -1,3 +1,6 @@
+## V1.040
+- Im Zufallsmodus werden für richtige und teilweise richtige Antworten 200 % der bisherigen Basis-XP vergeben.
+
 ## V1.039
 - Monster-Sprites und ihre Darstellung wieder auf 64 × 64 Pixel zurückgestellt.
 
