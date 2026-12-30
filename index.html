@@ -115,7 +115,7 @@
   <div class="panel"><b>Hinweis</b><p class="notice">Die Statistik wird lokal auf diesem Gerät gespeichert. Bei gelöschten Browserdaten kann sie verloren gehen.</p><button class="btn secondary" onclick="exportData()">Daten exportieren</button></div>
 </section>
 </main>
-<div class="footer-version">5. Klasse (V1.042 by Mike)<span id="appVersionStatus" aria-live="polite">Versionsprüfung wird gestartet …</span></div>
+<div class="footer-version">5. Klasse (V1.043 by Mike)<span id="appVersionStatus" aria-live="polite">Versionsprüfung wird gestartet …</span></div>
 </div>
 
 <nav class="nav"><div class="navin">
@@ -362,11 +362,15 @@ function submitGrammarAnswer(){
 }
 function nextGrammarQuestion(){if(grammarState.index<9){grammarState.index++;renderGrammarQuestion()}else finishGrammarQuiz()}
 function finishGrammarQuiz(){
- const g=grammarUnits.find(x=>x.unit===grammarState.unit),percent=Math.round(grammarState.correct*10),grade=gradeFor(percent),id='unit'+g.unit;
- data.grades??=[];data.grades.push({date:new Date().toLocaleDateString('de-DE'),unit:'Grammatik Unit '+g.unit,mode:'Grammatik',correct:grammarState.correct,half:0,wrong:grammarState.wrong,percent,grade});if(data.grades.length>100)data.grades=data.grades.slice(-100);
+ const g=grammarUnits.find(x=>x.unit===grammarState.unit);
+ const percent=Math.round(grammarState.correct*10),grade=gradeFor(percent),id='unit'+g.unit;
+ data.grades??=[];
+ data.grades.push({date:new Date().toLocaleDateString('de-DE'),unit:'Grammatik Unit '+g.unit,mode:'Grammatik',correct:grammarState.correct,half:0,wrong:grammarState.wrong,percent,grade});
+ if(data.grades.length>100)data.grades=data.grades.slice(-100);
  const d=todayProgress();d.rounds++;if(!d.units.includes(id))d.units.push(id);checkDailyProgressTasks();save();
- document.getElementById('quizPanel').innerHTML='<div class="empty"><div class="big">📝</div><h3>Grammatik Unit '+g.unit+' abgeschlossen</h3><p>'+grammarState.correct+' von 10 richtig.</p><div class="panel"><div class="muted">Deine Note</div><h2 style="font-size:38px">Note '+grade+'</h2><b>'+gradeText(grade)+'</b><p>'+percent+' %</p></div><h2>+'+unitXP(grammarState.correct*10,id)+' XP</h2><button class="btn" onclick="startGrammarQuiz('+g.unit+')">Noch einmal üben</button> <button class="btn secondary" onclick="closeLesson()">Zurück</button></div>';
+ document.getElementById('quizPanel').innerHTML=`<div class="empty"><div class="big">📝</div><h3>Grammatik Unit ${g.unit} abgeschlossen</h3><p>${grammarState.correct} von 10 richtig.</p><div class="panel"><div class="muted">Deine Note</div><h2 style="font-size:38px">Note ${grade}</h2><b>${gradeText(grade)}</b><p>${percent} %</p></div><h2>+${unitXP(grammarState.correct*10,id)} XP</h2><button class="btn" onclick="startGrammarQuiz(${g.unit})">Noch einmal üben</button> <button class="btn secondary" onclick="closeLesson()">Zurück</button></div>`;
 }
+
 function renderLessons(){
  const units=[...new Set(vocabData.map(v=>(v.lesson.match(/^Unit \\d+/)||[])[0]).filter(Boolean))];
  document.getElementById('lessonList').innerHTML='<div class="lesson-card"><div class="lesson-icon">🎲</div><div class="lesson-info"><b>Zufallsmodus</b><small>10 zufällige Einträge aus allen bisherigen Units</small></div><button class="btn" onclick="selectGameMode(\\'random\\')">Auswählen</button></div>'+units.map(unit=>{
@@ -530,7 +534,7 @@ if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventL
 </script>
 <script>
 (() => {
-  const APP_VERSION = "1.042";
+  const APP_VERSION = "1.043";
   const VERSION_URL = "./version.json";
   let registration = null, checking = false, reloading = false, notice = null, status = null;
   function compareVersions(a,b) {
