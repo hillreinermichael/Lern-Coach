@@ -1,3 +1,6 @@
+## V1.054
+- Beim Zurücknavigieren aus einer Grammatikfrage über „English“ werden Quizfrage und Unit-Ansicht vollständig geschlossen. Angezeigt wird wieder die Auswahl Vokabeln/Grammatik.
+
 ## V1.053
 - Die separate Breadcrumb „← Zurück zu den Grammatik-Units“ innerhalb einer laufenden Grammatik-Übung entfernt. Die durchgehende Breadcrumb oben bleibt die einzige Navigation.
 
