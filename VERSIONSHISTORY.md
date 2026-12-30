@@ -1,3 +1,9 @@
+## V1.032
+- Level benötigen ab sofort schrittweise mehr XP: Level 1→2 kostet 200 XP, 2→3 kostet 300 XP, 3→4 kostet 400 XP usw.
+- XP-Fortschritt und Rest-XP bis zum nächsten Level an die steigenden Anforderungen angepasst.
+- Bei Erreichen jedes 10. Levels (10, 20, 30 usw.) wird ein neues zufälliges Monster freigeschaltet.
+- Level-Monster werden separat protokolliert und nicht doppelt vergeben.
+
 ## V1.031
 - Tagesaufgabe „Tages-Zufallsmodus spielen“ entfernt.
 - Der Zufallsmodus bleibt als Lernmodus verfügbar.
