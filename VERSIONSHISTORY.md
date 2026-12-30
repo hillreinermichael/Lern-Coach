@@ -1,3 +1,8 @@
+## V1.048
+- Breadcrumb bleibt am oberen Navigationsplatz direkt unter dem Seitenkopf und wird beim Öffnen von Vokabeln/Grammatik dort zur Kette „← Fächer ← English“ erweitert.
+- Die Überschrift „English“ und der Hinweis „Wähle deinen Lernbereich.“ werden in der ausgewählten Kategorie ausgeblendet und bei Rückkehr zur Bereichsauswahl wieder angezeigt.
+- Doppelte bzw. nach unten versetzte Breadcrumb entfernt.
+
 ## V1.047
 - Breadcrumb im Englisch-Bereich als durchgehende Navigationskette umgesetzt: „← Fächer ← English“.
 - Die Breadcrumb bleibt eine einzige Zeile; „Fächer“ führt zur Fachauswahl, „English“ zurück zur Auswahl von Vokabeln und Grammatik.
