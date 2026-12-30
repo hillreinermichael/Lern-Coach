@@ -1,13 +1,7 @@
 # Lern Coach – Versionshistorie
 
-## V1.028
-- Tagesziele aktualisieren sich automatisch beim Wechsel des Kalendertags, auch wenn die App über Nacht geöffnet bleibt.
-- Aktualisierung beim Zurückkehren in die App und zusätzlich in regelmäßigen Abständen.
-
-
 ## V1.027
-- Teilweise richtige Antworten zählen bei der Aufgabe „Eine fehlerfreie Runde schaffen“ nicht mehr als Fehler.
-- Eine Runde gilt als perfekt, wenn keine Antwort falsch war und mindestens eine Antwort richtig oder teilweise richtig ist.
+- Korrektur der Tagesaufgabe „Eine fehlerfreie Runde schaffen“: Teilweise richtige Antworten verhindern den Abschluss nicht. Eine Runde gilt als fehlerfrei, wenn keine Antwort vollständig falsch war und mindestens eine Antwort richtig oder teilweise richtig war.
 
 
 ## V1.026
