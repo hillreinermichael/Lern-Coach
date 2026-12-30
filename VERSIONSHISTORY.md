@@ -1,3 +1,6 @@
+## V1.038
+- Monster-Sprites auf ein 128 × 128 Pixel großes SVG-Raster erweitert und die Darstellung im Gehege sowie in der Detailansicht vergrößert.
+
 ## V1.037
 - XP für richtige und teilweise richtige Antworten steigen pro Unit um 10 Prozentpunkte gegenüber der vorherigen Unit; Unit 1 bleibt bei den bisherigen XP-Werten.
 - Zufallsmodus und tägliche Aufgaben behalten ihre bisherigen XP-Werte.
