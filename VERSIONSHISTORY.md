@@ -1,3 +1,6 @@
+## V1.061
+- Die Zwischenüberschriften „Vokabel-Units“ und „Grammatik-Units“ entfernt. Die jeweiligen Unit-Karten erscheinen direkt unter der Hauptüberschrift.
+
 ## V1.060
 - Neues Gehege-Bild aus `images/Gehege_details.png` als PNG-Hintergrund eingebunden; die bisherige SVG-Landschaft wird nicht mehr als Gehege-Hintergrund verwendet.
 - Monster bleiben als separate anklickbare App-Elemente über dem Bild.
