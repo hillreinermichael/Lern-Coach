@@ -115,7 +115,7 @@
   <div class="panel"><b>Hinweis</b><p class="notice">Die Statistik wird lokal auf diesem Gerät gespeichert. Bei gelöschten Browserdaten kann sie verloren gehen.</p><button class="btn secondary" onclick="exportData()">Daten exportieren</button></div>
 </section>
 </main>
-<div class="footer-version">5. Klasse (V1.041 by Mike)<span id="appVersionStatus" aria-live="polite">Versionsprüfung wird gestartet …</span></div>
+<div class="footer-version">5. Klasse (V1.042 by Mike)<span id="appVersionStatus" aria-live="polite">Versionsprüfung wird gestartet …</span></div>
 </div>
 
 <nav class="nav"><div class="navin">
@@ -239,7 +239,7 @@ let vocabData=[];
 let activeWords=[],errorWords=[],quizIndex=0,quizCorrect=0,quizHalf=0,quizWrong=0,quizDirection='de-en',quizGroup='',hearts=3,errorHuntMode=false,activeGameMode='normal';
 function unitXpMultiplier(unit=quizGroup){if(unit==='random')return 2;const match=String(unit).match(/^unit(\d+)$/i);return match?1+(Math.max(1,Number(match[1]))-1)*0.1:1}
 function unitXP(base,unit=quizGroup){return Math.round(base*unitXpMultiplier(unit))}
-fetch('./vocabularies.json').then(r=>r.json()).then(v=>{vocabData=v;renderLessons()}).catch(()=>{});
+fetch('./vocabularies.json').then(r=>r.json()).then(v=>{vocabData=v;if(englishCategory==='vocabulary')renderLessons()}).catch(()=>{});
 let englishCategory='grammar';
 function openEnglishCategory(category){
  englishCategory=category;
@@ -250,16 +250,122 @@ function openEnglishCategory(category){
  document.getElementById('englishUnitHeading').textContent=category==='grammar'?'Grammatik-Units':'Vokabel-Units';
  const info=document.getElementById('englishCategoryInfo');
  if(category==='grammar'){
-  info.innerHTML='<b>Grammatik</b><p class="notice">Die bisherigen Units sind hier einsortiert. Neue Grammatik-Inhalte und Übungen werden ergänzt, sobald die Lernunterlagen vorliegen.</p>';
-  renderLessons();
+  info.innerHTML='<b>Grammatik</b><p class="notice">Sechs Units mit je zehn interaktiven Fragen. Wähle die passende Antwort im Auswahlfeld.</p>';
+  renderGrammarLessons();
  }else{
-  info.innerHTML='<b>Vokabeln</b><p class="notice">Hier werden künftig die Vokabel-Units angezeigt.</p>';
-  document.getElementById('lessonList').innerHTML='<div class="empty"><div class="big">📚</div><h3>Noch keine Vokabel-Units</h3><p>Die Vokabeln können später unabhängig von der Grammatik ergänzt werden.</p></div>';
+  info.innerHTML='<b>Vokabeln</b><p class="notice">Alle bisherigen Vokabel-Units und der Zufallsmodus.</p>';
+  renderLessons();
  }
 }
 function backEnglishCategories(){
  document.getElementById('englishCategoryContent').style.display='none';
  document.getElementById('englishCategories').style.display='grid';
+}
+
+const grammarUnits=[
+{unit:1,title:"Besitz, Plural und Verneinung",questions:[
+["This bike is cool. It is ___ bike. (Olivia)",["Olivia","Olivias","Olivia's","of Olivia"],"Olivia's"],
+["The colour ___ is green. (the bike)",["of the bike","the bike's of","bike","bikes"],"of the bike"],
+["Olivia is ___ sister. (Lucy)",["Lucy","Lucys","Lucy's","of Lucy"],"Lucy's"],
+["Fluff and Honey are ___ pets. (Holly)",["Holly","Hollys","Holly's","of Holly"],"Holly's"],
+["___ dog is crazy. (Luke)",["Luke","Lukes","Luke's","of Luke"],"Luke's"],
+["The name ___ is Sherlock. (dog)",["dog's","of dog","of the dog","dogs"],"of the dog"],
+["There are eight ___ in the park. (boy)",["boy","boys","boies","boy's"],"boys"],
+["There are three ___. (bike)",["bike","bikes","bikies","bike's"],"bikes"],
+["The ___ are white. (fish)",["fish","fishes","fishs","fish's"],"fish"],
+["The mouse ___ Olivia's pet.",["isn't","aren't","don't","doesn't"],"isn't"]
+]},
+{unit:2,title:"Have got, Imperativ und Present Simple",questions:[
+["___ Ben got a nice friend?",["Has","Have","Does","Is"],"Has"],
+["___ they got a pink uniform?",["Has","Have","Do","Are"],"Have"],
+["___ your teacher got a blue school bag?",["Has","Have","Does","Is"],"Has"],
+["___ the window, please. (close)",["Closes","Close","Closing","To close"],"Close"],
+["___ football. (not play)",["Not play","Don't play","Doesn't play","No play"],"Don't play"],
+["___ at the blackboard. (look)",["Look","Looks","Looking","To look"],"Look"],
+["Luke ___ to the park with Sherlock. (go)",["go","gos","goes","going"],"goes"],
+["He ___ with a ball. (play)",["play","plays","plaies","playing"],"plays"],
+["Olivia and Holly ___ in Manchester. (live)",["lives","live","living","livies"],"live"],
+["___ apple",["a","an","the","—"],"an"]
+]},
+{unit:3,title:"Possessivpronomen, Fragen und Häufigkeit",questions:[
+["We always see ___ on Sundays. (he / him)",["he","him","his","he's"],"him"],
+["Olivia has got sweets for ___. (she / her)",["she","her","hers","herself"],"her"],
+["You can have ___ swimming trunks. (me / my)",["me","my","mine","I"],"my"],
+["How old is ___ mum? (they / their)",["they","them","their","theirs"],"their"],
+["When is ___ birthday, Ben? (you / your)",["you","your","yours","you're"],"your"],
+["___ is from Germany. (She / He)",["She","He","His","Him"],"He"],
+["___ you like football?",["Does","Do","Are","Is"],"Do"],
+["___ Jay love music?",["Do","Is","Does","Are"],"Does"],
+["Ben ___ helps in the restaurant. (never)",["never","does never","is never","don't"],"never"],
+["Ann ___ likes this. (always)",["always","does always","is always","allway"],"always"]
+]},
+{unit:4,title:"Simple Past: was/were und Verben",questions:[
+["Dave's birthday ___ nice.",["was","were","is","are"],"was"],
+["The shoes ___ too big.",["wasn't","weren't","didn't","isn't"],"weren't"],
+["The cake ___ yummy.",["was","were","did","are"],"was"],
+["I ___ my bike on Monday. (clean)",["clean","cleaned","cleans","cleaning"],"cleaned"],
+["Yesterday my dad ___ at home. (work)",["work","works","worked","working"],"worked"],
+["We ___ to the cinema last Friday. (go)",["goed","go","went","gone"],"went"],
+["Kim ___ a book yesterday. (buy)",["buy","buyed","bought","buys"],"bought"],
+["I ___ my mum last weekend. (help)",["help","helped","helps","helping"],"helped"],
+["They ___ netball last week. (play)",["play","played","plays","playing"],"played"],
+["The cake ___ good for Sid.",["wasn't","weren't","didn't","aren't"],"wasn't"]
+]},
+{unit:5,title:"Simple Past: Fragen, Verneinung und Modalverben",questions:[
+["___ did Luke choose the trip?",["What","Where","Why","Who"],"Why"],
+["___ did they go there? They went by bus.",["How","Who","Whose","When"],"How"],
+["___ did they go first? To the Royal Pavilion.",["Where","Why","What","Whose"],"Where"],
+["Olivia ___ to go to Oxford. (not want)",["didn't wanted","doesn't want","didn't want","not want"],"didn't want"],
+["She ___ the Harry Potter films. (not watch)",["didn't watch","didn't watched","doesn't watched","not watched"],"didn't watch"],
+["I'm not hungry. I ___ eat now.",["must","can't","should","may"],"can't"],
+["It's cold outside. We ___ wear warm jackets.",["can't","must","may","could"],"must"],
+["Dad, ___ you help me, please?",["must","can","should","couldn't"],"can"],
+["It's too late. We ___ get in.",["can","can't","must","should"],"can't"],
+["We ___ do our homework now.",["may","should","can't","mustn't"],"should"]
+]},
+{unit:6,title:"Present Progressive und Simple Present",questions:[
+["Are you watching TV? Yes, ___.",["I am","I do","I watch","I watching"],"I am"],
+["Is Jay singing well? No, ___.",["he is","he does","he isn't","he not"],"he isn't"],
+["What are you doing? – ___ reading a book.",["I am","I do","I","I be"],"I am"],
+["The students ___ their homework at the moment. (do)",["do","does","are doing","is doing"],"are doing"],
+["We ___ for the bus now. (wait)",["wait","are waiting","waits","is waiting"],"are waiting"],
+["She ___ to her friend at the moment. (talk)",["talk","talks","is talking","are talking"],"is talking"],
+["Look, Luke ___ a cake. (make)",["makes","make","is making","are making"],"is making"],
+["The students ___ their homework every day. (do)",["are doing","does","do","is doing"],"do"],
+["She ___ to her friend every Monday. (talk)",["is talking","talks","talk","are talking"],"talks"],
+["I often ___ in the living room. (sing)",["am singing","sings","sing","is singing"],"sing"]
+]}
+];
+let grammarState={unit:1,index:0,correct:0,wrong:0,answered:false};
+function renderGrammarLessons(){
+ document.getElementById('lessonList').style.display='block';
+ document.getElementById('lessonList').innerHTML=grammarUnits.map(g=>'<div class="lesson-card"><div class="lesson-icon">📝</div><div class="lesson-info"><b>Unit '+g.unit+'</b><small>'+g.title+' · 10 Fragen</small></div><button class="btn" onclick="startGrammarQuiz('+g.unit+')">Starten</button></div>').join('');
+}
+function startGrammarQuiz(unit){
+ grammarState={unit,index:0,correct:0,wrong:0,answered:false};
+ document.getElementById('lessonList').style.display='none';
+ document.getElementById('quizPanel').style.display='block';renderGrammarQuestion();
+}
+function renderGrammarQuestion(){
+ const g=grammarUnits.find(x=>x.unit===grammarState.unit),q=g.questions[grammarState.index],p=document.getElementById('quizPanel');
+ grammarState.answered=false;
+ p.innerHTML='<button class="back" onclick="closeLesson()">← Zurück zu den Grammatik-Units</button><div class="row"><b>Grammatik · Unit '+g.unit+'</b><span class="muted">'+(grammarState.index+1)+' / 10</span></div><div class="progress"><i style="width:'+grammarState.index*10+'%"></i></div><h3 style="margin-top:22px">'+escapeHTML(q[0])+'</h3><label for="grammarAnswer">Wähle die richtige Antwort</label><select id="grammarAnswer" class="answer"><option value="">Antwort auswählen …</option>'+q[1].map(x=>'<option value="'+escapeHTML(x)+'">'+escapeHTML(x)+'</option>').join('')+'</select><div id="grammarFeedback"></div><button class="btn" id="grammarSubmit" style="width:100%" onclick="submitGrammarAnswer()">Antwort prüfen</button><button class="btn secondary" id="grammarNext" style="width:100%;display:none;margin-top:8px" onclick="nextGrammarQuestion()">Weiter</button>';
+}
+function submitGrammarAnswer(){
+ if(grammarState.answered)return;const g=grammarUnits.find(x=>x.unit===grammarState.unit),q=g.questions[grammarState.index],value=document.getElementById('grammarAnswer').value;
+ if(!value){toast('Bitte wähle eine Antwort aus.');return}grammarState.answered=true;
+ const ok=value===q[2],xp=ok?unitXP(10,'unit'+grammarState.unit):0;
+ if(ok){grammarState.correct++;data.correct++;data.xp+=xp;addStudy();checkBadges()}else{grammarState.wrong++;data.wrong++}
+ recordDailyAnswer(ok);document.getElementById('grammarAnswer').disabled=true;document.getElementById('grammarSubmit').style.display='none';
+ document.getElementById('grammarFeedback').innerHTML='<div class="feedback '+(ok?'good':'bad')+'">'+(ok?'Richtig! +'+xp+' XP':'Nicht richtig. Richtige Antwort: <b>'+escapeHTML(q[2])+'</b>')+'</div>';
+ const next=document.getElementById('grammarNext');next.style.display='block';next.textContent=grammarState.index===9?'Auswertung':'Weiter';save();
+}
+function nextGrammarQuestion(){if(grammarState.index<9){grammarState.index++;renderGrammarQuestion()}else finishGrammarQuiz()}
+function finishGrammarQuiz(){
+ const g=grammarUnits.find(x=>x.unit===grammarState.unit),percent=Math.round(grammarState.correct*10),grade=gradeFor(percent),id='unit'+g.unit;
+ data.grades??=[];data.grades.push({date:new Date().toLocaleDateString('de-DE'),unit:'Grammatik Unit '+g.unit,mode:'Grammatik',correct:grammarState.correct,half:0,wrong:grammarState.wrong,percent,grade});if(data.grades.length>100)data.grades=data.grades.slice(-100);
+ const d=todayProgress();d.rounds++;if(!d.units.includes(id))d.units.push(id);checkDailyProgressTasks();save();
+ document.getElementById('quizPanel').innerHTML='<div class="empty"><div class="big">📝</div><h3>Grammatik Unit '+g.unit+' abgeschlossen</h3><p>'+grammarState.correct+' von 10 richtig.</p><div class="panel"><div class="muted">Deine Note</div><h2 style="font-size:38px">Note '+grade+'</h2><b>'+gradeText(grade)+'</b><p>'+percent+' %</p></div><h2>+'+unitXP(grammarState.correct*10,id)+' XP</h2><button class="btn" onclick="startGrammarQuiz('+g.unit+')">Noch einmal üben</button> <button class="btn secondary" onclick="closeLesson()">Zurück</button></div>';
 }
 function renderLessons(){
  const units=[...new Set(vocabData.map(v=>(v.lesson.match(/^Unit \\d+/)||[])[0]).filter(Boolean))];
@@ -424,7 +530,7 @@ if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventL
 </script>
 <script>
 (() => {
-  const APP_VERSION = "1.041";
+  const APP_VERSION = "1.042";
   const VERSION_URL = "./version.json";
   let registration = null, checking = false, reloading = false, notice = null, status = null;
   function compareVersions(a,b) {
