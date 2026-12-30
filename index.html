@@ -106,7 +106,7 @@
   <div class="panel"><b>Hinweis</b><p class="notice">Die Statistik wird lokal auf diesem Gerät gespeichert. Bei gelöschten Browserdaten kann sie verloren gehen.</p><button class="btn secondary" onclick="exportData()">Daten exportieren</button></div>
 </section>
 </main>
-<div class="footer-version">5. Klasse (V1.035 by Mike)<span id="appVersionStatus" aria-live="polite">Versionsprüfung wird gestartet …</span></div>
+<div class="footer-version">5. Klasse (V1.036 by Mike)<span id="appVersionStatus" aria-live="polite">Versionsprüfung wird gestartet …</span></div>
 </div>
 
 <nav class="nav"><div class="navin">
@@ -121,13 +121,33 @@
 const KEY='lerncoach-save-v1';
 const defaults={xp:0,correct:0,wrong:0,streak:0,bestStreak:0,lastStudy:null,studyDays:[],tasks:{},badges:[],grades:[],monsters:[],monsterTasks:[],monsterRewardDays:[],levelMonsterMilestones:[]};
 let data=load();
-function syncDailyTasks(){const day=today();if(data.dailyTaskDay!==day){data.dailyTaskDay=day;data.tasks??={};data.tasks[day]??={};localStorage.setItem(KEY,JSON.stringify(data));}}
-syncDailyTasks();
-const taskDefs=[
- {id:'learn',title:'Eine Lernrunde absolvieren',detail:'Lerne mindestens eine Lektion.',xp:30},
- {id:'correct5',title:'5 Antworten richtig beantworten',detail:'Sammle fünf richtige Antworten.',xp:20},
- {id:'perfect',title:'Eine fehlerfreie Runde schaffen',detail:'Beantworte eine komplette Runde ohne Fehler.',xp:50},
+const taskPool=[
+ {id:'oneRound',title:'Eine Lernrunde absolvieren',detail:'Schließe eine Lernrunde ab.',xp:30},
+ {id:'twoRounds',title:'Zwei Lernrunden absolvieren',detail:'Schließe heute zwei Lernrunden ab.',xp:40},
+ {id:'multiple',title:'Vier-Antworten-Quiz spielen',detail:'Schließe eine Runde im Vier-Antworten-Quiz ab.',xp:30},
+ {id:'errorhunt',title:'Fehlerjagd spielen',detail:'Schließe eine Runde in der Fehlerjagd ab.',xp:30},
+ {id:'streak5',title:'5 Fragen hintereinander richtig',detail:'Beantworte fünf Fragen in Folge richtig.',xp:30},
+ {id:'streak10',title:'10 Fragen hintereinander richtig',detail:'Beantworte zehn Fragen in Folge richtig.',xp:50},
+ {id:'twoUnits',title:'In zwei Units lernen',detail:'Schließe Lernrunden in zwei unterschiedlichen Units ab.',xp:40},
+ {id:'noHalf',title:'Runde ohne Teilpunkte',detail:'Schließe eine Runde ab, ohne eine Teilpunkt-Antwort zu geben.',xp:30},
+ {id:'perfect',title:'100 % Trefferquote erreichen',detail:'Beantworte alle Fragen einer Runde vollständig richtig.',xp:50},
+ {id:'tenMinutes',title:'10 Minuten lernen',detail:'Verbringe insgesamt mindestens zehn Minuten aktiv in Lernrunden.',xp:40},
+ {id:'twentyQuestions',title:'20 Fragen beantworten',detail:'Beantworte heute insgesamt 20 Fragen.',xp:40}
 ];
+const taskConflicts={oneRound:['twoRounds','multiple','errorhunt','noHalf','perfect'],twoRounds:['oneRound','multiple','errorhunt','noHalf','perfect'],multiple:['oneRound','twoRounds','errorhunt','noHalf','perfect'],errorhunt:['oneRound','twoRounds','multiple','noHalf','perfect'],noHalf:['oneRound','twoRounds','multiple','errorhunt','perfect'],perfect:['oneRound','twoRounds','multiple','errorhunt','noHalf'],streak5:['streak10'],streak10:['streak5']};
+function chooseDailyTasks(){const pool=taskPool.slice().sort(()=>Math.random()-.5),chosen=[];for(const t of pool){if(chosen.length===3)break;if(chosen.every(c=>!(taskConflicts[t.id]||[]).includes(c.id)&&!(taskConflicts[c.id]||[]).includes(t.id)))chosen.push(t)}return chosen.map(t=>t.id)}
+function syncDailyTasks(){const day=today();data.tasks??={};data.dailyTaskSelection??={};data.dailyProgress??={};if(data.dailyTaskDay!==day){data.dailyTaskDay=day;data.tasks[day]??={};data.dailyTaskSelection[day]=chooseDailyTasks();data.dailyProgress[day]={rounds:0,questions:0,streak:0,maxStreak:0,units:[],activeMs:0};localStorage.setItem(KEY,JSON.stringify(data))}else{data.tasks[day]??={};if(!data.dailyTaskSelection[day])data.dailyTaskSelection[day]=chooseDailyTasks();data.dailyProgress[day]??={rounds:0,questions:0,streak:0,maxStreak:0,units:[],activeMs:0}}}
+syncDailyTasks();
+function todayTasks(){return (data.dailyTaskSelection?.[today()]||[]).map(id=>taskPool.find(t=>t.id===id)).filter(Boolean)}
+function todayProgress(){data.dailyProgress??={};data.dailyProgress[today()]??={rounds:0,questions:0,streak:0,maxStreak:0,units:[],activeMs:0};return data.dailyProgress[today()]}
+function markDailyTask(id){if(!todayTasks().some(t=>t.id===id))return;data.tasks[today()]??={};if(data.tasks[today()][id])return;data.tasks[today()][id]=true;checkDailyMonsterReward()}
+function checkDailyProgressTasks(){const p=todayProgress();if(p.rounds>=1)markDailyTask('oneRound');if(p.rounds>=2)markDailyTask('twoRounds');if(p.maxStreak>=5)markDailyTask('streak5');if(p.maxStreak>=10)markDailyTask('streak10');if(p.units.length>=2)markDailyTask('twoUnits');if(p.questions>=20)markDailyTask('twentyQuestions');if(p.activeMs>=600000)markDailyTask('tenMinutes')}
+function recordDailyAnswer(ok){const p=todayProgress();p.questions++;p.streak=ok?p.streak+1:0;p.maxStreak=Math.max(p.maxStreak,p.streak);checkDailyProgressTasks()}
+let dailyClockStarted=0;
+function startDailyClock(){if(!dailyClockStarted&&document.visibilityState==='visible')dailyClockStarted=Date.now()}
+function pauseDailyClock(){if(!dailyClockStarted)return;todayProgress().activeMs+=Date.now()-dailyClockStarted;dailyClockStarted=0;checkDailyProgressTasks();save()}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')pauseDailyClock();else if(document.getElementById('quizPanel')?.style.display!=='none')startDailyClock()});
+
 
 const monsterNames=[
 'Flammio','Aquato','Blattwing','Lunara','Goldar','Kristalia','Mossel','Voltik',
@@ -171,11 +191,11 @@ if(m.shape==='mouse')extra='<rect x="16" y="12" width="14" height="14" fill="'+m
 const typeMark={Feuer:'#ffd166',Wasser:'#bde8ff',Pflanze:'#d5f28a',Blitz:'#fff18a',Luft:'#ffffff',Erde:'#d9b78a',Magie:'#e9c6ff',Kristall:'#e4ffff'}[m.type]||'#ffffff';
 return '<svg viewBox="0 0 64 64" aria-hidden="true" shape-rendering="crispEdges"><g transform="scale(2)"><rect x="7" y="12" width="18" height="12" fill="'+m.c+'"/><rect x="10" y="8" width="12" height="8" fill="'+m.c+'"/><rect x="11" y="10" width="8" height="5" fill="'+m.l+'"/>'+extra.replace(/x="(\d+)"/g,(v,n)=>'x="'+(Number(n)/2)+'"').replace(/y="(\d+)"/g,(v,n)=>'y="'+(Number(n)/2)+'"').replace(/width="(\d+)"/g,(v,n)=>'width="'+(Number(n)/2)+'"').replace(/height="(\d+)"/g,(v,n)=>'height="'+(Number(n)/2)+'"')+'<rect x="10" y="22" width="4" height="5" fill="'+m.d+'"/><rect x="20" y="22" width="4" height="5" fill="'+m.d+'"/><rect x="13" y="15" width="2" height="2" fill="#171717"/><rect x="19" y="15" width="2" height="2" fill="#171717"/><rect x="15" y="19" width="3" height="1" fill="'+m.d+'"/></g><rect x="25" y="38" width="14" height="8" fill="'+m.l+'"/><rect x="27" y="40" width="3" height="3" fill="'+typeMark+'"/><rect x="34" y="40" width="3" height="3" fill="'+typeMark+'"/><rect x="19" y="29" width="4" height="4" fill="'+m.l+'"/><rect x="43" y="29" width="4" height="4" fill="'+m.l+'"/><rect x="25" y="17" width="3" height="3" fill="'+typeMark+'"/><rect x="37" y="17" width="3" height="3" fill="'+typeMark+'"/><rect x="17" y="48" width="8" height="5" fill="'+m.d+'"/><rect x="39" y="48" width="8" height="5" fill="'+m.d+'"/></svg>';
 }
-function checkDailyMonsterReward(){data.monsterRewardDays??=[];data.monsters??=[];const day=today(),done=data.tasks[day]||{};if(data.monsterRewardDays.includes(day)||!taskDefs.every(t=>done[t.id]))return;const available=monsterDefs.filter(m=>!data.monsters.includes(m.id));if(!available.length)return;const m=available[Math.floor(Math.random()*available.length)];data.monsters.push(m.id);data.monsterRewardDays.push(day);toast('Alle Tagesaufgaben erledigt! Neues Monster: '+m.name)}
+function checkDailyMonsterReward(){data.monsterRewardDays??=[];data.monsters??=[];const day=today(),done=data.tasks[day]||{},selected=todayTasks();if(data.monsterRewardDays.includes(day)||!selected.length||!selected.every(t=>done[t.id]))return;const available=monsterDefs.filter(m=>!data.monsters.includes(m.id));if(!available.length)return;const m=available[Math.floor(Math.random()*available.length)];data.monsters.push(m.id);data.monsterRewardDays.push(day);toast('Alle Tagesaufgaben erledigt! Neues Monster: '+m.name)}
 function markDailyTask(id){data.tasks[today()]=data.tasks[today()]||{};if(data.tasks[today()][id])return;data.tasks[today()][id]=true;checkDailyMonsterReward()}
 function showMonster(id){let m=monsterDefs.find(x=>x.id===id);if(!m)return;let box=document.getElementById('monsterDetail');box.innerHTML='<div class="habitat-detail-card">'+monsterSprite(m)+'<h2>'+m.name+'</h2><p><b>'+m.type+'</b> · '+m.rarity+'</p><p>'+m.desc+'</p><button class="btn" onclick="closeMonster()">Schließen</button></div>';box.classList.add('open')}
 function closeMonster(){document.getElementById('monsterDetail').classList.remove('open')}
-function renderHabitat(){let scene=document.getElementById('habitatScene');if(!scene)return;let owned=(data.monsters||[]).map(id=>monsterDefs.find(m=>m.id===id)).filter(Boolean);document.getElementById('habitatCount').textContent=owned.length+' von 151 Monstern freigeschaltet';scene.innerHTML='<div class="habitat-fence"></div>'+owned.map((m,i)=>'<button class="habitat-monster" style="left:'+(8+(i*29)%78)+'%;top:'+(12+(i*37)%65)+'%;animation-delay:-'+(i*.37)+'s" onclick="showMonster(\''+m.id+'\')" aria-label="'+m.name+' anzeigen">'+monsterSprite(m)+'<span>'+m.name+'</span></button>').join('');if(!owned.length)scene.innerHTML+='<div class="habitat-empty">Noch ist das Gehege leer.<br>Erledige alle '+taskDefs.length+' Tagesaufgaben, um dein erstes zufälliges Monster freizuschalten.</div>'}
+function renderHabitat(){let scene=document.getElementById('habitatScene');if(!scene)return;let owned=(data.monsters||[]).map(id=>monsterDefs.find(m=>m.id===id)).filter(Boolean);document.getElementById('habitatCount').textContent=owned.length+' von 151 Monstern freigeschaltet';scene.innerHTML='<div class="habitat-fence"></div>'+owned.map((m,i)=>'<button class="habitat-monster" style="left:'+(8+(i*29)%78)+'%;top:'+(12+(i*37)%65)+'%;animation-delay:-'+(i*.37)+'s" onclick="showMonster(\''+m.id+'\')" aria-label="'+m.name+' anzeigen">'+monsterSprite(m)+'<span>'+m.name+'</span></button>').join('');if(!owned.length)scene.innerHTML+='<div class="habitat-empty">Noch ist das Gehege leer.<br>Erledige alle 3 Tagesaufgaben, um dein erstes zufälliges Monster freizuschalten.</div>'}
 
 const badgeDefs=[
  {id:'first',icon:'🌱',name:'Erster Schritt',desc:'Die erste Lernrunde abschließen.'},
@@ -196,8 +216,8 @@ function today(){const d=new Date();return `${d.getFullYear()}-${String(d.getMon
 function addStudy(){const t=today();if(data.lastStudy!==t){let y=new Date();y.setDate(y.getDate()-1);const yesterday=`${y.getFullYear()}-${String(y.getMonth()+1).padStart(2,'0')}-${String(y.getDate()).padStart(2,'0')}`;data.streak=data.lastStudy===yesterday?data.streak+1:1;data.bestStreak=Math.max(data.bestStreak,data.streak);data.lastStudy=t;if(!data.studyDays.includes(t))data.studyDays.push(t)}}
 function unlock(id){if(!data.badges.includes(id)){data.badges.push(id);const b=badgeDefs.find(x=>x.id===id);if(b)toast('Abzeichen freigeschaltet: '+b.name)}}
 function checkBadges(){if(data.correct>=1)unlock('first');if(data.correct>=10)unlock('ten');if(data.correct>=50)unlock('fifty');if(data.streak>=3)unlock('streak3');if(data.streak>=7)unlock('streak7');if(level()>=5)unlock('level5')}
-function completeTask(id){if(data.tasks[today()]?.[id])return;data.tasks[today()]??={};data.tasks[today()][id]=true;checkDailyMonsterReward();const t=taskDefs.find(x=>x.id===id);data.xp+=t.xp;addStudy();toast(`Aufgabe erledigt: +${t.xp} XP`);checkBadges();save()}
-function renderTasks(){syncDailyTasks();const done=data.tasks[today()]||{};const html=taskDefs.map(t=>`<div class="task"><div class="check ${done[t.id]?'done':''}">${done[t.id]?'✓':''}</div><div style="flex:1"><b>${t.title}</b><div class="muted">${t.detail}</div></div><b style="color:var(--gold)">+${t.xp} XP</b></div>`).join('');document.getElementById('dailyTasks').innerHTML=html;document.getElementById('dailyHome').innerHTML=`<div class="row"><b>${Object.keys(done).filter(k=>done[k]).length} von ${taskDefs.length} Aufgaben</b><span class="muted">Tagesziele</span></div><div class="progress"><i style="width:${Object.keys(done).filter(k=>done[k]).length/taskDefs.length*100}%"></i></div><div style="margin-top:10px">${taskDefs.map(t=>`<div class="task"><div class="check ${done[t.id]?'done':''}">${done[t.id]?'✓':''}</div><div style="flex:1"><b>${t.title}</b></div><span class="muted">+${t.xp} XP</span></div>`).join('')}</div>`}
+function completeTask(id){if(data.tasks[today()]?.[id])return;data.tasks[today()]??={};data.tasks[today()][id]=true;checkDailyMonsterReward();const t=todayTasks().find(x=>x.id===id);if(!t)return;data.xp+=t.xp;addStudy();toast(`Aufgabe erledigt: +${t.xp} XP`);checkBadges();save()}
+function renderTasks(){syncDailyTasks();const done=data.tasks[today()]||{},tasks=todayTasks(),count=tasks.filter(t=>done[t.id]).length;const html=tasks.map(t=>`<div class="task"><div class="check ${done[t.id]?'done':''}">${done[t.id]?'✓':''}</div><div style="flex:1"><b>${t.title}</b><div class="muted">${t.detail}</div></div><b style="color:var(--gold)">+${t.xp} XP</b></div>`).join('');document.getElementById('dailyTasks').innerHTML=html;document.getElementById('dailyHome').innerHTML=`<div class="row"><b>${count} von 3 Aufgaben</b><span class="muted">Tagesziele</span></div><div class="progress"><i style="width:${count/3*100}%"></i></div><div style="margin-top:10px">${tasks.map(t=>`<div class="task"><div class="check ${done[t.id]?'done':''}">${done[t.id]?'✓':''}</div><div style="flex:1"><b>${t.title}</b></div><span class="muted">+${t.xp} XP</span></div>`).join('')}</div>`}
 function renderWeek(){const el=document.getElementById('week');if(!el)return;const names=['Mo','Di','Mi','Do','Fr','Sa','So'];const now=new Date();const day=(now.getDay()+6)%7;const monday=new Date(now);monday.setDate(now.getDate()-day);el.innerHTML=names.map((n,i)=>{const d=new Date(monday);d.setDate(monday.getDate()+i);const key=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;return `<div class="day"><i class="${data.studyDays.includes(key)?'on':''}">${data.studyDays.includes(key)?'✓':'·'}</i>${n}</div>`}).join('')}
 function renderBadges(){document.getElementById('badgeGrid').innerHTML=badgeDefs.map(b=>`<div class="badgecard ${data.badges.includes(b.id)?'':'locked'}"><div class="medal">${b.icon}</div><b>${b.name}</b><small>${b.desc}</small><div class="notice">${data.badges.includes(b.id)?'Freigeschaltet':'Noch gesperrt'}</div></div>`).join('')}
 function render(){syncDailyTasks();checkLevelMonsterRewards();renderGradeHistory();const l=level(),prog=levelProgress(),within=prog.current,acc=data.correct+data.wrong?Math.round(data.correct/(data.correct+data.wrong)*100)+'%':'–';document.getElementById('levelName').textContent=levelName(l)+' · Level '+l;document.getElementById('xpText').textContent=within+' / '+prog.needed+' XP';document.getElementById('xpTotal').textContent=data.xp+' XP gesamt';document.getElementById('xpBar').style.width=prog.percent+'%';document.getElementById('streakTop').textContent=data.streak+' 🔥';document.getElementById('correctTop').textContent=data.correct;document.getElementById('accuracyTop').textContent=acc;document.getElementById('homeXP').textContent=data.xp+' XP';document.getElementById('homeXPBar').style.width=prog.percent+'%';document.getElementById('homeBadges').textContent=data.badges.length+' / '+badgeDefs.length;document.getElementById('sXP').textContent=data.xp;document.getElementById('sCorrect').textContent=data.correct;document.getElementById('sAccuracy').textContent=acc;document.getElementById('sLevel').textContent=l;document.getElementById('sLevelBar').style.width=prog.percent+'%';document.getElementById('sLevelHint').textContent=`Noch ${prog.needed-within} XP bis Level ${l+1} (${prog.needed} XP für dieses Level).`;document.getElementById('sStreak').textContent=data.streak+' Tage';document.getElementById('sBest').textContent='Bisher längste Serie: '+data.bestStreak+' Tage';renderTasks();renderWeek();renderBadges();renderHabitat()}
@@ -243,7 +263,7 @@ function startQuiz(unit,mode='normal'){
  const count=mode==='boss'?20:10;
  activeWords=pool.slice().sort(()=>Math.random()-.5).slice(0,Math.min(count,pool.length));
  quizIndex=0;quizCorrect=0;quizHalf=0;quizWrong=0;hearts=3;errorWords=[];
- showQuestion();
+ startDailyClock();showQuestion();
 }
 function showQuestion(){
  const p=document.getElementById('quizPanel');p.style.display='block';
@@ -270,6 +290,7 @@ function checkChoice(choice){
  const accepted=getAnswerOptions(expected);const ok=accepted.includes(normalizeAnswer(choice));
  if(ok){quizCorrect++;data.correct++;data.xp+=10;addStudy();checkBadges()}
  else{quizWrong++;data.wrong++;if(activeGameMode==='boss')hearts=Math.max(0,hearts-1)}
+ recordDailyAnswer(ok);
  document.querySelectorAll('.choice-btn').forEach(b=>{b.disabled=true;if(normalizeAnswer(b.textContent)===normalizeAnswer((expected.split(';')[0]||'')))b.classList.add('correct')});
  document.getElementById('quizFeedback').innerHTML='<div class="feedback '+(ok?'good':'bad')+'">'+(ok?'Richtig! +10 XP':'Nicht richtig · Richtige Antwort: '+escapeHTML(expected))+'</div>';
  const next=document.getElementById('nextQuestion');next.style.display='block';
@@ -331,6 +352,7 @@ function checkAnswer(){
   if(activeGameMode==='hearts'||activeGameMode==='boss')hearts=Math.max(0,hearts-1);
   if(errorHuntMode&&!errorWords.some(item=>item.id===w.id))errorWords.push(w);
  }
+ recordDailyAnswer(ok);
  const status=ok?'Richtig! +10 XP':partial?'Teilweise richtig! +5 XP':'Noch nicht richtig';
  document.getElementById('quizFeedback').innerHTML='<div class="feedback '+(ok?'good':'bad')+'">'+status+'<br><b>Richtige Antwort: '+escapeHTML(expected)+'</b>'+(activeGameMode==='hearts'||activeGameMode==='boss'?'<br><span class="hearts">'+('♥'.repeat(hearts))+('♡'.repeat(3-hearts))+'</span>':'')+'</div>';
  const next=document.getElementById('nextQuestion');next.style.display='block';
@@ -353,12 +375,11 @@ function renderGradeHistory(){
  el.innerHTML=recent.length?recent.map(g=>'<div class="row" style="padding:7px 0;border-bottom:1px solid var(--line)"><span>'+escapeHTML(g.unit)+' · '+escapeHTML(g.mode)+'<br><small class="muted">'+escapeHTML(g.date)+'</small></span><b>Note '+g.grade+' · '+g.percent+' %</b></div>').join(''):'Noch keine abgeschlossenen Lernrunden.';
 }
 function finishQuiz(){
+ pauseDailyClock();
  const p=document.getElementById('quizPanel');
- const perfect=quizWrong===0&&(quizCorrect+quizHalf)>0;
- if(perfect){unlock('perfect');markDailyTask('perfect')}
- if(quizCorrect>0||quizHalf>0){addStudy();markDailyTask('learn')}
- if(quizCorrect>=5)markDailyTask('correct5')
  const answered=quizCorrect+quizHalf+quizWrong,points=quizCorrect+quizHalf*0.5,maxPoints=answered,percent=answered?Math.round(points/maxPoints*100):0,grade=gradeFor(percent);
+ const daily=todayProgress();daily.rounds++;if(/^unit\\d+$/i.test(quizGroup)&&!daily.units.includes(quizGroup))daily.units.push(quizGroup);checkDailyProgressTasks();
+ if(activeGameMode==='multiple')markDailyTask('multiple');if(activeGameMode==='errorhunt')markDailyTask('errorhunt');if(quizHalf===0&&answered>0)markDailyTask('noHalf');if(percent===100&&answered>0)markDailyTask('perfect');
  data.grades??=[];data.grades.push({date:new Date().toLocaleDateString('de-DE'),unit:quizGroup==='random'?'Zufallsmodus':quizGroup.replace('unit','Unit '),mode:({normal:'Normal',errorhunt:'Fehlerjagd',hearts:'Herzsystem',boss:'Boss-Modus',multiple:'Vier-Antworten-Quiz'})[activeGameMode]||activeGameMode,correct:quizCorrect,half:quizHalf,wrong:quizWrong,percent,grade});
  if(data.grades.length>100)data.grades=data.grades.slice(-100);
  save();
@@ -374,7 +395,7 @@ if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventL
 </script>
 <script>
 (() => {
-  const APP_VERSION = "1.035";
+  const APP_VERSION = "1.036";
   const VERSION_URL = "./version.json";
   let registration = null, checking = false, reloading = false, notice = null, status = null;
   function compareVersions(a,b) {
