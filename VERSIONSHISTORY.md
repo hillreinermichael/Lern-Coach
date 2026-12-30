@@ -1,3 +1,7 @@
+## V1.051
+- Beim erneuten Öffnen des Fachs English wird der Bereich zuverlässig auf die Auswahl „Vokabeln / Grammatik“ zurückgesetzt.
+- Vorherige Unteransicht, Breadcrumb und Quiz-Inhalte werden beim Wechsel zurück zu English bereinigt.
+
 ## V1.050
 - Vokabelbereich vereinfacht: Der zusätzliche Infotext und der leere Infokasten unter „Vokabeln“ entfallen. Sichtbar bleiben Überschrift und Vokabel-Units.
 
