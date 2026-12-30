@@ -76,9 +76,18 @@
 </main>
 
 <section id="english" class="page">
-  <button class="back" onclick="openPage('home')">← Fächer</button><h1 class="page-title">English</h1><p class="muted">Unit 1 bis Unit 6 · Vokabeln lernen und abfragen.</p>
-  <div class="panel"><div class="row"><b id="vocabCount">0 Vokabeln</b><span class="muted" id="lessonCount">0 Lektionen</span></div><div class="progress"><i id="vocabProgress" style="width:0%"></i></div><p class="notice">Die Lektionen orientieren sich an den Überschriften im Vokabelbuch.</p></div>
-  <div class="section-head"><h2>Einheiten</h2></div><div id="lessonList"></div>
+  <button class="back" onclick="openPage('home')">← Fächer</button><h1 class="page-title">English</h1><p class="muted">Wähle deinen Lernbereich.</p>
+  <div id="englishCategories" class="grid">
+    <button class="tile primary" onclick="openEnglishCategory('vocabulary')"><span class="ico">📚</span><strong>Vokabeln</strong><small>Wörter und Übersetzungen lernen</small></button>
+    <button class="tile primary" onclick="openEnglishCategory('grammar')"><span class="ico">📝</span><strong>Grammatik</strong><small>Regeln und Übungen</small></button>
+  </div>
+  <div id="englishCategoryContent" style="display:none">
+    <button class="back" onclick="backEnglishCategories()">← Vokabeln / Grammatik</button>
+    <h2 id="englishCategoryTitle" class="page-title"></h2>
+    <div id="englishCategoryInfo" class="panel"></div>
+    <div class="section-head"><h2 id="englishUnitHeading">Einheiten</h2></div>
+    <div id="lessonList"></div>
+  </div>
   <div id="quizPanel" class="panel" style="display:none"></div>
 </section>
 
@@ -106,7 +115,7 @@
   <div class="panel"><b>Hinweis</b><p class="notice">Die Statistik wird lokal auf diesem Gerät gespeichert. Bei gelöschten Browserdaten kann sie verloren gehen.</p><button class="btn secondary" onclick="exportData()">Daten exportieren</button></div>
 </section>
 </main>
-<div class="footer-version">5. Klasse (V1.040 by Mike)<span id="appVersionStatus" aria-live="polite">Versionsprüfung wird gestartet …</span></div>
+<div class="footer-version">5. Klasse (V1.041 by Mike)<span id="appVersionStatus" aria-live="polite">Versionsprüfung wird gestartet …</span></div>
 </div>
 
 <nav class="nav"><div class="navin">
@@ -231,15 +240,33 @@ let activeWords=[],errorWords=[],quizIndex=0,quizCorrect=0,quizHalf=0,quizWrong=
 function unitXpMultiplier(unit=quizGroup){if(unit==='random')return 2;const match=String(unit).match(/^unit(\d+)$/i);return match?1+(Math.max(1,Number(match[1]))-1)*0.1:1}
 function unitXP(base,unit=quizGroup){return Math.round(base*unitXpMultiplier(unit))}
 fetch('./vocabularies.json').then(r=>r.json()).then(v=>{vocabData=v;renderLessons()}).catch(()=>{});
+let englishCategory='grammar';
+function openEnglishCategory(category){
+ englishCategory=category;
+ document.getElementById('englishCategories').style.display='none';
+ document.getElementById('englishCategoryContent').style.display='block';
+ const title=category==='grammar'?'Grammatik':'Vokabeln';
+ document.getElementById('englishCategoryTitle').textContent=title;
+ document.getElementById('englishUnitHeading').textContent=category==='grammar'?'Grammatik-Units':'Vokabel-Units';
+ const info=document.getElementById('englishCategoryInfo');
+ if(category==='grammar'){
+  info.innerHTML='<b>Grammatik</b><p class="notice">Die bisherigen Units sind hier einsortiert. Neue Grammatik-Inhalte und Übungen werden ergänzt, sobald die Lernunterlagen vorliegen.</p>';
+  renderLessons();
+ }else{
+  info.innerHTML='<b>Vokabeln</b><p class="notice">Hier werden künftig die Vokabel-Units angezeigt.</p>';
+  document.getElementById('lessonList').innerHTML='<div class="empty"><div class="big">📚</div><h3>Noch keine Vokabel-Units</h3><p>Die Vokabeln können später unabhängig von der Grammatik ergänzt werden.</p></div>';
+ }
+}
+function backEnglishCategories(){
+ document.getElementById('englishCategoryContent').style.display='none';
+ document.getElementById('englishCategories').style.display='grid';
+}
 function renderLessons(){
- const units=[...new Set(vocabData.map(v=>(v.lesson.match(/^Unit \d+/)||[])[0]).filter(Boolean))];
- document.getElementById('vocabCount').textContent=vocabData.length+' Vokabeln';
- document.getElementById('lessonCount').textContent=units.length+' Units';
- document.getElementById('vocabProgress').style.width='100%';
- document.getElementById('lessonList').innerHTML='<div class="lesson-card"><div class="lesson-icon">🎲</div><div class="lesson-info"><b>Zufallsmodus</b><small>10 zufällige Vokabeln aus allen Units</small></div><button class="btn" onclick="selectGameMode(\'random\')">Auswählen</button></div>'+units.map(unit=>{
+ const units=[...new Set(vocabData.map(v=>(v.lesson.match(/^Unit \\d+/)||[])[0]).filter(Boolean))];
+ document.getElementById('lessonList').innerHTML='<div class="lesson-card"><div class="lesson-icon">🎲</div><div class="lesson-info"><b>Zufallsmodus</b><small>10 zufällige Einträge aus allen bisherigen Units</small></div><button class="btn" onclick="selectGameMode(\\'random\\')">Auswählen</button></div>'+units.map(unit=>{
   const count=vocabData.filter(v=>v.lesson.startsWith(unit+' ·')).length;
   const id=unit.toLowerCase().replace(' ','');
-  return '<div class="lesson-card"><div class="lesson-icon">📘</div><div class="lesson-info"><b>'+unit+'</b><small>'+count+' Vokabeln</small></div><button class="btn" onclick="selectGameMode(\''+id+'\')">Auswählen</button></div>';
+  return '<div class="lesson-card"><div class="lesson-icon">📘</div><div class="lesson-info"><b>'+unit+'</b><small>'+count+' Einträge</small></div><button class="btn" onclick="selectGameMode(\\''+id+'\\')">Auswählen</button></div>';
  }).join('');
 }
 function selectGameMode(unit){
@@ -256,7 +283,7 @@ function selectGameMode(unit){
 
  requestAnimationFrame(()=>{const target=document.getElementById('gameModeHeading');if(!target)return;const top=target.getBoundingClientRect().top+window.scrollY-12;window.scrollTo({top:Math.max(0,top),behavior:'smooth'});target.focus({preventScroll:true})});
 }
-function closeLesson(){const p=document.getElementById('quizPanel');p.style.display='none';p.innerHTML='';document.getElementById('lessonList').style.display='block'}
+function closeLesson(){const p=document.getElementById('quizPanel');p.style.display='none';p.innerHTML='';document.getElementById('englishCategoryContent').style.display='block'}
 function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function startQuiz(unit,mode='normal'){
  quizGroup=unit;activeGameMode=mode;errorHuntMode=mode==='errorhunt';
@@ -397,7 +424,7 @@ if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventL
 </script>
 <script>
 (() => {
-  const APP_VERSION = "1.040";
+  const APP_VERSION = "1.041";
   const VERSION_URL = "./version.json";
   let registration = null, checking = false, reloading = false, notice = null, status = null;
   function compareVersions(a,b) {
