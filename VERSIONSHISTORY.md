@@ -1,3 +1,7 @@
+## V1.047
+- Breadcrumb im Englisch-Bereich als durchgehende Navigationskette umgesetzt: „← Fächer ← English“.
+- Die Breadcrumb bleibt eine einzige Zeile; „Fächer“ führt zur Fachauswahl, „English“ zurück zur Auswahl von Vokabeln und Grammatik.
+
 ## V1.046
 - Englisch-Navigation korrigiert: Innerhalb von Vokabeln oder Grammatik führt die Breadcrumb „← English“ zurück zur Auswahl beider Bereiche.
 - Die Breadcrumb „← Fächer“ wird in der Bereichsansicht ausgeblendet und erscheint wieder auf der English-Auswahlseite; dadurch ist immer nur eine Breadcrumb sichtbar.
