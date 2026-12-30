@@ -1,3 +1,7 @@
+## V1.046
+- Englisch-Navigation korrigiert: Innerhalb von Vokabeln oder Grammatik führt die Breadcrumb „← English“ zurück zur Auswahl beider Bereiche.
+- Die Breadcrumb „← Fächer“ wird in der Bereichsansicht ausgeblendet und erscheint wieder auf der English-Auswahlseite; dadurch ist immer nur eine Breadcrumb sichtbar.
+
 ## V1.045
 - Vokabel-Units wieder sichtbar: Die Unit-Erkennung hatte eine falsch maskierte Ziffern-RegEx.
 - Doppelte Breadcrumb-Navigation im Englisch-Bereich entfernt; es bleibt nur „← Fächer“.
