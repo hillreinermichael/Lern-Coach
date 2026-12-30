@@ -1,3 +1,8 @@
+## V1.063
+- Tagesaufgaben zeigen den aktuellen Fortschritt direkt hinter dem Titel als Prozentwert.
+- Fortschritt wird anhand der jeweiligen Ziele berechnet: Lernrunden, richtige Fragen in Folge, unterschiedliche Units, beantwortete Fragen und aktive Lernzeit. Erledigte Aufgaben zeigen 100 %.
+- Prozentwerte erscheinen sowohl in der Tagesaufgaben-Ansicht als auch auf der Startseite.
+
 ## V1.062
 - Fehler beim Öffnen der Bereiche Vokabeln und Grammatik behoben: Nach dem Entfernen der Zwischenüberschrift wurde noch auf das nicht mehr vorhandene Element „englishUnitHeading“ zugegriffen. Dieser veraltete Zugriff ist entfernt.
 - Die Unit-Listen werden wieder korrekt gerendert.
