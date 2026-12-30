@@ -1,3 +1,7 @@
+## V1.041
+- Englisch in die Bereiche „Vokabeln“ und „Grammatik“ aufgeteilt.
+- Die bisherigen Units sind unter „Grammatik“ einsortiert; der Vokabelbereich ist für separate Inhalte vorbereitet.
+
 ## V1.040
 - Im Zufallsmodus werden für richtige und teilweise richtige Antworten 200 % der bisherigen Basis-XP vergeben.
 
