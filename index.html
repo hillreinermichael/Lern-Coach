@@ -86,7 +86,7 @@
     
     <h2 id="englishCategoryTitle" class="page-title"></h2>
     <div id="englishCategoryInfo" class="panel"></div>
-    <div class="section-head"><h2 id="englishUnitHeading">Einheiten</h2></div>
+    
     <div id="lessonList"></div>
   </div>
   <div id="quizPanel" class="panel" style="display:none"></div>
@@ -116,7 +116,7 @@
   <div class="panel"><b>Hinweis</b><p class="notice">Die Statistik wird lokal auf diesem Gerät gespeichert. Bei gelöschten Browserdaten kann sie verloren gehen.</p><button class="btn secondary" onclick="exportData()">Daten exportieren</button></div>
 </section>
 </main>
-<div class="footer-version">5. Klasse (V1.060 by Mike)<span id="appVersionStatus" aria-live="polite">Versionsprüfung wird gestartet …</span></div>
+<div class="footer-version">5. Klasse (V1.061 by Mike)<span id="appVersionStatus" aria-live="polite">Versionsprüfung wird gestartet …</span></div>
 </div>
 
 <nav class="nav"><div class="navin">
@@ -577,7 +577,7 @@ if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventL
 </script>
 <script>
 (() => {
-  const APP_VERSION = "1.060";
+  const APP_VERSION = "1.061";
   const VERSION_URL = "./version.json";
   let registration = null, checking = false, reloading = false, notice = null, status = null;
   function compareVersions(a,b) {
