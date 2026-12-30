@@ -1,3 +1,8 @@
+## V1.044
+- JavaScript-Syntaxfehler durch doppelt maskierte Anführungszeichen in der Vokabel-Unit-Auswahl behoben. Dadurch wird das Hauptskript wieder vollständig geladen.
+- Fortschrittsbalken im Quiz korrigiert.
+- Der lokale Speicher-Schlüssel bleibt unverändert; vorhandene Lern- und Leveldaten werden nicht absichtlich zurückgesetzt.
+
 ## V1.043
 - JavaScript-Syntaxfehler in der Grammatik-Auswertung behoben, der das Laden der gesamten App verhindert hat.
 - Lokaler Speicher-Schlüssel und bestehende Fortschrittsdaten bleiben unverändert.
