@@ -1,3 +1,8 @@
+## V1.056
+- Neues, längliches Pixelart-Gehege mit Wiese, geschwungenem Weg, Bäumen, Blumen, Feuerstelle, Wasserfall-Teich mit Brücke, Felsen, Kristallhöhle, Zaun und Eingangstor.
+- Die freigeschalteten Monster werden weiterhin als anklickbare, animierte Figuren über der Landschaft dargestellt.
+- Gehegefläche vergrößert, damit mehr Monster Platz finden.
+
 ## V1.055
 - Nach dem Prüfen einer Vokabelantwort verschwindet der Button „Antwort prüfen“. Sichtbar bleiben Feedback/korrekte Antwort und der Button „Weiter“.
 
