@@ -1,3 +1,8 @@
+## V1.045
+- Vokabel-Units wieder sichtbar: Die Unit-Erkennung hatte eine falsch maskierte Ziffern-RegEx.
+- Doppelte Breadcrumb-Navigation im Englisch-Bereich entfernt; es bleibt nur „← Fächer“.
+- Nach dem Laden der Vokabeldatei wird die Liste bei geöffnetem Vokabelbereich aktualisiert.
+
 ## V1.044
 - JavaScript-Syntaxfehler durch doppelt maskierte Anführungszeichen in der Vokabel-Unit-Auswahl behoben. Dadurch wird das Hauptskript wieder vollständig geladen.
 - Fortschrittsbalken im Quiz korrigiert.
