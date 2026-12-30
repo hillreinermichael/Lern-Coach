@@ -115,7 +115,7 @@
   <div class="panel"><b>Hinweis</b><p class="notice">Die Statistik wird lokal auf diesem Gerät gespeichert. Bei gelöschten Browserdaten kann sie verloren gehen.</p><button class="btn secondary" onclick="exportData()">Daten exportieren</button></div>
 </section>
 </main>
-<div class="footer-version">5. Klasse (V1.043 by Mike)<span id="appVersionStatus" aria-live="polite">Versionsprüfung wird gestartet …</span></div>
+<div class="footer-version">5. Klasse (V1.044 by Mike)<span id="appVersionStatus" aria-live="polite">Versionsprüfung wird gestartet …</span></div>
 </div>
 
 <nav class="nav"><div class="navin">
@@ -373,10 +373,10 @@ function finishGrammarQuiz(){
 
 function renderLessons(){
  const units=[...new Set(vocabData.map(v=>(v.lesson.match(/^Unit \\d+/)||[])[0]).filter(Boolean))];
- document.getElementById('lessonList').innerHTML='<div class="lesson-card"><div class="lesson-icon">🎲</div><div class="lesson-info"><b>Zufallsmodus</b><small>10 zufällige Einträge aus allen bisherigen Units</small></div><button class="btn" onclick="selectGameMode(\\'random\\')">Auswählen</button></div>'+units.map(unit=>{
+ document.getElementById('lessonList').innerHTML='<div class="lesson-card"><div class="lesson-icon">🎲</div><div class="lesson-info"><b>Zufallsmodus</b><small>10 zufällige Einträge aus allen bisherigen Units</small></div><button class="btn" onclick="selectGameMode(\'random\')">Auswählen</button></div>'+units.map(unit=>{
   const count=vocabData.filter(v=>v.lesson.startsWith(unit+' ·')).length;
   const id=unit.toLowerCase().replace(' ','');
-  return '<div class="lesson-card"><div class="lesson-icon">📘</div><div class="lesson-info"><b>'+unit+'</b><small>'+count+' Einträge</small></div><button class="btn" onclick="selectGameMode(\\''+id+'\\')">Auswählen</button></div>';
+  return '<div class="lesson-card"><div class="lesson-icon">📘</div><div class="lesson-info"><b>'+unit+'</b><small>'+count+' Einträge</small></div><button class="btn" onclick="selectGameMode(\''+id+'\')">Auswählen</button></div>';
  }).join('');
 }
 function selectGameMode(unit){
@@ -421,7 +421,7 @@ function showQuestion(){
  }else{
   body='<div class="quiz-hint">'+(quizDirection==='de-en'?'Übersetze ins Englische':'Übersetze ins Deutsche')+'</div><div class="quiz-word">'+escapeHTML(prompt)+'</div><input id="quizAnswer" class="quiz-input" autocomplete="off" placeholder="Deine Antwort" onkeydown="if(event.key===\'Enter\')checkAnswer()"><button class="btn" style="width:100%" onclick="checkAnswer()">Antwort prüfen</button><div id="quizFeedback"></div><button class="btn secondary" id="nextQuestion" style="width:100%;display:none;margin-top:8px" onclick="advanceQuiz()">Weiter</button>';
  }
- p.innerHTML='<div class="row"><b>'+modeTitle+'</b><span class="muted">'+(quizIndex+1)+' / '+activeWords.length+'</span></div><div class="game-meta"><span class="game-tag">'+modeTag+'</span>'+(isHearts?'<span class="hearts" aria-label="'+hearts+' Leben">'+('♥'.repeat(hearts))+('♡'.repeat(3-hearts))+'</span>':'')+'</div><div class="progress"><i style="width="'+(quizIndex/activeWords.length*100)+'%"></i></div>'+body;
+ p.innerHTML='<div class="row"><b>'+modeTitle+'</b><span class="muted">'+(quizIndex+1)+' / '+activeWords.length+'</span></div><div class="game-meta"><span class="game-tag">'+modeTag+'</span>'+(isHearts?'<span class="hearts" aria-label="'+hearts+' Leben">'+('♥'.repeat(hearts))+('♡'.repeat(3-hearts))+'</span>':'')+'</div><div class="progress"><i style="width:'+(quizIndex/activeWords.length*100)+'%"></i></div>'+body;
  const input=document.getElementById('quizAnswer');if(input)input.focus();
 }
 function checkChoice(choice){
@@ -534,7 +534,7 @@ if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventL
 </script>
 <script>
 (() => {
-  const APP_VERSION = "1.043";
+  const APP_VERSION = "1.044";
   const VERSION_URL = "./version.json";
   let registration = null, checking = false, reloading = false, notice = null, status = null;
   function compareVersions(a,b) {
