@@ -1,3 +1,6 @@
+## V1.052
+- Bei jeder Vokabel- und Grammatik-Unit wird der XP-Bonus direkt hinter dem Unit-Namen angezeigt: Unit 1 = 100 %, Unit 2 = 110 %, Unit 3 = 120 % usw.
+
 ## V1.051
 - Beim erneuten Öffnen des Fachs English wird der Bereich zuverlässig auf die Auswahl „Vokabeln / Grammatik“ zurückgesetzt.
 - Vorherige Unteransicht, Breadcrumb und Quiz-Inhalte werden beim Wechsel zurück zu English bereinigt.
