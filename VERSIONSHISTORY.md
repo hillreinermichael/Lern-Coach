@@ -1,3 +1,8 @@
+## V1.035
+- Monster-Sprites auf ein 64 × 64 Pixel großes Raster umgestellt.
+- Zusätzliche Pixel-Details wie Lichtpunkte, Körperzeichnung und typbezogene Akzente ergänzt.
+- Darstellung im Gehege und in der Detailansicht entsprechend vergrößert.
+
 ## V1.034
 - Pokédex-artige Monsterbeschreibungen ergänzt: Beim Anklicken zeigt jedes Monster in höchstens zwei Sätzen, was es auszeichnet und was es gern macht.
 - Beschreibungen werden passend zu Monstertyp und Gestalt erzeugt.
