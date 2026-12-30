@@ -1,3 +1,6 @@
+## V1.049
+- Grammatikbereich vereinfacht: Der zusätzliche Infotext und der dadurch leere Infokasten unter „Grammatik“ entfallen. Sichtbar bleiben Überschrift und die sechs Grammatik-Units.
+
 ## V1.048
 - Breadcrumb bleibt am oberen Navigationsplatz direkt unter dem Seitenkopf und wird beim Öffnen von Vokabeln/Grammatik dort zur Kette „← Fächer ← English“ erweitert.
 - Die Überschrift „English“ und der Hinweis „Wähle deinen Lernbereich.“ werden in der ausgewählten Kategorie ausgeblendet und bei Rückkehr zur Bereichsauswahl wieder angezeigt.
