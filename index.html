@@ -177,6 +177,17 @@ function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
 function level(){return Math.floor(data.xp/100)+1}
 function levelName(n){return n<3?'Lernstarter':n<5?'Wortentdecker':n<8?'Lernprofi':n<12?'Wissensheld':'Lernchampion'}
 function today(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+let renderedDay=today();
+function refreshDailyGoalsIfDateChanged(){
+ const current=today();
+ if(current===renderedDay)return;
+ renderedDay=current;
+ renderTasks();
+ renderWeek();
+}
+window.addEventListener('focus',refreshDailyGoalsIfDateChanged);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshDailyGoalsIfDateChanged()});
+setInterval(refreshDailyGoalsIfDateChanged,30000);
 function addStudy(){const t=today();if(data.lastStudy!==t){let y=new Date();y.setDate(y.getDate()-1);const yesterday=`${y.getFullYear()}-${String(y.getMonth()+1).padStart(2,'0')}-${String(y.getDate()).padStart(2,'0')}`;data.streak=data.lastStudy===yesterday?data.streak+1:1;data.bestStreak=Math.max(data.bestStreak,data.streak);data.lastStudy=t;if(!data.studyDays.includes(t))data.studyDays.push(t)}}
 function unlock(id){if(!data.badges.includes(id)){data.badges.push(id);const b=badgeDefs.find(x=>x.id===id);if(b)toast('Abzeichen freigeschaltet: '+b.name)}}
 function checkBadges(){if(data.correct>=1)unlock('first');if(data.correct>=10)unlock('ten');if(data.correct>=50)unlock('fifty');if(data.streak>=3)unlock('streak3');if(data.streak>=7)unlock('streak7');if(level()>=5)unlock('level5')}
@@ -357,7 +368,7 @@ if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventL
 </script>
 <script>
 (() => {
-  const APP_VERSION = "1.027";
+  const APP_VERSION = "1.028";
   const VERSION_URL = "./version.json";
   let registration = null, checking = false, reloading = false, notice = null, status = null;
   function compareVersions(a,b) {
