@@ -1,3 +1,7 @@
+## V1.034
+- Pokédex-artige Monsterbeschreibungen ergänzt: Beim Anklicken zeigt jedes Monster in höchstens zwei Sätzen, was es auszeichnet und was es gern macht.
+- Beschreibungen werden passend zu Monstertyp und Gestalt erzeugt.
+
 ## V1.033
 - Steigerung der XP-Anforderung pro Level von 100 auf 50 XP reduziert: Level 1→2 benötigt 100 XP, 2→3 benötigt 150 XP, 3→4 benötigt 200 XP usw.
 - Monsterbelohnung bei jedem erreichten 10. Level bleibt bestehen.
