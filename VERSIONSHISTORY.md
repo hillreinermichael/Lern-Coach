@@ -1,3 +1,6 @@
+## V1.055
+- Nach dem Prüfen einer Vokabelantwort verschwindet der Button „Antwort prüfen“. Sichtbar bleiben Feedback/korrekte Antwort und der Button „Weiter“.
+
 ## V1.054
 - Beim Zurücknavigieren aus einer Grammatikfrage über „English“ werden Quizfrage und Unit-Ansicht vollständig geschlossen. Angezeigt wird wieder die Auswahl Vokabeln/Grammatik.
 
