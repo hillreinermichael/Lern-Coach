@@ -378,7 +378,7 @@ function finishQuiz(){
  pauseDailyClock();
  const p=document.getElementById('quizPanel');
  const answered=quizCorrect+quizHalf+quizWrong,points=quizCorrect+quizHalf*0.5,maxPoints=answered,percent=answered?Math.round(points/maxPoints*100):0,grade=gradeFor(percent);
- const daily=todayProgress();daily.rounds++;if(/^unit\\d+$/i.test(quizGroup)&&!daily.units.includes(quizGroup))daily.units.push(quizGroup);checkDailyProgressTasks();
+ const daily=todayProgress();daily.rounds++;if(/^unit\d+$/i.test(quizGroup)&&!daily.units.includes(quizGroup))daily.units.push(quizGroup);checkDailyProgressTasks();
  if(activeGameMode==='multiple')markDailyTask('multiple');if(activeGameMode==='errorhunt')markDailyTask('errorhunt');if(quizHalf===0&&answered>0)markDailyTask('noHalf');if(percent===100&&answered>0)markDailyTask('perfect');
  data.grades??=[];data.grades.push({date:new Date().toLocaleDateString('de-DE'),unit:quizGroup==='random'?'Zufallsmodus':quizGroup.replace('unit','Unit '),mode:({normal:'Normal',errorhunt:'Fehlerjagd',hearts:'Herzsystem',boss:'Boss-Modus',multiple:'Vier-Antworten-Quiz'})[activeGameMode]||activeGameMode,correct:quizCorrect,half:quizHalf,wrong:quizWrong,percent,grade});
  if(data.grades.length>100)data.grades=data.grades.slice(-100);
