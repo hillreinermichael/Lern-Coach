@@ -1,3 +1,8 @@
+## V1.031
+- Tagesaufgabe „Tages-Zufallsmodus spielen“ entfernt.
+- Der Zufallsmodus bleibt als Lernmodus verfügbar.
+- Monster werden weiterhin nach Abschluss aller verbleibenden drei Tagesziele freigeschaltet.
+
 ## V1.030
 - Tagesziele werden beim Wechsel des Kalendertags automatisch auf den neuen Tagesstand umgestellt; erledigte Ziele früherer Tage bleiben gespeichert.
 - Tagesstatus wird auch beim Zurückkehren in die geöffnete App aktualisiert.
