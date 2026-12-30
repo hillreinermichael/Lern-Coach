@@ -1,3 +1,6 @@
+## V1.057
+- Den zusätzlichen Zurück-Link „← Zurück zu den Units“ im Auswahlbildschirm für den Vokabel-Spielmodus entfernt. Es bleibt nur die Breadcrumb im oberen Navigationsbereich.
+
 ## V1.056
 - Neues, längliches Pixelart-Gehege mit Wiese, geschwungenem Weg, Bäumen, Blumen, Feuerstelle, Wasserfall-Teich mit Brücke, Felsen, Kristallhöhle, Zaun und Eingangstor.
 - Die freigeschalteten Monster werden weiterhin als anklickbare, animierte Figuren über der Landschaft dargestellt.
