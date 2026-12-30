@@ -1,3 +1,6 @@
+## V1.053
+- Die separate Breadcrumb „← Zurück zu den Grammatik-Units“ innerhalb einer laufenden Grammatik-Übung entfernt. Die durchgehende Breadcrumb oben bleibt die einzige Navigation.
+
 ## V1.052
 - Bei jeder Vokabel- und Grammatik-Unit wird der XP-Bonus direkt hinter dem Unit-Namen angezeigt: Unit 1 = 100 %, Unit 2 = 110 %, Unit 3 = 120 % usw.
 
