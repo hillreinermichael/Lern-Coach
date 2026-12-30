@@ -106,7 +106,7 @@
   <div class="panel"><b>Hinweis</b><p class="notice">Die Statistik wird lokal auf diesem Gerät gespeichert. Bei gelöschten Browserdaten kann sie verloren gehen.</p><button class="btn secondary" onclick="exportData()">Daten exportieren</button></div>
 </section>
 </main>
-<div class="footer-version">5. Klasse (V1.032 by Mike)<span id="appVersionStatus" aria-live="polite">Versionsprüfung wird gestartet …</span></div>
+<div class="footer-version">5. Klasse (V1.033 by Mike)<span id="appVersionStatus" aria-live="polite">Versionsprüfung wird gestartet …</span></div>
 </div>
 
 <nav class="nav"><div class="navin">
@@ -165,7 +165,7 @@ const badgeDefs=[
 ];
 function load(){try{return {...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return {...defaults}}}
 function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
-function levelStartXP(n){return n<=1?0:100*(n*(n+1)/2-1)}
+function levelStartXP(n){return n<=1?0:50*(n*(n+1)/2-1)}
 function level(){let n=1;while(data.xp>=levelStartXP(n+1))n++;return n}
 function levelProgress(){const l=level(),start=levelStartXP(l),next=levelStartXP(l+1);return {current:data.xp-start,needed:next-start,percent:Math.min(100,(data.xp-start)/(next-start)*100)}}
 function checkLevelMonsterRewards(){data.levelMonsterMilestones??=[];data.monsters??=[];const reached=Math.floor(level()/10)*10;for(let milestone=10;milestone<=reached;milestone+=10){if(data.levelMonsterMilestones.includes(milestone))continue;const available=monsterDefs.filter(m=>!data.monsters.includes(m.id));if(!available.length)break;const m=available[Math.floor(Math.random()*available.length)];data.monsters.push(m.id);data.levelMonsterMilestones.push(milestone);toast('Level '+milestone+' erreicht! Neues Monster: '+m.name)}}
@@ -352,7 +352,7 @@ if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventL
 </script>
 <script>
 (() => {
-  const APP_VERSION = "1.032";
+  const APP_VERSION = "1.033";
   const VERSION_URL = "./version.json";
   let registration = null, checking = false, reloading = false, notice = null, status = null;
   function compareVersions(a,b) {
