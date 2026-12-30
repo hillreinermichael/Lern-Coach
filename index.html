@@ -106,7 +106,7 @@
   <div class="panel"><b>Hinweis</b><p class="notice">Die Statistik wird lokal auf diesem Gerät gespeichert. Bei gelöschten Browserdaten kann sie verloren gehen.</p><button class="btn secondary" onclick="exportData()">Daten exportieren</button></div>
 </section>
 </main>
-<div class="footer-version">5. Klasse (V1.033 by Mike)<span id="appVersionStatus" aria-live="polite">Versionsprüfung wird gestartet …</span></div>
+<div class="footer-version">5. Klasse (V1.034 by Mike)<span id="appVersionStatus" aria-live="polite">Versionsprüfung wird gestartet …</span></div>
 </div>
 
 <nav class="nav"><div class="navin">
@@ -136,7 +136,28 @@ const monsterNames=[
 const monsterTypes=['Feuer','Wasser','Pflanze','Blitz','Luft','Erde','Magie','Kristall'];
 const monsterShapes=['fox','bird','dragon','owl','lion','unicorn','turtle','mouse'];
 const monsterPalette=[['#d65a32','#f2a34b','#78352c'],['#3979bd','#9bc8e8','#25446e'],['#57944b','#a8cf68','#315d3b'],['#8060aa','#c2a1df','#49346e'],['#d69a32','#f4d36a','#815326'],['#72a9c5','#d1e8ed','#486b9a'],['#668b43','#b5c77a','#3c5830'],['#b88d32','#f3d66b','#70532c'],['#c45b83','#f2a6c4','#71304b'],['#6d77bd','#b8c2f0','#343d70'],['#b56c3d','#e9b27b','#653c2a'],['#469a91','#a4dfd0','#245d58']];
-const monsterDefs=monsterNames.map((name,i)=>{const p=monsterPalette[i%monsterPalette.length];const rarity=i%37===0?'Legendär':i%11===0?'Episch':i%4===0?'Selten':'Häufig';return{id:'monster-'+String(i+1).padStart(3,'0'),name,type:monsterTypes[i%monsterTypes.length],rarity,c:p[0],l:p[1],d:p[2],shape:monsterShapes[i%monsterShapes.length],desc:name+' ist ein einzigartiges Wesen vom Typ '+monsterTypes[i%monsterTypes.length]+'.'}});
+const monsterTypeEntries={
+ Feuer:['Dieses Wesen speichert Wärme in seinem Körper und leuchtet bei Aufregung.','Es liebt sonnige Plätze und wärmt sich gern auf großen Steinen.'],
+ Wasser:['Dieses Wesen fühlt sich in Bächen und Seen besonders wohl.','Es spielt gern mit Wasserblasen und taucht nach glänzenden Kieseln.'],
+ Pflanze:['Dieses Wesen wächst in engem Kontakt mit Pflanzen und nimmt Sonnenlicht auf.','Es ruht gern zwischen Blättern und pflegt kleine Setzlinge.'],
+ Blitz:['Dieses Wesen sammelt elektrische Energie und lässt sein Fell manchmal knistern.','Es jagt gern leuchtenden Funken hinterher und lädt sich im Gewitter auf.'],
+ Luft:['Dieses Wesen ist leicht wie eine Feder und bewegt sich mit dem Wind.','Es segelt gern über Wiesen und beobachtet die Welt von oben.'],
+ Erde:['Dieses Wesen ist kräftig gebaut und kennt jeden Winkel unter der Erde.','Es gräbt gern kleine Tunnel und sammelt besondere Steine.'],
+ Magie:['Dieses Wesen spürt Dinge, die anderen verborgen bleiben.','Es spielt gern mit schwebenden Lichtkugeln und erkundet geheimnisvolle Orte.'],
+ Kristall:['Dieses Wesen besitzt eine harte, funkelnde Oberfläche.','Es sammelt gern glitzernde Kristalle und lässt sie im Licht schimmern.']
+};
+const monsterShapeEntries={
+ fox:'Mit seinen wachen Ohren bemerkt es jedes Rascheln.',
+ bird:'Mit seinen kräftigen Flügeln erreicht es auch hohe Plätze.',
+ dragon:'Sein mutiger Blick täuscht: Es ist meist freundlich und neugierig.',
+ owl:'Es beobachtet seine Umgebung aufmerksam und ist besonders nachts aktiv.',
+ lion:'Es tritt selbstbewusst auf und beschützt gern seine Freunde.',
+ unicorn:'Sein Horn reagiert auf besondere Stimmungen in seiner Umgebung.',
+ turtle:'Es nimmt sich Zeit und trägt sein kleines Zuhause immer bei sich.',
+ mouse:'Es ist flink, vorsichtig und passt sogar durch kleinste Lücken.'
+};
+function monsterDescription(type,shape){return monsterTypeEntries[type][0]+' '+monsterShapeEntries[shape]+' '+monsterTypeEntries[type][1];}
+const monsterDefs=monsterNames.map((name,i)=>{const p=monsterPalette[i%monsterPalette.length],type=monsterTypes[i%monsterTypes.length],shape=monsterShapes[i%monsterShapes.length];const rarity=i%37===0?'Legendär':i%11===0?'Episch':i%4===0?'Selten':'Häufig';return{id:'monster-'+String(i+1).padStart(3,'0'),name,type,rarity,c:p[0],l:p[1],d:p[2],shape,desc:monsterDescription(type,shape)}});
 function monsterSprite(m){
 let extra='';
 if(m.shape==='fox')extra='<rect x="7" y="4" width="5" height="9" fill="'+m.d+'"/><rect x="20" y="4" width="5" height="9" fill="'+m.d+'"/><rect x="2" y="18" width="7" height="5" fill="'+m.l+'"/>';
@@ -352,7 +373,7 @@ if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventL
 </script>
 <script>
 (() => {
-  const APP_VERSION = "1.033";
+  const APP_VERSION = "1.034";
   const VERSION_URL = "./version.json";
   let registration = null, checking = false, reloading = false, notice = null, status = null;
   function compareVersions(a,b) {
