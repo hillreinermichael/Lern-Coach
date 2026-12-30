@@ -1,5 +1,9 @@
 # Lern Coach – Versionshistorie
 
+## V1.028
+- Den Hinweisdialog „Lern Coach ist noch im Aufbau“ beim Öffnen der App entfernt.
+
+
 ## V1.027
 - Korrektur der Tagesaufgabe „Eine fehlerfreie Runde schaffen“: Teilweise richtige Antworten verhindern den Abschluss nicht. Eine Runde gilt als fehlerfrei, wenn keine Antwort vollständig falsch war und mindestens eine Antwort richtig oder teilweise richtig war.
 
