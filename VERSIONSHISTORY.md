@@ -1,3 +1,9 @@
+## V1.036
+- Tagesziele werden täglich zufällig aus einem Pool von elf Aufgaben ausgewählt; es erscheinen immer drei Ziele.
+- Überschneidende Aufgaben werden bei der Auswahl ausgeschlossen.
+- Fortschritt für Lernrunden, Spielmodi, Antwortserien, Units, Fragenanzahl und aktive Lernzeit wird automatisch erfasst.
+- Die Monsterbelohnung wird nach Abschluss der drei ausgewählten Tagesziele vergeben.
+
 ## V1.035
 - Monster-Sprites auf ein 64 × 64 Pixel großes Raster umgestellt.
 - Zusätzliche Pixel-Details wie Lichtpunkte, Körperzeichnung und typbezogene Akzente ergänzt.
