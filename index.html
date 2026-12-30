@@ -115,7 +115,7 @@
   <div class="panel"><b>Hinweis</b><p class="notice">Die Statistik wird lokal auf diesem Gerät gespeichert. Bei gelöschten Browserdaten kann sie verloren gehen.</p><button class="btn secondary" onclick="exportData()">Daten exportieren</button></div>
 </section>
 </main>
-<div class="footer-version">5. Klasse (V1.052 by Mike)<span id="appVersionStatus" aria-live="polite">Versionsprüfung wird gestartet …</span></div>
+<div class="footer-version">5. Klasse (V1.053 by Mike)<span id="appVersionStatus" aria-live="polite">Versionsprüfung wird gestartet …</span></div>
 </div>
 
 <nav class="nav"><div class="navin">
@@ -382,7 +382,7 @@ function startGrammarQuiz(unit){
 function renderGrammarQuestion(){
  const g=grammarUnits.find(x=>x.unit===grammarState.unit),q=g.questions[grammarState.index],p=document.getElementById('quizPanel');
  grammarState.answered=false;
- p.innerHTML='<button class="back" onclick="closeLesson()">← Zurück zu den Grammatik-Units</button><div class="row"><b>Grammatik · Unit '+g.unit+'</b><span class="muted">'+(grammarState.index+1)+' / 10</span></div><div class="progress"><i style="width:'+grammarState.index*10+'%"></i></div><h3 style="margin-top:22px">'+escapeHTML(q[0])+'</h3><label for="grammarAnswer">Wähle die richtige Antwort</label><select id="grammarAnswer" class="answer"><option value="">Antwort auswählen …</option>'+q[1].map(x=>'<option value="'+escapeHTML(x)+'">'+escapeHTML(x)+'</option>').join('')+'</select><div id="grammarFeedback"></div><button class="btn" id="grammarSubmit" style="width:100%" onclick="submitGrammarAnswer()">Antwort prüfen</button><button class="btn secondary" id="grammarNext" style="width:100%;display:none;margin-top:8px" onclick="nextGrammarQuestion()">Weiter</button>';
+ p.innerHTML='<div class="row"><b>Grammatik · Unit '+g.unit+'</b><span class="muted">'+(grammarState.index+1)+' / 10</span></div><div class="progress"><i style="width:'+grammarState.index*10+'%"></i></div><h3 style="margin-top:22px">'+escapeHTML(q[0])+'</h3><label for="grammarAnswer">Wähle die richtige Antwort</label><select id="grammarAnswer" class="answer"><option value="">Antwort auswählen …</option>'+q[1].map(x=>'<option value="'+escapeHTML(x)+'">'+escapeHTML(x)+'</option>').join('')+'</select><div id="grammarFeedback"></div><button class="btn" id="grammarSubmit" style="width:100%" onclick="submitGrammarAnswer()">Antwort prüfen</button><button class="btn secondary" id="grammarNext" style="width:100%;display:none;margin-top:8px" onclick="nextGrammarQuestion()">Weiter</button>';
 }
 function submitGrammarAnswer(){
  if(grammarState.answered)return;const g=grammarUnits.find(x=>x.unit===grammarState.unit),q=g.questions[grammarState.index],value=document.getElementById('grammarAnswer').value;
@@ -569,7 +569,7 @@ if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventL
 </script>
 <script>
 (() => {
-  const APP_VERSION = "1.052";
+  const APP_VERSION = "1.053";
   const VERSION_URL = "./version.json";
   let registration = null, checking = false, reloading = false, notice = null, status = null;
   function compareVersions(a,b) {
