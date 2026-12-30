@@ -115,7 +115,7 @@
   <div class="panel"><b>Hinweis</b><p class="notice">Die Statistik wird lokal auf diesem Gerät gespeichert. Bei gelöschten Browserdaten kann sie verloren gehen.</p><button class="btn secondary" onclick="exportData()">Daten exportieren</button></div>
 </section>
 </main>
-<div class="footer-version">5. Klasse (V1.051 by Mike)<span id="appVersionStatus" aria-live="polite">Versionsprüfung wird gestartet …</span></div>
+<div class="footer-version">5. Klasse (V1.052 by Mike)<span id="appVersionStatus" aria-live="polite">Versionsprüfung wird gestartet …</span></div>
 </div>
 
 <nav class="nav"><div class="navin">
@@ -372,7 +372,7 @@ const grammarUnits=[
 let grammarState={unit:1,index:0,correct:0,wrong:0,answered:false};
 function renderGrammarLessons(){
  document.getElementById('lessonList').style.display='block';
- document.getElementById('lessonList').innerHTML=grammarUnits.map(g=>'<div class="lesson-card"><div class="lesson-icon">📝</div><div class="lesson-info"><b>Unit '+g.unit+'</b><small>'+g.title+' · 10 Fragen</small></div><button class="btn" onclick="startGrammarQuiz('+g.unit+')">Starten</button></div>').join('');
+ document.getElementById('lessonList').innerHTML=grammarUnits.map(g=>'<div class="lesson-card"><div class="lesson-icon">📝</div><div class="lesson-info"><b>Unit '+g.unit+' ('+(100+g.unit*10-10)+'% XP)</b><small>'+g.title+' · 10 Fragen</small></div><button class="btn" onclick="startGrammarQuiz('+g.unit+')">Starten</button></div>').join('');
 }
 function startGrammarQuiz(unit){
  grammarState={unit,index:0,correct:0,wrong:0,answered:false};
@@ -409,7 +409,9 @@ function renderLessons(){
  document.getElementById('lessonList').innerHTML='<div class="lesson-card"><div class="lesson-icon">🎲</div><div class="lesson-info"><b>Zufallsmodus</b><small>10 zufällige Einträge aus allen bisherigen Units</small></div><button class="btn" onclick="selectGameMode(\'random\')">Auswählen</button></div>'+units.map(unit=>{
   const count=vocabData.filter(v=>v.lesson.startsWith(unit+' ·')).length;
   const id=unit.toLowerCase().replace(' ','');
-  return '<div class="lesson-card"><div class="lesson-icon">📘</div><div class="lesson-info"><b>'+unit+'</b><small>'+count+' Einträge</small></div><button class="btn" onclick="selectGameMode(\''+id+'\')">Auswählen</button></div>';
+  const unitNumber=Number((id.match(/\d+/)||[])[0]||1);
+  const xpPercent=100+(unitNumber-1)*10;
+  return '<div class="lesson-card"><div class="lesson-icon">📘</div><div class="lesson-info"><b>'+unit+' ('+xpPercent+'% XP)</b><small>'+count+' Einträge</small></div><button class="btn" onclick="selectGameMode(\''+id+'\')">Auswählen</button></div>';
  }).join('');
 }
 function selectGameMode(unit){
@@ -567,7 +569,7 @@ if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventL
 </script>
 <script>
 (() => {
-  const APP_VERSION = "1.051";
+  const APP_VERSION = "1.052";
   const VERSION_URL = "./version.json";
   let registration = null, checking = false, reloading = false, notice = null, status = null;
   function compareVersions(a,b) {
