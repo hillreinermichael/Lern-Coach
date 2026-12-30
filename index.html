@@ -106,7 +106,7 @@
   <div class="panel"><b>Hinweis</b><p class="notice">Die Statistik wird lokal auf diesem Gerät gespeichert. Bei gelöschten Browserdaten kann sie verloren gehen.</p><button class="btn secondary" onclick="exportData()">Daten exportieren</button></div>
 </section>
 </main>
-<div class="footer-version">5. Klasse (V1.031 by Mike)<span id="appVersionStatus" aria-live="polite">Versionsprüfung wird gestartet …</span></div>
+<div class="footer-version">5. Klasse (V1.032 by Mike)<span id="appVersionStatus" aria-live="polite">Versionsprüfung wird gestartet …</span></div>
 </div>
 
 <nav class="nav"><div class="navin">
@@ -119,7 +119,7 @@
 <div class="toast" id="toast"></div><div class="habitat-detail" id="monsterDetail" onclick="if(event.target===this)closeMonster()"></div>
 <script>
 const KEY='lerncoach-save-v1';
-const defaults={xp:0,correct:0,wrong:0,streak:0,bestStreak:0,lastStudy:null,studyDays:[],tasks:{},badges:[],grades:[],monsters:[],monsterTasks:[],monsterRewardDays:[]};
+const defaults={xp:0,correct:0,wrong:0,streak:0,bestStreak:0,lastStudy:null,studyDays:[],tasks:{},badges:[],grades:[],monsters:[],monsterTasks:[],monsterRewardDays:[],levelMonsterMilestones:[]};
 let data=load();
 function syncDailyTasks(){const day=today();if(data.dailyTaskDay!==day){data.dailyTaskDay=day;data.tasks??={};data.tasks[day]??={};localStorage.setItem(KEY,JSON.stringify(data));}}
 syncDailyTasks();
@@ -165,7 +165,10 @@ const badgeDefs=[
 ];
 function load(){try{return {...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return {...defaults}}}
 function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
-function level(){return Math.floor(data.xp/100)+1}
+function levelStartXP(n){return n<=1?0:100*(n*(n+1)/2-1)}
+function level(){let n=1;while(data.xp>=levelStartXP(n+1))n++;return n}
+function levelProgress(){const l=level(),start=levelStartXP(l),next=levelStartXP(l+1);return {current:data.xp-start,needed:next-start,percent:Math.min(100,(data.xp-start)/(next-start)*100)}}
+function checkLevelMonsterRewards(){data.levelMonsterMilestones??=[];data.monsters??=[];const reached=Math.floor(level()/10)*10;for(let milestone=10;milestone<=reached;milestone+=10){if(data.levelMonsterMilestones.includes(milestone))continue;const available=monsterDefs.filter(m=>!data.monsters.includes(m.id));if(!available.length)break;const m=available[Math.floor(Math.random()*available.length)];data.monsters.push(m.id);data.levelMonsterMilestones.push(milestone);toast('Level '+milestone+' erreicht! Neues Monster: '+m.name)}}
 function levelName(n){return n<3?'Lernstarter':n<5?'Wortentdecker':n<8?'Lernprofi':n<12?'Wissensheld':'Lernchampion'}
 function today(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
 function addStudy(){const t=today();if(data.lastStudy!==t){let y=new Date();y.setDate(y.getDate()-1);const yesterday=`${y.getFullYear()}-${String(y.getMonth()+1).padStart(2,'0')}-${String(y.getDate()).padStart(2,'0')}`;data.streak=data.lastStudy===yesterday?data.streak+1:1;data.bestStreak=Math.max(data.bestStreak,data.streak);data.lastStudy=t;if(!data.studyDays.includes(t))data.studyDays.push(t)}}
@@ -175,7 +178,7 @@ function completeTask(id){if(data.tasks[today()]?.[id])return;data.tasks[today()
 function renderTasks(){syncDailyTasks();const done=data.tasks[today()]||{};const html=taskDefs.map(t=>`<div class="task"><div class="check ${done[t.id]?'done':''}">${done[t.id]?'✓':''}</div><div style="flex:1"><b>${t.title}</b><div class="muted">${t.detail}</div></div><b style="color:var(--gold)">+${t.xp} XP</b></div>`).join('');document.getElementById('dailyTasks').innerHTML=html;document.getElementById('dailyHome').innerHTML=`<div class="row"><b>${Object.keys(done).filter(k=>done[k]).length} von ${taskDefs.length} Aufgaben</b><span class="muted">Tagesziele</span></div><div class="progress"><i style="width:${Object.keys(done).filter(k=>done[k]).length/taskDefs.length*100}%"></i></div><div style="margin-top:10px">${taskDefs.map(t=>`<div class="task"><div class="check ${done[t.id]?'done':''}">${done[t.id]?'✓':''}</div><div style="flex:1"><b>${t.title}</b></div><span class="muted">+${t.xp} XP</span></div>`).join('')}</div>`}
 function renderWeek(){const el=document.getElementById('week');if(!el)return;const names=['Mo','Di','Mi','Do','Fr','Sa','So'];const now=new Date();const day=(now.getDay()+6)%7;const monday=new Date(now);monday.setDate(now.getDate()-day);el.innerHTML=names.map((n,i)=>{const d=new Date(monday);d.setDate(monday.getDate()+i);const key=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;return `<div class="day"><i class="${data.studyDays.includes(key)?'on':''}">${data.studyDays.includes(key)?'✓':'·'}</i>${n}</div>`}).join('')}
 function renderBadges(){document.getElementById('badgeGrid').innerHTML=badgeDefs.map(b=>`<div class="badgecard ${data.badges.includes(b.id)?'':'locked'}"><div class="medal">${b.icon}</div><b>${b.name}</b><small>${b.desc}</small><div class="notice">${data.badges.includes(b.id)?'Freigeschaltet':'Noch gesperrt'}</div></div>`).join('')}
-function render(){syncDailyTasks();renderGradeHistory();const l=level(),within=data.xp%100,acc=data.correct+data.wrong?Math.round(data.correct/(data.correct+data.wrong)*100)+'%':'–';document.getElementById('levelName').textContent=levelName(l)+' · Level '+l;document.getElementById('xpText').textContent=within+' / 100 XP';document.getElementById('xpTotal').textContent=data.xp+' XP gesamt';document.getElementById('xpBar').style.width=within+'%';document.getElementById('streakTop').textContent=data.streak+' 🔥';document.getElementById('correctTop').textContent=data.correct;document.getElementById('accuracyTop').textContent=acc;document.getElementById('homeXP').textContent=data.xp+' XP';document.getElementById('homeXPBar').style.width=within+'%';document.getElementById('homeBadges').textContent=data.badges.length+' / '+badgeDefs.length;document.getElementById('sXP').textContent=data.xp;document.getElementById('sCorrect').textContent=data.correct;document.getElementById('sAccuracy').textContent=acc;document.getElementById('sLevel').textContent=l;document.getElementById('sLevelBar').style.width=within+'%';document.getElementById('sLevelHint').textContent=`Noch ${100-within} XP bis Level ${l+1}.`;document.getElementById('sStreak').textContent=data.streak+' Tage';document.getElementById('sBest').textContent='Bisher längste Serie: '+data.bestStreak+' Tage';renderTasks();renderWeek();renderBadges();renderHabitat()}
+function render(){syncDailyTasks();checkLevelMonsterRewards();renderGradeHistory();const l=level(),prog=levelProgress(),within=prog.current,acc=data.correct+data.wrong?Math.round(data.correct/(data.correct+data.wrong)*100)+'%':'–';document.getElementById('levelName').textContent=levelName(l)+' · Level '+l;document.getElementById('xpText').textContent=within+' / '+prog.needed+' XP';document.getElementById('xpTotal').textContent=data.xp+' XP gesamt';document.getElementById('xpBar').style.width=prog.percent+'%';document.getElementById('streakTop').textContent=data.streak+' 🔥';document.getElementById('correctTop').textContent=data.correct;document.getElementById('accuracyTop').textContent=acc;document.getElementById('homeXP').textContent=data.xp+' XP';document.getElementById('homeXPBar').style.width=prog.percent+'%';document.getElementById('homeBadges').textContent=data.badges.length+' / '+badgeDefs.length;document.getElementById('sXP').textContent=data.xp;document.getElementById('sCorrect').textContent=data.correct;document.getElementById('sAccuracy').textContent=acc;document.getElementById('sLevel').textContent=l;document.getElementById('sLevelBar').style.width=prog.percent+'%';document.getElementById('sLevelHint').textContent=`Noch ${prog.needed-within} XP bis Level ${l+1} (${prog.needed} XP für dieses Level).`;document.getElementById('sStreak').textContent=data.streak+' Tage';document.getElementById('sBest').textContent='Bisher längste Serie: '+data.bestStreak+' Tage';renderTasks();renderWeek();renderBadges();renderHabitat()}
 function openPage(id){if(id==='habitat')renderHabitat();document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0)}
 function comingSoon(s){toast(s+' wird später ergänzt.')}
 let toastTimer;function toast(s){const el=document.getElementById('toast');el.textContent=s;el.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.style.display='none',2300)}
@@ -349,7 +352,7 @@ if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventL
 </script>
 <script>
 (() => {
-  const APP_VERSION = "1.031";
+  const APP_VERSION = "1.032";
   const VERSION_URL = "./version.json";
   let registration = null, checking = false, reloading = false, notice = null, status = null;
   function compareVersions(a,b) {
