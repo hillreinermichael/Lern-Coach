@@ -1,3 +1,6 @@
+## V1.039
+- Monster-Sprites und ihre Darstellung wieder auf 64 × 64 Pixel zurückgestellt.
+
 ## V1.038
 - Monster-Sprites auf ein 128 × 128 Pixel großes SVG-Raster erweitert und die Darstellung im Gehege sowie in der Detailansicht vergrößert.
 
